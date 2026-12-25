@@ -733,6 +733,9 @@ html.dk .lk-tabs button.on,html.dk .gtabs button.on,html.dk .pgt .pg.on{color:#0
 .rdt .act text{font-size:118px}.rdt .mk.sk,.rdt .mk.ps{stroke-width:10}.rdt .mk.sh{stroke-width:13}.rdt .pkm{r:22px}
 .rdx{grid-column:1/-1;margin:2px 0 4px}.rdx-x{all:unset;cursor:pointer;margin-left:auto;font:700 22px/1 Archivo,sans-serif;color:var(--muted);padding:0 6px}
 .rdc.ctr{background:var(--rt);border-color:color-mix(in srgb,#c0392b 35%,var(--line))}.rdc.ctr .rdc-n b{color:#b3261e}
+.ge-hold.gl rect{fill:#c0392b}.ge-hold.gl text{font-family:'Bebas Neue',sans-serif!important;letter-spacing:.12em}
+.ge-hold.sv rect{fill:#2f6fd0}
+.ge .tc{min-width:52px;text-align:right}
 </style>
 </head>
 <body>
@@ -2183,6 +2186,19 @@ function gkEye(box,e,row){
   // posts of his own net, framing the view
   const frame=`<path d="M70 ${HT} V 120 Q 70 96 96 96 H ${W-96} Q ${W-70} 96 ${W-70} 120 V ${HT}" class="ge-net"/><path d="M0 ${HT-6} H ${W}" stroke="#b74a4a" stroke-width="8"/>`;
   const myTeam=q.team, defC='var(--gcol, #1d3557)';
+  const NX=2268,NY=510,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),nm=id=>{const r=ros[id]||{};return `#${r.n||''} ${r.l||''}`.trim()};
+  const lane=f=>{const P=at(f,0);if(!P)return [];const G_=(gkId!=null&&at(f,gkId))||[NX,NY];let shooter=null,bd=1e9;for(const id of ids){if(id===0||id===gkId)continue;const p=at(f,id);if(p&&dist(p,P)<bd){bd=dist(p,P);shooter=id}}
+    const vx=G_[0]-P[0],vy=G_[1]-P[1],L2=vx*vx+vy*vy||1,L=Math.sqrt(L2),out=[];for(const id of ids){if(id===0||id===gkId||id===shooter)continue;const p=at(f,id);if(!p)continue;const t=((p[0]-P[0])*vx+(p[1]-P[1])*vy)/L2;if(t<=.1||t>=1.05)continue;const dd=Math.abs((p[0]-P[0])*vy-(p[1]-P[1])*vx)/L;if(dd<36&&(1-t)*L<=180)out.push(id)}return out};
+  // a rebound goal: find the first shot (puck comes in hard, stops at the goalie) and where it was released
+  let fs=null,fsr=null,scrA=[];
+  if(row&&row.rebound){let best=1e9;for(let f=f0;f<rel-3;f++){const p=at(f,0);if(!p)continue;const d=dist(p,[NX,NY]);if(d<best){best=d;fs=f}}
+    if(fs!=null&&best<200){fsr=fs;while(fsr>f0+1){const a=at(fsr-1,0),b=at(fsr,0);if(!a||!b||dist(a,b)<22)break;fsr--}fsr=Math.max(f0,fsr-1);scrA=lane(fsr)}else fs=null}
+  const scrR=(row&&row.scr)||[],tip=/tip|deflect|bat/.test((row&&row.shot)||q.shot||'');
+  const EV=[];(q.passes||[]).forEach(p=>{if(p.tf>=f0&&p.tf<rel-2)EV.push({f:p.tf,u:p.tf+10,t:`Pass to ${nm(p.tp)}`})});
+  if(q.ent!=null&&q.ent>=f0&&q.ent<rel-2)EV.push({f:q.ent,u:q.ent+10,t:'Zone entry'});
+  if(fs!=null){EV.push({f:fsr,u:fs,t:`First shot${scrA.length?` · screened by ${scrA.map(nm).join(', ')}`:''}`,k:'sh'});EV.push({f:fs,u:fs+12,t:'Save · the rebound comes out',k:'sv'})}
+  EV.push({f:rel,u:gf,t:`${tip?'Tip':'Shot'} · ${nm(q.scorer)}${scrR.length?` · screened by ${scrR.map(nm).join(', ')}`:''}`,k:'sh'});
+  EV.push({f:gf,u:1e9,t:'GOAL',k:'gl'});EV.sort((a,b)=>a.f-b.f);
   box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g class="ge-rk"></g><g class="ge-dyn"></g>${frame}</svg>
    <div class="ctrl"><button class="play" aria-label="Play"></button><div class="scrub"><div class="bar"></div><div class="fill"></div><div class="knob"></div></div><span class="tc"></span></div>
    <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&/tip|deflect|bat/.test(row.shot||'')?`<em class="scrn">Tipped in front by #${(e.ros[q.scorer]||{}).n||''} ${(e.ros[q.scorer]||{}).l||''}</em>`:''}${row&&row.scr&&row.scr.length?`<em class="scrn">Screened by ${row.scr.map(id=>{const r=(e.ros||{})[id]||{};return `#${r.n||''} ${r.l||''}${(row.own||[]).includes(id)?' (his own player)':''}`}).join(', ')}</em>`:''}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
@@ -2191,22 +2207,22 @@ function gkEye(box,e,row){
   function draw(){setCam(fi);rkG.innerHTML=rinkSVG();const pk=atF(fi,0),items=[];
     for(const id of ids){if(id===0||id===gkId)continue;const p=atF(fi,id);if(!p)continue;const pr=proj(p[0],p[1]);if(!pr)continue;items.push({id,p,pr})}
     // screens: anyone in the lane from the puck to the net
-    const near=fi>=rel-8,scr=new Set(near&&row?row.scr||[]:[]),own=new Set();
+    const scr=new Set([...(fs!=null&&fi>=fsr-2&&fi<=fs+2?scrA:[]),...((fi>=rel-3&&fi<=rel+6)||holding?scrR:[])]),own=new Set();
     items.sort((a,b)=>b.pr[2]-a.pr[2]);let h='';
     // puck trail
     const tr=[];for(let k=Math.max(f0,Math.ceil(fi)-14);k<=fi;k++){const p=at(k,0);if(p){const r=proj(p[0],p[1]);if(r)tr.push(r)}}
     if(tr.length>1)h+=`<path d="${tr.map((r,i)=>(i?'L':'M')+r[0].toFixed(1)+' '+r[1].toFixed(1)).join('')}" class="ge-tr"/>`;
     items.forEach(o=>{const [sx,sy0,d]=o.pr,s=Math.min(FOC/d,8),sy=Math.min(sy0,HT-20),att=(ros[o.id]||{}).t===myTeam,w=Math.max(10,24*s),hh=Math.max(22,70*s),isS=o.id===q.scorer,isScr=scr.has(o.id),isOwn=own.has(o.id);
       const col=att?'#c0392b':'var(--tm)';const num=(ros[o.id]||{}).n||'';
-      h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/><rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#7a5cfa" stroke-width="5" stroke-dasharray="10 6"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr?(()=>{const bw=Math.max(92,w*.95),by=Math.min(HT-46,Math.max(sy-hh*.32,sy-hh+40));return `<g class="ge-sb"><rect x="${sx-bw/2}" y="${by-17}" width="${bw}" height="34" rx="17"/><text x="${sx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle">SCREEN</text></g>`})():''}${isOwn&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sl own">his own man</text>`:''}${isS?(()=>{const tp=/tip|deflect|bat/.test((row&&row.shot)||q.shot||''),lb=`${tp?'TIP':'SHOT'} · ${((ros[o.id]||{}).l||'').toUpperCase()}`,bw=Math.max(120,lb.length*13+28),by=Math.min(HT-46,Math.max(sy-hh*.32,sy-hh+40));return `<g class="ge-sb ${tp?'tp':'sh'}"><rect x="${sx-bw/2}" y="${by-17}" width="${bw}" height="34" rx="17"/><text x="${sx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle">${lb}</text></g>`})():''}</g>`});
+      h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/>${isScr?`<rect x="${sx-w/2-7}" y="${sy-hh-7}" width="${w+14}" height="${hh+14}" rx="${w/2.2+7}" fill="rgba(167,139,250,.28)" stroke="#fff" stroke-width="5"/>`:''}<rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#a78bfa" stroke-width="6" stroke-dasharray="12 6"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr?(()=>{const bw=Math.max(92,w*.95),by=Math.min(HT-46,Math.max(sy-hh*.32,sy-hh+40));return `<g class="ge-sb"><rect x="${sx-bw/2}" y="${by-17}" width="${bw}" height="34" rx="17"/><text x="${sx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle">SCREEN</text></g>`})():''}${isOwn&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sl own">his own man</text>`:''}</g>`});
     if(pk){const r=proj(pk[0],pk[1]);if(r)h+=`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${Math.max(3,9*FOC/r[2])}" ry="${Math.max(2,3.5*FOC/r[2])}" fill="#111"/>`}
-    if(holding){const nm=id=>{const r=ros[id]||{};return `#${r.n||''} ${r.l||''}`};const sc=(row&&row.scr)||[];const msg=sc.length?`Release · screened by ${sc.map(nm).join(', ')}`:`Release · ${row&&row.lateral>=30?'he had to move':'clean look'}`;const bw=Math.min(W-40,msg.length*15+60);
-      h+=`<g class="ge-hold"><rect x="${W/2-bw/2}" y="18" width="${bw}" height="46" rx="23"/><text x="${W/2}" y="42" text-anchor="middle" dominant-baseline="middle">${msg}</text></g>`}
-    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=gf?'Goal':fi>=rel?'Shot':`${(Math.ceil(rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
-  let last=0,held=false,holding=false;function tick(t){if(!alive||!playing)return;const dt=last?Math.min(100,t-last):16;last=t;const nf=fi+dt/100*(fi>=gf?.45:1);if(!held&&fi<rel&&nf>=rel){fi=rel;held=true;holding=true;draw();setTimeout(()=>{holding=false;last=0;if(alive&&playing)requestAnimationFrame(tick)},2400);return}fi=nf;if(fi>=f1){fi=f1;playing=false}draw();if(playing)requestAnimationFrame(tick)}
-  pb.onclick=()=>{if(fi>=f1){fi=f0;held=false}playing=!playing;last=0;draw();if(playing)requestAnimationFrame(tick)};
+    {let ev=null;for(const x of EV)if(fi>=x.f&&fi<x.u)ev=x;if(ev){const big=ev.k==='gl';let fz=big?64:36,bw=big?300:ev.t.length*fz*.55+70;if(bw>W-24){fz*=(W-24-70)/(bw-70);bw=W-24}const hb=big?86:fz+30;h+=`<g class="ge-hold ${ev.k||''}"><rect x="${W/2-bw/2}" y="12" width="${bw}" height="${hb}" rx="${hb/2}"/><text x="${W/2}" y="${12+hb/2+1}" text-anchor="middle" dominant-baseline="middle" style="font-size:${fz}px">${ev.t}</text></g>`}}
+    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=gf?'Goal':fi>=rel?'Shot':`−${(Math.ceil(rel-fi)/10).toFixed(1)}s`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
+  let last=0,held=false,heldA=false,holding=false,ht=0;const hold=(f,ms)=>{fi=f;holding=true;draw();clearTimeout(ht);ht=setTimeout(()=>{holding=false;last=0;if(alive&&playing)requestAnimationFrame(tick)},ms)};
+  function tick(t){if(!alive||!playing||holding)return;const dt=last?Math.min(100,t-last):16;last=t;const nf=fi+dt/100*(fi>=gf?.45:1);if(fs!=null&&!heldA&&fi<fsr&&nf>=fsr){heldA=true;hold(fsr,1800);return}if(!held&&fi<rel&&nf>=rel){held=true;hold(rel,2400);return}fi=nf;if(fi>=f1){fi=f1;playing=false}draw();if(playing)requestAnimationFrame(tick)}
+  pb.onclick=()=>{if(fi>=f1)fi=f0;if(fi<rel)held=false;if(fs==null||fi<fsr)heldA=false;clearTimeout(ht);holding=false;playing=!playing;last=0;draw();if(playing)requestAnimationFrame(tick)};
   const sc=box.querySelector('.scrub');const seek=ev=>{const r=sc.getBoundingClientRect();fi=f0+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*(f1-f0);draw()};
-  sc.onpointerdown=ev=>{playing=false;sc.setPointerCapture(ev.pointerId);seek(ev);sc.onpointermove=seek};sc.onpointerup=()=>{sc.onpointermove=null};
+  sc.onpointerdown=ev=>{playing=false;clearTimeout(ht);holding=false;sc.setPointerCapture(ev.pointerId);seek(ev);sc.onpointermove=seek};sc.onpointerup=()=>{sc.onpointermove=null};
   LAB={stop(){alive=false;playing=false}};
   fi=f0;draw();
 }
