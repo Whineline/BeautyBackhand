@@ -712,6 +712,27 @@ html.dk .lk-tabs button.on,html.dk .gtabs button.on,html.dk .pgt .pg.on{color:#0
 .mt-steps,.mt>.hsw{position:static!important;max-height:none!important}
 @media(max-width:640px){.tabs{padding:8px 0!important;margin:4px 0 0!important}}
 .ctrw{margin-top:18px}
+.lk-tabs.beats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.lk-tabs.beats button{justify-content:center;padding:7px 6px!important;white-space:nowrap}
+.ge-sb rect{fill:#7a5cfa;stroke:#fff;stroke-width:2.5}.ge-sb text{font:800 19px Archivo,sans-serif;letter-spacing:.12em;fill:#fff}
+.ge-tags em.scrn{color:var(--ink);font-weight:700}
+.ge-sb.sh rect{fill:#111;stroke:#ffd166}.ge-sb.sh text{fill:#ffd166}.ge-sb.tp rect{fill:#c0392b;stroke:#fff}.ge-sb.tp text{fill:#fff}
+.ge-hold rect{fill:rgba(15,23,36,.88)}.ge-hold text{font:700 22px Archivo,sans-serif;fill:#fff}
+.lks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible!important;margin-right:0!important;padding-right:0!important}.lks .lk{white-space:normal!important;text-align:center;line-height:1.25}
+.rdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+
+.rdc{all:unset;cursor:pointer;display:grid;gap:6px;padding:8px 8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--wh);min-width:0}
+.rdc.on{border-color:var(--tm);box-shadow:0 0 0 3px color-mix(in srgb,var(--tm) 18%,transparent)}
+.rdc.thin .rdt,.rdc.thin .rd-b{opacity:.55}
+.rdt .pb{padding:0;background:transparent;border:0;margin:0}.rdt .pb-say,.rdt .pb-ctl,.rdt .psub,.rdt .dlab{display:none!important}
+.rdt .pb-stage{border-radius:10px;overflow:hidden;background:#f8fafc;margin:0}.rdt .pb-stage svg{max-height:none}
+.rdc-n{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.rdc-n b{font:700 13.5px/1.2 Archivo,sans-serif;color:var(--ink)}
+.rdc-n em{font:400 22px/1 'Bebas Neue',sans-serif;font-style:normal;color:var(--tm);white-space:nowrap}.rdc-n em small{font:600 11px Archivo,sans-serif;color:var(--muted)}
+.rdc-x{font:500 12px/1.35 Archivo,sans-serif;color:var(--muted)}
+.rdc .rd-b{height:6px;grid-area:auto!important}.rdc{grid-template-columns:minmax(0,1fr)!important}.rdc>*{min-width:0}
+.rdx{margin-top:10px;border:1.5px solid var(--tm);border-radius:14px;padding:10px}.rdx-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px}.rdx-h b{font:400 22px 'Bebas Neue',sans-serif;color:var(--tm)}.rdx-h span{font:600 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rdt .act text{font-size:118px}.rdt .mk.sk,.rdt .mk.ps{stroke-width:10}.rdt .mk.sh{stroke-width:13}.rdt .pkm{r:22px}
+.rdx{grid-column:1/-1;margin:2px 0 4px}.rdx-x{all:unset;cursor:pointer;margin-left:auto;font:700 22px/1 Archivo,sans-serif;color:var(--muted);padding:0 6px}
+.rdc.ctr{background:var(--rt);border-color:color-mix(in srgb,#c0392b 35%,var(--line))}.rdc.ctr .rdc-n b{color:#b3261e}
 </style>
 </head>
 <body>
@@ -895,7 +916,7 @@ function initLab(g,q,ROOT){
     R('#tc').innerHTML=(last?`<em>${last}</em>`:'')+(f/10).toFixed(1)+'s';
     R('#play').innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
   }
-  function tick(ts){if(!alive||!playing){last=0;return}if(last){fi+=(ts-last)/100*speed;if(fi>=N-1){fi=N-1;playing=false;draw();return}}last=ts;draw();requestAnimationFrame(tick)}
+  function tick(ts){if(!alive||!playing){last=0;return}if(last){fi+=(ts-last)/100*speed*(fi>=q.gf?.45:1);if(fi>=N-1){fi=N-1;playing=false;draw();return}}last=ts;draw();requestAnimationFrame(tick)}
   R('#play').onclick=()=>{if(fi>=N-1)fi=0;playing=!playing;last=0;draw();if(playing)requestAnimationFrame(tick)};
   R('#spd').onclick=()=>{speed=speed===1?.5:speed===.5?.25:1;R('#spd').textContent=(speed===1?'1':speed===.5?'½':'¼')+'×'};
   const sc=R('#scrub');const seek=e=>{const r=sc.getBoundingClientRect();fi=Math.max(0,Math.min(N-1,(e.clientX-r.left)/r.width*(N-1)));draw()};
@@ -1402,7 +1423,7 @@ function briefing(){
   return `<section class="sec" id="brief"><div class="sh"><h2>Game center</h2><span class="ln"></span><small>Tap a game for the full breakdown</small></div><div class="bfg">${h}</div></section>`;
 }
 function initBrief(){
-  $$('.bf').forEach(b=>b.onclick=()=>{GCOPEN=true;GCV=b.dataset.open;if(GCV==='last')GTAB='goals';render();setTimeout(()=>{const e=$('.gcbar');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-0-8)},30)});
+  $$('.bf').forEach(b=>b.onclick=()=>{GCOPEN=true;GCV=b.dataset.open;if(GCV==='last')GTAB='recap';render();setTimeout(()=>{const e=$('.gcbar');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-0-8)},30)});
   const lg=(TD.games||[])[0],el=$('#bfl');if(!lg||!el)return;
   gameF(lg.gid).then(g=>{const op=g.home===MY?g.away:g.home,B=g.box||{},a=B[MY]||{},b=B[op]||{};if(!$('#bfl'))return;
     const n=g.goals.filter(q=>q.team===MY).length;$('#bfl').textContent=`Shots ${a.sog??'–'}–${b.sog??'–'} · Slot shots ${a.slot??'–'}–${b.slot??'–'} · ${g.goals.length} goal${g.goals.length===1?'':'s'} to watch`}).catch(()=>{});
@@ -1421,7 +1442,7 @@ let GG=null, GGM=null;
 function initGC(){
   const sg=$('.gcseg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;GCV=b.dataset.v;$$('.gcseg button').forEach(x=>x.classList.toggle('on',x===b));$('#gc-last').hidden=GCV!=='last';$('#gc-next').hidden=GCV!=='next';try{LAB.stop()}catch(e){};hsUpdate();if(GCV==='last'&&!GG&&(TD.games||[]).length)labGame(TD._open||0)};
   const gt=$('#gtabs');if(gt)gt.onclick=e=>{const b=e.target.closest('button');if(!b)return;GTAB=b.dataset.t;gt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));gpanel()};
-  const gs=$('#gsel');if(gs)gs.onchange=()=>labGame(+gs.value);
+  const gs=$('#gsel');if(gs)gs.onchange=()=>{GTAB='recap';$$('#gtabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='recap'));labGame(+gs.value)};
   GG=null;if((TD.games||[]).length)labGame(TD._open||0);
   if(TD.next)initNext();
 }
@@ -1969,7 +1990,8 @@ function DEF_PH(){return [
 function meeting(id,PH,head){
   return `${head||''}<div class="mt" id="${id}"><nav class="mt-steps">${PH.map((p,i)=>`<div class="mt-sw"><button class="mt-s ${i?'':'on'}" data-p="${i}"><i>${i+1}</i><span>${p.n}</span></button><div class="mt-sub"></div></div>`).join('')}</nav><div class="mt-main"><div class="mt-cur"></div><div class="mt-ph"></div><div class="mt-pg"></div></div></div>`;
 }
-const beatsOf=L=>[['play','The play'],['reads','Reads & options'],['film','Film']].filter(([k])=>k!=='reads'||(L.reads&&L.reads.length)||L.readsHTML||L.counter);
+function playThumb(el,key){if(!PLAYS[key]){el.innerHTML='';return}el.innerHTML=playBox([key]);const pb=el.querySelector('.pb');pb.classList.add('thumb');player(pb,key);const nb=pb.querySelector('[data-a=next]');for(let i=0;i<PLAYS[key].steps.length;i++)nb.click();pb.querySelectorAll('.mk').forEach(p=>{p.setAttribute('opacity','1');p.classList.remove('new');p.style.strokeDasharray='';p.style.strokeDashoffset=''})}
+const beatsOf=L=>[['play','The play'],['reads','Reads'],['film','Film']].filter(([k])=>k!=='reads'||(L.reads&&L.reads.length)||L.readsHTML||L.counter);
 function initMeeting(id,PH){
   const root=$('#'+id);if(!root)return;const box=root.querySelector('.mt-ph');let pi=0,lj=0;
   let ready=false;const save=t=>{const P=PH[pi],L=P.looks[lj];root.dataset.path=[TAB,id,P.k].concat(L?[L.k,t||'']:[]).join('/')};
@@ -1993,9 +2015,17 @@ function initMeeting(id,PH){
         if(L.readsHTML){B.innerHTML=L.readsHTML;if(L.readsInit)L.readsInit(B);ctr();return}
         if(!(L.reads&&L.reads.length)){B.innerHTML='';ctr();return}
         const mx=Math.max(...L.reads.map(r=>r.v/r.N),.01);
-        B.innerHTML=`<p class="one">${L.readsIntro||'From this look, here\'s where the goals actually came from. Tap one to see it drawn up.'}</p><div class="rds">${L.reads.some(r=>r.N<5)?'<p class="thinn">Small sample: fewer than 5 goals from this look, so read these as hints, not tendencies.</p>':''}${L.reads.map((r,i)=>`<div class="rd${r.N<5?' thin':''}" data-i="${i}"><button class="rd-h"><span class="rd-n"><b>${r.name}</b><small>${r.text}</small></span><span class="rd-v"><b>${r.v}</b><small>of ${r.N}</small></span><span class="rd-b"><i style="width:${Math.round(r.v/r.N/mx*100)}%"></i>${r.lg!=null?`<em style="left:${Math.min(100,Math.round(r.lg/mx*100))}%" title="NHL"></em>`:''}</span></button><div class="rd-d" hidden></div></div>`).join('')}</div><div class="rleg"><span><i></i>${T[MY].name}</span>${L.reads.some(r=>r.lg!=null)?`<span><i class="n"></i>NHL, same look</span>`:''}</div>`;
-        B.querySelectorAll('.rd').forEach(d=>d.querySelector('.rd-h').onclick=()=>{const o=d.classList.toggle('open');B.querySelectorAll('.rd').forEach(x=>{if(x!==d){x.classList.remove('open');x.querySelector('.rd-d').hidden=true;x.querySelector('.rd-d').innerHTML=''}});const D_=d.querySelector('.rd-d');D_.hidden=!o;
-          if(o){const r=L.reads[+d.dataset.i];D_.innerHTML=playBox([r.play]);player(D_.querySelector('.pb'),r.play)}else D_.innerHTML=''});ctr()}
+        B.innerHTML=`<p class="one">${L.readsIntro?L.readsIntro.replace('Tap one to see it drawn up.','Each one drawn up. Tap one to run it step by step.'):'From this look, here\'s where the goals actually came from. Each one drawn up. Tap one to run it step by step.'}</p>${L.reads.some(r=>r.N<5)?'<p class="thinn">Small sample: fewer than 5 goals from this look, so read these as hints, not tendencies.</p>':''}<div class="rdg">${L.reads.map((r,i)=>`<button class="rdc${r.N<5?' thin':''}" data-i="${i}"><div class="rdt"></div><span class="rdc-n"><b>${r.name}</b><em>${r.v}<small> of ${r.N}</small></em></span><small class="rdc-x">${r.text}</small><span class="rd-b"><i style="width:${Math.round(r.v/r.N*100)}%"></i>${r.lg!=null?`<em style="left:${Math.min(100,Math.round(r.lg*100))}%" title="NHL"></em>`:''}</span></button>`).join('')}${L.counter&&L.counter.play?`<button class="rdc ctr" data-i="c"><div class="rdt"></div><span class="rdc-n"><b>If it's taken away</b></span><small class="rdc-x">${L.counter.text}</small></button>`:''}</div><div class="rleg"><span><i></i>${T[MY].name}</span>${L.reads.some(r=>r.lg!=null)?`<span><i class="n"></i>NHL, same look</span>`:''}</div>`;
+        const playOf=c=>c.dataset.i==='c'?L.counter.play:L.reads[+c.dataset.i].play,nameOf=c=>c.dataset.i==='c'?'If it\'s taken away':L.reads[+c.dataset.i].name;
+        B.querySelectorAll('.rdc').forEach(c=>playThumb(c.querySelector('.rdt'),playOf(c)));
+        const X=document.createElement('div');X.className='rdx';
+        const G_=B.querySelector('.rdg');G_.onclick=e=>{if(e.target.closest('.rdx'))return;const c=e.target.closest('.rdc');if(!c)return;const on=!c.classList.contains('on');B.querySelectorAll('.rdc').forEach(x=>x.classList.toggle('on',x===c&&on));try{LAB.stop()}catch(x){}
+          X.remove();if(!on)return;
+          const cards=[...G_.querySelectorAll('.rdc')],k=cards.indexOf(c),cols=getComputedStyle(G_).gridTemplateColumns.split(' ').length,end=cards[Math.min(cards.length-1,Math.floor(k/cols)*cols+cols-1)];end.after(X);
+          const pk=playOf(c);X.innerHTML=`<div class="rdx-h"><b>${nameOf(c)}</b><span>the full play</span><button class="rdx-x" aria-label="Close">×</button></div>${playBox([pk])}`;player(X.querySelector('.pb'),pk);
+          X.querySelector('.rdx-x').onclick=ev=>{ev.stopPropagation();c.classList.remove('on');X.remove()};
+          try{const r=X.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)scrollTo({top:r.top+scrollY-70,behavior:'smooth'})}catch(x){}};
+        if(!(L.counter&&L.counter.play))ctr()}
       else if(t==='counter'){B.innerHTML=`<div class="why1 alt"><span class="mk2">When it's taken away</span><p>${L.counter.text}</p></div>${L.counter.play?playBox([L.counter.play]):''}`;if(L.counter.play)player(B.querySelector('.pb'),L.counter.play)}
       else if(t==='film'){const cl=L.clips||[];if(!cl.length){B.innerHTML=`<p class="one">No ${T[MY].name} goals like this yet.</p>`;return}
         B.innerHTML=`${pickSel('clsel','Goal',cl.map(([c,lb])=>lb))}<div class="lab"></div>`;
@@ -2132,7 +2162,7 @@ function gkEye(box,e,row){
   const q=e.q,ids=q.ids,XY=q.xy,N=XY.length,ros=e.ros;
   const at=(f,id)=>{const k=ids.indexOf(id);if(k<0)return null;const x=XY[f][2*k],y=XY[f][2*k+1];return x<0?null:[x*2,y*2]};
   const gkId=ids.find(p=>(ros[p]||{}).pos==='G'&&(ros[p]||{}).t!==q.team);
-  const rel=q.rel!=null?q.rel:q.gf, f0=Math.max(0,rel-45), f1=Math.min(N-1,q.gf);
+  const rel=q.rel!=null?q.rel:q.gf, f0=Math.max(0,rel-45), f1=N-1, gf=Math.min(N-1,q.gf);
   const H=34,FOC=620,W=1000,HT=560,HOR=210;
   const atF=(f,id)=>{const a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a,p=at(a,id),r=at(b,id);if(!p)return r;if(!r||t<=0)return p;return [p[0]+(r[0]-p[0])*t,p[1]+(r[1]-p[1])*t]};
   // camera rides with the goalie and turns with the puck; smoothed both ways so it doesn't shake
@@ -2155,7 +2185,7 @@ function gkEye(box,e,row){
   const myTeam=q.team, defC='var(--gcol, #1d3557)';
   box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g class="ge-rk"></g><g class="ge-dyn"></g>${frame}</svg>
    <div class="ctrl"><button class="play" aria-label="Play"></button><div class="scrub"><div class="bar"></div><div class="fill"></div><div class="knob"></div></div><span class="tc"></span></div>
-   <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&row.own&&row.own.length?`<em>Screened by his own ${row.own.length>1?'players':'player'}</em>`:''}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
+   <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&/tip|deflect|bat/.test(row.shot||'')?`<em class="scrn">Tipped in front by #${(e.ros[q.scorer]||{}).n||''} ${(e.ros[q.scorer]||{}).l||''}</em>`:''}${row&&row.scr&&row.scr.length?`<em class="scrn">Screened by ${row.scr.map(id=>{const r=(e.ros||{})[id]||{};return `#${r.n||''} ${r.l||''}${(row.own||[]).includes(id)?' (his own player)':''}`}).join(', ')}</em>`:''}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
   const rkG=box.querySelector('.ge-rk'),dyn=box.querySelector('.ge-dyn'),fill=box.querySelector('.fill'),knob=box.querySelector('.knob'),tc=box.querySelector('.tc'),pb=box.querySelector('.play');
   let fi=f0,playing=false,alive=true;
   function draw(){setCam(fi);rkG.innerHTML=rinkSVG();const pk=atF(fi,0),items=[];
@@ -2168,15 +2198,17 @@ function gkEye(box,e,row){
     if(tr.length>1)h+=`<path d="${tr.map((r,i)=>(i?'L':'M')+r[0].toFixed(1)+' '+r[1].toFixed(1)).join('')}" class="ge-tr"/>`;
     items.forEach(o=>{const [sx,sy0,d]=o.pr,s=Math.min(FOC/d,8),sy=Math.min(sy0,HT-20),att=(ros[o.id]||{}).t===myTeam,w=Math.max(10,24*s),hh=Math.max(22,70*s),isS=o.id===q.scorer,isScr=scr.has(o.id),isOwn=own.has(o.id);
       const col=att?'#c0392b':'var(--tm)';const num=(ros[o.id]||{}).n||'';
-      h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/><rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#111" stroke-width="3" stroke-dasharray="9 6"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sl">screen</text>`:''}${isOwn&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sl own">his own man</text>`:''}${isS&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sh">${(ros[o.id]||{}).l||''}</text>`:''}</g>`});
+      h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/><rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#7a5cfa" stroke-width="5" stroke-dasharray="10 6"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr?(()=>{const bw=Math.max(92,w*.95),by=Math.min(HT-46,Math.max(sy-hh*.32,sy-hh+40));return `<g class="ge-sb"><rect x="${sx-bw/2}" y="${by-17}" width="${bw}" height="34" rx="17"/><text x="${sx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle">SCREEN</text></g>`})():''}${isOwn&&w>12?`<text x="${sx}" y="${Math.max(16,sy-hh-8)}" text-anchor="middle" class="ge-sl own">his own man</text>`:''}${isS?(()=>{const tp=/tip|deflect|bat/.test((row&&row.shot)||q.shot||''),lb=`${tp?'TIP':'SHOT'} · ${((ros[o.id]||{}).l||'').toUpperCase()}`,bw=Math.max(120,lb.length*13+28),by=Math.min(HT-46,Math.max(sy-hh*.32,sy-hh+40));return `<g class="ge-sb ${tp?'tp':'sh'}"><rect x="${sx-bw/2}" y="${by-17}" width="${bw}" height="34" rx="17"/><text x="${sx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle">${lb}</text></g>`})():''}</g>`});
     if(pk){const r=proj(pk[0],pk[1]);if(r)h+=`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${Math.max(3,9*FOC/r[2])}" ry="${Math.max(2,3.5*FOC/r[2])}" fill="#111"/>`}
-    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=rel?'Shot':`${(Math.ceil(rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
-  let last=0,held=false;function tick(t){if(!alive||!playing)return;const dt=last?Math.min(100,t-last):16;last=t;const nf=fi+dt/100;if(!held&&fi<rel&&nf>=rel){fi=rel;held=true;draw();setTimeout(()=>{last=0;if(alive&&playing)requestAnimationFrame(tick)},1100);return}fi=nf;if(fi>=f1){fi=f1;playing=false}draw();if(playing)requestAnimationFrame(tick)}
+    if(holding){const nm=id=>{const r=ros[id]||{};return `#${r.n||''} ${r.l||''}`};const sc=(row&&row.scr)||[];const msg=sc.length?`Release · screened by ${sc.map(nm).join(', ')}`:`Release · ${row&&row.lateral>=30?'he had to move':'clean look'}`;const bw=Math.min(W-40,msg.length*15+60);
+      h+=`<g class="ge-hold"><rect x="${W/2-bw/2}" y="18" width="${bw}" height="46" rx="23"/><text x="${W/2}" y="42" text-anchor="middle" dominant-baseline="middle">${msg}</text></g>`}
+    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=gf?'Goal':fi>=rel?'Shot':`${(Math.ceil(rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
+  let last=0,held=false,holding=false;function tick(t){if(!alive||!playing)return;const dt=last?Math.min(100,t-last):16;last=t;const nf=fi+dt/100*(fi>=gf?.45:1);if(!held&&fi<rel&&nf>=rel){fi=rel;held=true;holding=true;draw();setTimeout(()=>{holding=false;last=0;if(alive&&playing)requestAnimationFrame(tick)},2400);return}fi=nf;if(fi>=f1){fi=f1;playing=false}draw();if(playing)requestAnimationFrame(tick)}
   pb.onclick=()=>{if(fi>=f1){fi=f0;held=false}playing=!playing;last=0;draw();if(playing)requestAnimationFrame(tick)};
   const sc=box.querySelector('.scrub');const seek=ev=>{const r=sc.getBoundingClientRect();fi=f0+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*(f1-f0);draw()};
   sc.onpointerdown=ev=>{playing=false;sc.setPointerCapture(ev.pointerId);seek(ev);sc.onpointermove=seek};sc.onpointerup=()=>{sc.onpointermove=null};
   LAB={stop(){alive=false;playing=false}};
-  fi=Math.max(f0,rel-25);draw();
+  fi=f0;draw();
 }
 function gkViewer(box,row){
   box.innerHTML=`<div class="gv-h"><div class="seg gv-mode"><button data-m="eye" class="on">His view</button><button data-m="top">Overhead</button></div><span class="gv-t">${row.label} · ${dshort(row.date)} · P${row.per} ${row.t}</span>${IS_OWNER?flagBtn(row.gid,row.ev,gkTags(row).join(', '),'goalie'):''}</div><div class="gv-b"><div class="loading sm">Loading…</div></div>`;
