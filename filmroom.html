@@ -400,7 +400,7 @@ button{font:inherit;color:inherit}
 .ftag span{display:block;font:700 10.5px Archivo,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .ftag b{display:block;font:400 25px 'Permanent Marker',cursive;color:var(--tm);line-height:1.15}.ftag.them b{color:#b3261e}
 .ftag small{display:block;font:500 13.5px Archivo,sans-serif;color:#4b5563;margin-top:2px}
-.fgo{all:unset;cursor:pointer;font:700 13.5px Archivo,sans-serif;color:#fff;background:var(--tm);padding:9px 14px;border-radius:999px;white-space:nowrap}.ftag.them .fgo{background:#b3261e}
+.fgo{all:unset;cursor:pointer;font:700 13.5px/1.3 Archivo,sans-serif;color:#fff;background:var(--tm);padding:9px 14px;border-radius:999px;white-space:normal;max-width:100%;box-sizing:border-box}.ftag.them .fgo{background:#b3261e}
 @media(max-width:560px){.tier{padding:10px}.tier b{font-size:22px}.tier small{font-size:11px}.ftag{margin:10px 10px 4px}.ftag b{font-size:21px}}
 
 .loading{padding:60px 20px;text-align:center;font:400 26px 'Permanent Marker',cursive;color:var(--muted)}.loading.sm{padding:30px 16px;font-size:19px}
@@ -656,16 +656,16 @@ html.dk .tb.on{background:var(--tm)!important}
 .mt-pg button{all:unset;cursor:pointer;font:700 13px Archivo,sans-serif;padding:10px 14px;border-radius:12px;color:var(--ink2);background:var(--g1)}
 .mt-pg button.nx{color:#fff;background:var(--tm)}html.dk .mt-pg button.nx{color:#0d131c}
 .mt-ph{margin-top:0}
-.mt-steps{display:flex!important;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px}
+.mt-steps{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
 .mt-sw{flex:none}.mt-s{padding:8px 12px}
-.mt-lks{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.mt-lk{flex:none;min-width:150px;max-width:220px}
+.mt-lks{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:2px}
 @media(min-width:960px){
  .mt{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
- .mt-steps{flex-direction:column;overflow:visible;margin:0;position:sticky;top:calc(var(--hh,62px) + 74px);max-height:calc(100vh - 160px);overflow-y:auto}
+ .mt-steps{display:flex!important;flex-direction:column;overflow:visible;margin:0;position:sticky;top:calc(var(--hh,62px) + 74px);max-height:calc(100vh - 160px);overflow-y:auto}
  .mt-sw{width:100%}.mt-s{display:flex;width:100%;box-sizing:border-box;padding:11px 12px}
  .mt-sub .mt-lw{margin:6px 0 10px 16px;padding-left:12px;border-left:2px solid var(--line)}
  .mt-sub .gch{display:none}
- .mt-sub .mt-lks{flex-direction:column;overflow:visible;gap:4px}
+ .mt-sub .mt-lks{display:flex!important;flex-direction:column;overflow:visible;gap:4px}
  .mt-sub .mt-lk{min-width:0;max-width:none;padding:8px 10px 10px;border-width:1.5px}
  .mt-sub .mt-lk b{font-size:13px}.mt-sub .mt-lk small{font-size:11.5px}
  .mt-main{min-width:0;border-left:1px solid var(--line);padding-left:24px}
@@ -674,6 +674,44 @@ html.dk .tb.on{background:var(--tm)!important}
 .mtc{padding-top:20px;overflow:visible!important}
 @media(min-width:960px){.mt>.hsw{position:sticky;top:calc(var(--hh,62px) + 74px);align-self:start}.mt>.hsw .mt-steps{position:static;max-height:none}.mt>.hsw>.hsb{display:none!important}.mt>.hsw>:first-child{-webkit-mask-image:none!important;mask-image:none!important}}
 .mth{margin:0 0 14px!important}
+.ftag>div{min-width:0;flex:1 1 220px}.ftag .flg{margin:0}
+/* no hidden sideways rows: everything wraps so you can see every option */
+.lk-tabs,.gtabs,.pgt{flex-wrap:wrap;overflow:visible!important;box-shadow:none!important;gap:6px!important}
+.gtabs{padding:12px 14px!important;border-bottom:1px solid var(--line)}
+.lk-tabs button,.gtabs button,.pgt .pg{padding:7px 12px!important;border:1.5px solid var(--line)!important;border-radius:999px;background:var(--wh);font-size:12.5px!important;margin:0!important;letter-spacing:0!important;text-transform:none!important}
+.lk-tabs button.on,.gtabs button.on,.pgt .pg.on{background:var(--tm);border-color:var(--tm)!important;color:#fff!important}.lk-tabs button.on small{color:#fff}
+html.dk .lk-tabs button.on,html.dk .gtabs button.on,html.dk .pgt .pg.on{color:#0d131c!important}
+.fgames{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));overflow:visible!important}.fg{min-width:0!important}
+.cls,.pchips,.gkt6,.exb{flex-wrap:wrap!important;overflow:visible!important;margin-right:0!important;padding-right:0!important}
+#gklw .gkl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible!important}#gklw .gkr{width:auto!important}
+#gklw .gkl.cut .gkr:nth-child(n+7){display:none}
+.gkmore{all:unset;cursor:pointer;display:block;margin:8px auto 4px;font:700 13px Archivo,sans-serif;color:var(--tm);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--wh)}
+@media(max-width:640px){.tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;overflow:visible!important;padding:8px 16px!important}.tabs .tb{padding:7px 4px!important;font-size:15px!important;text-align:center;justify-content:center;min-width:0}}
+.mt-sw .mt-s{display:flex;width:100%;box-sizing:border-box}
+.psel{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.psel select{flex:1;max-width:280px;font:600 15px Archivo,sans-serif;color:var(--ink);background:var(--wh);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;letter-spacing:0;text-transform:none}
+.ps2{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px}.ps2>small{grid-column:2;font:500 11.5px Archivo,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.psr{display:flex;gap:6px;align-items:center;min-width:0}.psr select{flex:1;min-width:0;max-width:none}
+.pss{all:unset;cursor:pointer;flex:none;width:38px;height:40px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);background:var(--wh);font:700 18px Archivo,sans-serif;color:var(--tm)}
+@media(max-width:560px){.ps2{grid-template-columns:1fr}.ps2>small{grid-column:1}}
+/* the meeting walks in order */
+.lk-tabs.beats{gap:4px!important}
+.lk-tabs.beats button{display:inline-flex;align-items:center;gap:6px}
+.lk-tabs.beats button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 10.5px Archivo,sans-serif;background:var(--g2);color:var(--muted)}
+.lk-tabs.beats button.on i{background:#fff;color:var(--tm)}.lk-tabs.beats button.done{color:var(--ink2)!important}.lk-tabs.beats button.done i{background:color-mix(in srgb,var(--tm) 75%,var(--wh));color:#fff}
+.lk-n{flex-basis:100%;font:700 10.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:-6px}
+.flow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.flow button{all:unset;cursor:pointer;font:700 13px/1.25 Archivo,sans-serif;padding:10px 14px;border-radius:12px;max-width:210px}
+.flow .pv{color:var(--ink2);background:var(--g1)}.flow .nx{color:#fff;background:var(--tm);justify-self:end;text-align:right}html.dk .flow .nx{color:#0d131c}
+.fl-p{text-align:center;font:600 11.5px Archivo,sans-serif;color:var(--muted)}.fl-end{font:700 12.5px Archivo,sans-serif;color:var(--muted)}
+.mt-lk b .ln{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:7px;font:700 11px Archivo,sans-serif;background:var(--g2);color:var(--muted);vertical-align:1px}
+.mt-lk.on b .ln{background:var(--tm);color:#fff}
+.mt-lw .gch span{text-transform:none}
+@media(max-width:560px){.flow{grid-template-columns:1fr 1fr}.fl-p{grid-column:1/-1;grid-row:1}.flow .pv{justify-self:start}}
+.hdr,.tabs{position:static!important}
+.mt-steps,.mt>.hsw{position:static!important;max-height:none!important}
+@media(max-width:640px){.tabs{padding:8px 0!important;margin:4px 0 0!important}}
+.ctrw{margin-top:18px}
 </style>
 </head>
 <body>
@@ -883,11 +921,12 @@ function lab(items,idx,root){
   const sc=g.ros[q.scorer]||{f:'',l:''}; const ast=[q.a1,q.a2].filter(Boolean).map(a=>nm(g,a));
   let h=`<div class="lab-top"><div class="who"><div class="hs" style="border-color:${q.team===MY?'var(--tm)':'var(--opp)'}"><img src="https://assets.nhle.com/mugs/nhl/20262027/${q.team}/${q.scorer}.png" alt="" onerror="this.onerror=null;this.src='${T[q.team].logo}';this.style.objectFit='contain';this.style.padding='6px';this.style.background='#fff'"></div><div><b>${sc.f} ${sc.l}</b><small>${it.sub||''}${q.shot?q.shot[0].toUpperCase()+q.shot.slice(1)+' shot · ':''}${q.sit||''}${q.sit?' · ':''}P${q.per}, ${q.t}</small><div class="ast">${ast.length?'Assists: '+ast.join(', '):'Unassisted'}</div></div></div>
    ${q.none?'':`<div class="tg"><button class="tog on" data-o="trails">Trails</button><button class="tog" data-o="names">All names</button><button class="tog" data-o="follow">Follow puck</button></div>`}</div>${items.length>1?`<div class="gls">${chips}</div>`:''}`;
-  { const us=q.team===MY,tg=it.tag||{},k_=q.none?null:(us?tg.k:tg.kd),lk=k_&&lookTab(k_),pp=q.sit==='Power play',tn=T[MY].name;
+  { const us=q.team===MY,tg=it.tag||q.tag||{},k_=q.none?null:(us?tg.k:tg.kd),lk=k_&&lookTab(k_),pp=q.sit==='Power play',tn=T[MY].name;
     const fk=lk?k_:(us?(pp?'@special:ppbook':'@offense:obook'):(pp?'pk':'@defense:dbook'));
     const bt=us?(pp&&!lk?`See how the ${tn} want to score on the power play`:`See how the ${tn} want to score`):(fk==='pk'?`See how the ${tn} want to kill it`:`See how the ${tn} want to defend it`);
     const btn=`<button class="fgo" data-k="${fk}">${bt} →</button>`+(IS_OWNER&&it.gid?flagBtn(it.gid,q.ev,us?(tg.t||''):(tg.td||tg.t||''),'look'):'');
-    if(!q.none&&it.tag){const t_=us?tg.t:(tg.td||tg.t),w_=us?tg.why:(tg.whyd||tg.why);h+=`<div class="ftag ${us?'us':'them'}"><div><span>${us?'The look':'How it got in'}</span><b>${t_}</b>${w_?`<small>${w_}</small>`:''}</div>${btn}</div>`}
+    if(it.inMeet){if(!q.none&&(it.tag||q.tag)){const t_=us?tg.t:(tg.td||tg.t),w_=us?tg.why:(tg.whyd||tg.why);h+=`<div class="ftag ${us?'us':'them'}"><div><span>${us?'The look':'How it got in'}</span><b>${t_}</b>${w_?`<small>${w_}</small>`:''}</div>${IS_OWNER&&it.gid?flagBtn(it.gid,q.ev,t_||'','look'):''}</div>`}}
+    else if(!q.none&&(it.tag||q.tag)){const t_=us?tg.t:(tg.td||tg.t),w_=us?tg.why:(tg.whyd||tg.why);h+=`<div class="ftag ${us?'us':'them'}"><div><span>${us?'The look':'How it got in'}</span><b>${t_}</b>${w_?`<small>${w_}</small>`:''}</div>${btn}</div>`}
     else h+=`<div class="ftag ${us?'us':'them'}"><div><span>${us?'The plan':'The plan against it'}</span><b>${us?'How they want to score':'How they want to defend'}</b><small>No replay for this goal, but here's the breakdown.</small></div>${btn}</div>`; }
   if(q.none){h+=`<div class="nodata"><div><b>No tracking for this one</b>The NHL didn't publish puck tracking for this goal.${q.clip?`<br><a href="${q.clip}" target="_blank" rel="noopener">Watch the video</a>`:''}</div></div>`;root.innerHTML=h;root.onclick=e=>{const f=e.target.closest('.fgo');if(f){goLook(f.dataset.k);return}const b=e.target.closest('.gl');if(b)lab(items,+b.dataset.q,root)};LAB.stop();return}
   const won=q.won, ent=q.ent, gf=q.gf, stats=[];
@@ -1227,7 +1266,7 @@ async function render(){
   $('#view').innerHTML=h;markSeen();
   drawIn($('#hring'),900,150);
   $$('.wb-play .dr').forEach((p,i)=>drawIn(p,900,300+i*180));
-  if(V) V[1](); else if(GCOPEN){ initGC(); const bk_=$('.gcback');if(bk_)bk_.onclick=()=>{GCOPEN=false;try{LAB.stop()}catch(e){}render();setTimeout(()=>{const e=$('#brief');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-($('.tabs')?$('.tabs').getBoundingClientRect().bottom:0)-10)},30)} } else initBrief();
+  if(V) V[1](); else if(GCOPEN){ initGC(); const bk_=$('.gcback');if(bk_)bk_.onclick=()=>{GCOPEN=false;try{LAB.stop()}catch(e){}render();setTimeout(()=>{const e=$('#brief');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-0-10)},30)} } else initBrief();
   const io=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){grow();io.disconnect()}}),{threshold:.2}); $$('.vis').forEach(v=>io.observe(v));
   {const rp_=$('.rep');if(rp_){const ds=$$('.rdots i');rp_.onscroll=()=>{const w=rp_.firstElementChild.getBoundingClientRect().width+10,i=Math.round(rp_.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i))}}}
   reveal();
@@ -1340,10 +1379,13 @@ const fkey=(gid,ev,w)=>gid+':'+ev+':'+w;
 function flagBtn(gid,ev,tag,what){const on=flags().some(f=>fkey(f.gid,f.ev,f.what)===fkey(gid,ev,what));return `<button class="flg ${on?'on':''}" data-f="${gid}|${ev}|${what}" data-tag="${String(tag).replace(/"/g,'')}">${on?'Flagged':'Flag tag'}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.flg');if(!b)return;e.stopPropagation();const [gid,ev,what]=b.dataset.f.split('|');let F=flags();const k=fkey(gid,ev,what),i=F.findIndex(f=>fkey(f.gid,f.ev,f.what)===k);
   if(i>=0)F.splice(i,1);else F.push({gid:+gid,ev:+ev,what,team:MY,tag:b.dataset.tag,at:new Date().toISOString().slice(0,10)});try{localStorage.setItem('fr_flags',JSON.stringify(F))}catch(x){}b.classList.toggle('on',i<0);b.textContent=i<0?'Flagged':'Flag tag';ownerBar()},true);
-function ownerBar(){if(!IS_OWNER)return;let o=document.getElementById('ownbar');if(!o){o=document.createElement('div');o.id='ownbar';document.body.appendChild(o)}const F=flags();o.innerHTML=`<span>Owner · ${F.length} flagged tag${F.length===1?'':'s'}</span>${F.length?'<button data-a="copy">Copy for Claude</button><button data-a="clear">Clear</button>':''}`;
+function ownerBar(){if(!IS_OWNER)return;let o=document.getElementById('ownbar');if(!flags().length){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='ownbar';document.body.appendChild(o)}const F=flags();o.innerHTML=`<span>Owner · ${F.length} flagged tag${F.length===1?'':'s'}</span>${F.length?'<button data-a="copy">Copy for Claude</button><button data-a="clear">Clear</button>':''}`;
   o.onclick=ev=>{const a=ev.target.closest('button');if(!a)return;if(a.dataset.a==='copy'){try{navigator.clipboard.writeText(JSON.stringify(flags())).then(()=>{a.textContent='Copied'})}catch(x){}}else{try{localStorage.removeItem('fr_flags')}catch(x){}ownerBar();document.querySelectorAll('.flg.on').forEach(x=>{x.classList.remove('on');x.textContent='Flag tag'})}}}
 setTimeout(ownerBar,500);
 const DESK=()=>matchMedia('(min-width:960px)').matches;
+const esc_=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function pickSel(id,label,opts,cur=0){return `<div class="psel ps2"><span>${label}</span><div class="psr"><button class="pss" data-d="-1" aria-label="Previous">‹</button><select id="${id}">${opts.map((o,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc_(o)}</option>`).join('')}</select><button class="pss" data-d="1" aria-label="Next">›</button></div><small>${opts.length} total</small></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.pss');if(!b)return;const s=b.parentNode.querySelector('select');const n=Math.max(0,Math.min(s.options.length-1,s.selectedIndex+ +b.dataset.d));if(n!==s.selectedIndex){s.selectedIndex=n;s.dispatchEvent(new Event('change'))}});
 function shareLink(url,btn){const done=m=>{if(!btn)return;const o=btn.textContent;btn.textContent=m;setTimeout(()=>btn.textContent=o,1600)};try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({url}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(url).then(()=>done('Link copied'),()=>done('Copy failed'))}catch(e){done('Copy failed')}}
 const MLAB={rushF:['Off the rush','Goals off the rush','Rush goals allowed',v=>pct(v)],dumpF:['Dump-ins','Goals off a dump-in','Dump-in goals allowed',v=>pct(v)],netF:['The net front','Goals from the net front','Tips and deflections allowed',v=>pct(v)],foreF:['The forecheck','Goals off winning it back','Goals off own-end turnovers',v=>pct(v)],pp:['Special teams','Power play','Penalty kill',v=>(v*100).toFixed(1)+'%']};
 const gch=(t,x)=>`<div class="gch"><span>${t}</span>${x||''}</div>`;
@@ -1360,7 +1402,7 @@ function briefing(){
   return `<section class="sec" id="brief"><div class="sh"><h2>Game center</h2><span class="ln"></span><small>Tap a game for the full breakdown</small></div><div class="bfg">${h}</div></section>`;
 }
 function initBrief(){
-  $$('.bf').forEach(b=>b.onclick=()=>{GCOPEN=true;GCV=b.dataset.open;if(GCV==='last')GTAB='goals';render();setTimeout(()=>{const e=$('.gcbar');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-($('.tabs')?$('.tabs').getBoundingClientRect().bottom:0)-8)},30)});
+  $$('.bf').forEach(b=>b.onclick=()=>{GCOPEN=true;GCV=b.dataset.open;if(GCV==='last')GTAB='goals';render();setTimeout(()=>{const e=$('.gcbar');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-0-8)},30)});
   const lg=(TD.games||[])[0],el=$('#bfl');if(!lg||!el)return;
   gameF(lg.gid).then(g=>{const op=g.home===MY?g.away:g.home,B=g.box||{},a=B[MY]||{},b=B[op]||{};if(!$('#bfl'))return;
     const n=g.goals.filter(q=>q.team===MY).length;$('#bfl').textContent=`Shots ${a.sog??'–'}–${b.sog??'–'} · Slot shots ${a.slot??'–'}–${b.slot??'–'} · ${g.goals.length} goal${g.goals.length===1?'':'s'} to watch`}).catch(()=>{});
@@ -1371,7 +1413,7 @@ function gameCenter(){
   if(!N)GCV='last';
   return `<section class="sec gc" id="gcenter"><div class="sh"><h2>Game center</h2><span class="ln"></span></div>
   ${N&&G.length?`<div class="seg gcseg"><button data-v="last" class="${GCV==='last'?'on':''}">Past games</button><button data-v="next" class="${GCV==='next'?'on':''}">Next game</button></div>`:''}
-  <div id="gc-last" ${GCV==='last'?'':'hidden'}>${G.length?`<div class="fgames">${G.map((g,i)=>{const home=g.home===MY,op=home?g.away:g.home;return `<button class="fg ${i?'':'on'}" data-g="${i}"><small>${dshort(g.date)}${isNew(g.date)?'<i class="nw">New</i>':''}</small><span><img src="${T[op]?T[op].logo:''}" alt="">${home?'vs':'at'} ${op}</span><b class="${(g.res||'')[0]==='W'?'w':(g.res||'')[0]==='L'?'l':''}">${g.res||'Final'}</b></button>`}).join('')}</div>
+  <div id="gc-last" ${GCV==='last'?'':'hidden'}>${G.length?`${pickSel('gsel','Game',G.map(g=>{const home=g.home===MY,op=home?g.away:g.home;return `${dshort(g.date)} · ${home?'vs':'at'} ${op} · ${g.res||'Final'}${isNew(g.date)?' · New':''}`}),TD._open||0)}
    <article class="card gcard"><div class="gsb" id="gsb"></div><div class="gtabs" id="gtabs">${[['recap','Recap'],['goals','Goals'],['map','Shot map'],['flow','Flow'],['ident','Identity'],['players','Players']].map(([k,n])=>`<button data-t="${k}" class="${k===GTAB?'on':''}">${n}</button>`).join('')}</div><div class="gpanel" id="gpanel"><div class="loading sm">Loading…</div></div></article>`:''}</div>
   <div id="gc-next" ${GCV==='next'?'':'hidden'}>${N?nextShell():''}</div></section>`;
 }
@@ -1379,13 +1421,13 @@ let GG=null, GGM=null;
 function initGC(){
   const sg=$('.gcseg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;GCV=b.dataset.v;$$('.gcseg button').forEach(x=>x.classList.toggle('on',x===b));$('#gc-last').hidden=GCV!=='last';$('#gc-next').hidden=GCV!=='next';try{LAB.stop()}catch(e){};hsUpdate();if(GCV==='last'&&!GG&&(TD.games||[]).length)labGame(TD._open||0)};
   const gt=$('#gtabs');if(gt)gt.onclick=e=>{const b=e.target.closest('button');if(!b)return;GTAB=b.dataset.t;gt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));gpanel()};
-  const fgs=$('.fgames');if(fgs)fgs.onclick=e=>{const b=e.target.closest('.fg');if(b)labGame(+b.dataset.g)};
+  const gs=$('#gsel');if(gs)gs.onchange=()=>labGame(+gs.value);
   GG=null;if((TD.games||[]).length)labGame(TD._open||0);
   if(TD.next)initNext();
 }
 async function labGame(i=0){
   const G=TD.games||[];if(!G.length)return;
-  $$('.fg').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));
+  {const gs=$('#gsel');if(gs)gs.value=String(i)}
   GGM=G[i];let g;try{g=await gameF(GGM.gid)}catch(e){$('#gpanel').innerHTML='<div class="loading sm">This game didn\'t load.</div>';return}
   GG=g;if(!$('#gsb'))return;
   const sc={};sc[g.home]=0;sc[g.away]=0;g.goals.forEach(q=>sc[q.team]=(sc[q.team]||0)+1);
@@ -1427,7 +1469,7 @@ function gpanel(){
     const pick=k=>{$$('#gxl .gxr').forEach(b=>b.classList.toggle('on',+b.dataset.q===k));$('.gbody').classList.add('open');if(items[k]){lab(items,k);const sh=$('#gshr');if(sh)sh.dataset.u=`${location.origin}${location.pathname}?team=${MY}&game=${GGM.gid}&goal=${g.goals[k].ev}`}};
     $('#gxl').onclick=e=>{const b=e.target.closest('.gxr');if(b){pick(+b.dataset.q);if(innerWidth<900)$('.gplay').scrollIntoView({behavior:'smooth',block:'start'})}};
     if(!items.length)$('#gxl').innerHTML='<div class="gxe">No goals in this game.</div>';
-    if(QGOAL){const k=g.goals.findIndex(q=>q.ev===QGOAL);QGOAL=0;if(k>=0){pick(k);setTimeout(()=>{const e=$('.gplay');if(e){const tb=$('.tabs');try{scrollTo(0,e.getBoundingClientRect().top+scrollY-(tb?tb.getBoundingClientRect().bottom:0)-8)}catch(x){}}},150)}}
+    if(QGOAL){const k=g.goals.findIndex(q=>q.ev===QGOAL);QGOAL=0;if(k>=0){pick(k);setTimeout(()=>{const e=$('.gplay');if(e){const tb=$('.tabs');try{scrollTo(0,e.getBoundingClientRect().top+scrollY-0-8)}catch(x){}}},150)}}
     const sh=$('#gshr');if(sh)sh.onclick=()=>shareLink(sh.dataset.u||`${location.origin}${location.pathname}?team=${MY}&game=${GGM.gid}`,sh);
   }
   else if(GTAB==='map'){
@@ -1526,7 +1568,7 @@ async function npanel(){
 
 
 /* ================= sideways rows: fade + arrows wherever a row can scroll ================= */
-const HS_SEL='.fgames,.lks,.cls,.reel,.rep,.pgt,.pchips,.psub,.gls,.gtabs,.lk-tabs,.gkt6,.gkl,.mt-steps,.mt-lks';
+const HS_SEL='.reel,.rep';
 function hsWire(root){
   root.querySelectorAll(HS_SEL).forEach(el=>{if(el._hs)return;el._hs=1;
     const w=document.createElement('div');w.className='hsw';el.parentNode.insertBefore(w,el);w.appendChild(el);
@@ -1546,7 +1588,7 @@ function initReel(id,clips){
   const play=async i=>{root.querySelectorAll('.clip').forEach((b,j)=>b.classList.toggle('on',j===i));lb.innerHTML='<div class="loading sm">Loading…</div>';
     let e=null;try{e=await clipOf(clips[i][0])}catch(err){}
     if(!e){lb.innerHTML='<div class="loading sm">No tracking for this one.</div>';return}
-    lab([{q:e.q,gid:e.gid,ros:e.ros,label:'',sub:dstr(e)}],0,lb)};
+    lab([{q:e.q,gid:e.gid,ros:e.ros,label:'',sub:dstr(e),inMeet:1}],0,lb)};
   root.onclick=e=>{const b=e.target.closest('.clip');if(b)play(+b.dataset.i)};if(clips.length)play(0);
 }
 const dstr=e=>`${e.home?'vs':'at'} ${e.opp}, ${dshort(e.date)} · `;
@@ -1578,18 +1620,18 @@ function offT(){
   return `<section class="sec"><article class="card rv"><div class="kick">Playbook</div><h3>How ${TM()} build their offense</h3><p class="one">Every look at 5-on-5, from the entry to the finish. Pick one to see the play, how often it works for them, and their real goals.</p>${playbook('obook',OFFBOOK)}</article></section>
   <section class="sec"><article class="card rv"><div class="kick">What it doesn't do</div><h3>${W[0].x[2]}</h3><p class="one">The other side of how ${TM()} play: the looks they score from least, against the rest of the league.</p>
    ${pairBars(W.map(({x,r})=>[x[1],T[MY][x[0]],avgOf(x[0]),pct,`${ord(r)} in NHL`]))}</article></section>
-  ${TD.shots?`<section class="sec"><article class="card rv"><div class="kick">Shot map</div><h3>Who shoots from where</h3><p class="one">Red is where ${TM()} shoot more than the league, blue is less. Tap a player to see every 5-on-5 shot he's taken.</p>
-   <div class="zmap"><svg id="osmap" viewBox="1440 0 960 1020"></svg></div><div class="mpc">Shot data: MoneyPuck.com</div><div class="pchips" id="opc"><button class="pc on" data-p="-1">Team</button>${TD.shots.top.map((n,i)=>`<button class="pc" data-p="${i}">${n.split(' ').slice(-1)[0]}</button>`).join('')}</div><div class="pline" id="opl"></div></article></section>`:''}`;
+  ${TD.shots?`<section class="sec"><article class="card rv"><div class="kick">Shot map</div><h3>Who shoots from where</h3><p class="one">Red is where ${TM()} shoot more than the league, blue is less. Pick a player to see every 5-on-5 shot he's taken.</p>
+   <label class="psel"><span>Show shots for</span><select id="opc"><option value="-1">The whole team</option>${TD.shots.top.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><div class="zmap"><svg id="osmap" viewBox="1440 0 960 1020"></svg></div><div class="mpc">Shot data: MoneyPuck.com</div><div class="pline" id="opl"></div></article></section>`:''}`;
 }
 function initOff(){
   initPlaybook('obook',OFFBOOK);
   if(!TD.shots)return;
   let who=-1;const sv=$('#osmap'),S=TD.shots;
   const draw=()=>{let h=HALFRINK;if(who<0)h+=shotGrid(TD.grid);else S.pts.filter(p=>p[3]===who).sort((a,b)=>a[2]-b[2]).forEach(([x,y,e])=>{const cx=1200+x*12,cy=510-y*12;h+=e===2?`<circle cx="${cx}" cy="${cy}" r="17" fill="var(--tm)" stroke="#fff" stroke-width="4"/>`:e===1?`<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="var(--tm)" stroke-width="3.5" opacity=".55"/>`:`<circle cx="${cx}" cy="${cy}" r="6" fill="#9aa4b2" opacity=".5"/>`});
-    sv.innerHTML=h;$$('#opc .pc').forEach(b=>b.classList.toggle('on',+b.dataset.p===who));
+    sv.innerHTML=h;{const o=$('#opc');if(o)o.value=String(who)}
     if(who>=0){const n=S.top[who],s=TD.shooters[n],d_=s.g-s.xg;$('#opl').innerHTML=`<b>${n}</b><span>${s.att} shots · <em>${s.g} goals</em> · ${s.xg} expected</span><i class="${d_>=0?'up':'dn'}">${d_>=0?'+':''}${d_.toFixed(1)} vs expected</i>`}
     else $('#opl').innerHTML=`<span class="zt"><span><i style="background:#d6453d"></i>More than the NHL</span><span><i style="background:#2f6fd0"></i>Less</span></span>`};
-  $('#opc').onclick=e=>{const b=e.target.closest('.pc');if(b){who=+b.dataset.p;draw()}};draw();
+  $('#opc').onchange=e=>{who=+e.target.value;draw()};draw();
 }
 
 /* ================= defense ================= */
@@ -1806,7 +1848,7 @@ const LOOKS={offense:['chip','rim','carry','fore','point','bgl','cycle','net','b
 function lookTab(k){if(k==='pk')return ['special','pkbook'];for(const [tab,ks] of Object.entries(LOOKS))if(ks.includes(k))return [tab,{offense:'obook',defense:'dbook',special:'ppbook'}[tab]];return null}
 function goLook(k){if(k&&k[0]==='@'){const [tb,id]=k.slice(1).split(':');TAB=tb;GCOPEN=false;render();const el=$('#'+id);if(el){const t=$('.tabs');const off=(t?t.getBoundingClientRect().height:0)+90;try{scrollTo(0,el.getBoundingClientRect().top+scrollY-off)}catch(e){}}return}const L=lookTab(k);if(!L)return;TAB=L[0];GCOPEN=false;render();
   if(BOOKS[L[1]])BOOKS[L[1]](k);if(k==='pk'){const b=$('#pkseg button[data-v="play"]');b&&b.click()}
-  const el=$('#'+L[1]);if(el){const tb=$('.tabs');const off=(tb?tb.getBoundingClientRect().height:0)+90;try{scrollTo(0,el.getBoundingClientRect().top+scrollY-off)}catch(e){}}}
+  const el=$('#'+L[1]);if(el){const tb=$('.tabs');const off=12;try{scrollTo(0,el.getBoundingClientRect().top+scrollY-off)}catch(e){}}}
 const dshort=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 /* ---------- style map ---------- */
 function styleMap(){
@@ -1927,35 +1969,51 @@ function DEF_PH(){return [
 function meeting(id,PH,head){
   return `${head||''}<div class="mt" id="${id}"><nav class="mt-steps">${PH.map((p,i)=>`<div class="mt-sw"><button class="mt-s ${i?'':'on'}" data-p="${i}"><i>${i+1}</i><span>${p.n}</span></button><div class="mt-sub"></div></div>`).join('')}</nav><div class="mt-main"><div class="mt-cur"></div><div class="mt-ph"></div><div class="mt-pg"></div></div></div>`;
 }
+const beatsOf=L=>[['play','The play'],['reads','Reads & options'],['film','Film']].filter(([k])=>k!=='reads'||(L.reads&&L.reads.length)||L.readsHTML||L.counter);
 function initMeeting(id,PH){
   const root=$('#'+id);if(!root)return;const box=root.querySelector('.mt-ph');let pi=0,lj=0;
   let ready=false;const save=t=>{const P=PH[pi],L=P.looks[lj];root.dataset.path=[TAB,id,P.k].concat(L?[L.k,t||'']:[]).join('/')};
   const phase=(i,j0,t0)=>{pi=i;root.querySelectorAll('.mt-s').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));const P=PH[i];
-    root.querySelector('.mt-cur').innerHTML=`<span>Step ${i+1} of ${PH.length}</span><b>${P.n}</b>`;pager(i);root.querySelectorAll('.mt-sub').forEach(x=>x.innerHTML='');
+    root.querySelector('.mt-cur').innerHTML=`<span>Step ${i+1} of ${PH.length}</span><b>${P.n}</b>`;if(P.looks.length)root.querySelector('.mt-pg').innerHTML='';else pager(i);root.querySelectorAll('.mt-sub').forEach(x=>x.innerHTML='');
     if(!P.looks.length){lj=0;box.innerHTML=`<p class="mt-intro">${P.intro}</p>${P.extra||''}`;if(P.init)P.init(box);box.dispatchEvent(new Event('click',{bubbles:true}));save('');return}
     const tot=P.looks.reduce((s,l)=>s+(l.count!=null?l.count:bk(l.k).n),0);
-    box.innerHTML=`<p class="mt-intro">${P.intro}</p>${P.extra||''}${P.looks.length>1?`<div class="mt-lw">${gch('The looks',`<small>${tot} goal${tot===1?'':'s'} in this phase</small>`)}<div class="mt-lks">${P.looks.map((l,j)=>{const n=l.count!=null?l.count:bk(l.k).n;return `<button class="mt-lk ${j?'':'on'}${n<5?' thin':''}" data-l="${j}"><b>${l.name}</b><small>${n} goal${n===1?'':'s'}${l.tag?` · ${l.tag}`:''}${n<5?' · small sample':''}</small><i style="width:${tot?Math.round(n/tot*100):0}%"></i></button>`}).join('')}</div></div>`:''}<div class="mt-look"></div>`;
+    box.innerHTML=`<p class="mt-intro">${P.intro}</p>${P.extra||''}${P.looks.length>1?`<div class="mt-lw">${gch(`${P.looks.length} plays in this step`,`<small>${tot} goal${tot===1?'':'s'}</small>`)}<div class="mt-lks">${P.looks.map((l,j)=>{const n=l.count!=null?l.count:bk(l.k).n;return `<button class="mt-lk ${j?'':'on'}${n<5?' thin':''}" data-l="${j}"><b><span class="ln">${j+1}</span>${l.name}</b><small>${n} goal${n===1?'':'s'}${l.tag?` · ${l.tag}`:''}${n<5?' · small sample':''}</small><i style="width:${tot?Math.round(n/tot*100):0}%"></i></button>`}).join('')}</div></div>`:''}<div class="mt-look"></div>`;
     box.querySelectorAll('.mt-lk').forEach(b=>b.onclick=()=>show(+b.dataset.l));place();show(j0||0,t0)};
   const place=()=>{const lw=box.querySelector('.mt-lw');if(!lw)return;if(DESK()){const sub=root.querySelectorAll('.mt-sub')[pi];if(sub)sub.appendChild(lw)}};
-  const pager=i=>{const pg=root.querySelector('.mt-pg');pg.innerHTML=`${i>0?`<button data-p="${i-1}" class="pv">← ${PH[i-1].n}</button>`:'<span></span>'}${i<PH.length-1?`<button data-p="${i+1}" class="nx">Next: ${PH[i+1].n} →</button>`:''}`;
-    pg.onclick=e=>{const b=e.target.closest('button');if(!b)return;phase(+b.dataset.p);const tb=$('.tabs');try{scrollTo({top:root.getBoundingClientRect().top+scrollY-(tb?tb.getBoundingClientRect().bottom:0)-12,behavior:'smooth'})}catch(x){}}};
+  const pager=i=>{const pg=root.querySelector('.mt-pg');pg.innerHTML=`${i>0?`<button data-p="${i-1}" class="pv">← ${PH[i-1].n}</button>`:'<span></span>'}${i<PH.length-1?`<button data-p="${i+1}" class="nx">Next step: ${PH[i+1].n} →</button>`:'<span class="fl-end">End of the meeting</span>'}`;
+    pg.onclick=e=>{const b=e.target.closest('button');if(!b)return;phase(+b.dataset.p);const tb=$('.tabs');try{scrollTo({top:root.getBoundingClientRect().top+scrollY-0-12,behavior:'smooth'})}catch(x){}}};
   const show=(j,t0)=>{lj=j;root.querySelectorAll('.mt-lk').forEach(b=>b.classList.toggle('on',+b.dataset.l===j));box.querySelectorAll('.mt-lk').forEach(b=>b.classList.toggle('on',+b.dataset.l===j));const L=PH[pi].looks[j],el=box.querySelector('.mt-look');
-    const tabs=[['play','The play'],['why','Why it works'],['reads','Reads & options'],['counter','If it\'s taken away'],['film','Film']].filter(([k])=>k!=='reads'||L.reads&&L.reads.length||L.readsHTML).filter(([k])=>k!=='counter'||L.counter).filter(([k])=>k!=='why'||L.why);
-    el.innerHTML=`<div class="lk-h"><h4>${L.name}</h4>${L.tag?`<em>${L.tag}</em>`:''}<button class="shr">Share</button></div><div class="lk-tabs">${tabs.map(([k,n],i)=>`<button data-t="${k}" class="${i?'':'on'}">${n}${k==='film'&&L.clips?` <small>${L.clips.length}</small>`:''}</button>`).join('')}</div><div class="lk-body"></div>`;
+    const tabs=beatsOf(L);if(t0==='why')t0='play';if(t0==='counter')t0='reads';
+    const NL=PH[pi].looks.length;el.innerHTML=`<div class="lk-h">${NL>1?`<span class="lk-n">Play ${j+1} of ${NL}</span>`:''}<h4>${L.name}</h4>${L.tag?`<em>${L.tag}</em>`:''}<button class="shr">Share</button></div><div class="lk-tabs beats">${tabs.map(([k,n],i)=>`<button data-t="${k}" class="${i?'':'on'}"><i>${i+1}</i>${n}${k==='film'&&L.clips?` <small>${L.clips.length}</small>`:''}</button>`).join('')}</div><div class="lk-body"></div><div class="flow"></div>`;
     el.querySelectorAll('.lk-tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));const sb=el.querySelector('.lk-h .shr');if(sb)sb.onclick=()=>shareLink(location.origin+location.pathname+'?team='+MY+'#'+root.dataset.path,sb);tab(t0&&tabs.some(x=>x[0]===t0)?t0:tabs[0][0]);
-    function tab(t){try{LAB.stop()}catch(e){}save(t);el.querySelectorAll('.lk-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const B=el.querySelector('.lk-body');
-      if(t==='play'){B.innerHTML=`<p class="one">${L.what}</p>${L.playHTML||''}${L.play?playBox(L.plays||[L.play]):''}${L.stat?`<div class="lstat">${L.stat}</div>`:''}`;if(L.play)player(B.querySelector('.pb'),(L.plays||[L.play])[0]);if(L.after)L.after(B)}
+    function tab(t){try{LAB.stop()}catch(e){}save(t);const ti=tabs.findIndex(x=>x[0]===t);el.querySelectorAll('.lk-tabs button').forEach((b,k)=>{b.classList.toggle('on',b.dataset.t===t);b.classList.toggle('done',k<ti)});flow(ti);const B=el.querySelector('.lk-body');
+      if(t==='play'){B.innerHTML=`<p class="one">${L.what}</p>${L.playHTML||''}${L.play?playBox(L.plays||[L.play]):''}${L.stat?`<div class="lstat">${L.stat}</div>`:''}${L.why?`<div class="why1"><span class="mk2">Why it works</span><p>${L.why}</p></div>`:''}${L.nxl?`<div class="why1"><span class="mk2">What it leads to</span><p>${L.nxl}</p></div>`:''}${L.whyHTML||''}`;if(L.play)player(B.querySelector('.pb'),(L.plays||[L.play])[0]);if(L.after)L.after(B)}
       else if(t==='why'){B.innerHTML=`<div class="why1"><span class="mk2">Why it works</span><p>${L.why}</p></div>${L.nxl?`<div class="why1"><span class="mk2">What it leads to</span><p>${L.nxl}</p></div>`:''}${L.whyHTML||''}`}
-      else if(t==='reads'){if(L.readsHTML){B.innerHTML=L.readsHTML;if(L.readsInit)L.readsInit(B);return}
+      else if(t==='reads'){const ctr=()=>{if(!L.counter)return;const d=document.createElement('div');d.className='ctrw';d.innerHTML=`<div class="why1 alt"><span class="mk2">If it's taken away</span><p>${L.counter.text}</p></div>${L.counter.play?playBox([L.counter.play]):''}`;B.appendChild(d);if(L.counter.play)player(d.querySelector('.pb'),L.counter.play)};
+        if(L.readsHTML){B.innerHTML=L.readsHTML;if(L.readsInit)L.readsInit(B);ctr();return}
+        if(!(L.reads&&L.reads.length)){B.innerHTML='';ctr();return}
         const mx=Math.max(...L.reads.map(r=>r.v/r.N),.01);
         B.innerHTML=`<p class="one">${L.readsIntro||'From this look, here\'s where the goals actually came from. Tap one to see it drawn up.'}</p><div class="rds">${L.reads.some(r=>r.N<5)?'<p class="thinn">Small sample: fewer than 5 goals from this look, so read these as hints, not tendencies.</p>':''}${L.reads.map((r,i)=>`<div class="rd${r.N<5?' thin':''}" data-i="${i}"><button class="rd-h"><span class="rd-n"><b>${r.name}</b><small>${r.text}</small></span><span class="rd-v"><b>${r.v}</b><small>of ${r.N}</small></span><span class="rd-b"><i style="width:${Math.round(r.v/r.N/mx*100)}%"></i>${r.lg!=null?`<em style="left:${Math.min(100,Math.round(r.lg/mx*100))}%" title="NHL"></em>`:''}</span></button><div class="rd-d" hidden></div></div>`).join('')}</div><div class="rleg"><span><i></i>${T[MY].name}</span>${L.reads.some(r=>r.lg!=null)?`<span><i class="n"></i>NHL, same look</span>`:''}</div>`;
         B.querySelectorAll('.rd').forEach(d=>d.querySelector('.rd-h').onclick=()=>{const o=d.classList.toggle('open');B.querySelectorAll('.rd').forEach(x=>{if(x!==d){x.classList.remove('open');x.querySelector('.rd-d').hidden=true;x.querySelector('.rd-d').innerHTML=''}});const D_=d.querySelector('.rd-d');D_.hidden=!o;
-          if(o){const r=L.reads[+d.dataset.i];D_.innerHTML=playBox([r.play]);player(D_.querySelector('.pb'),r.play)}else D_.innerHTML=''})}
+          if(o){const r=L.reads[+d.dataset.i];D_.innerHTML=playBox([r.play]);player(D_.querySelector('.pb'),r.play)}else D_.innerHTML=''});ctr()}
       else if(t==='counter'){B.innerHTML=`<div class="why1 alt"><span class="mk2">When it's taken away</span><p>${L.counter.text}</p></div>${L.counter.play?playBox([L.counter.play]):''}`;if(L.counter.play)player(B.querySelector('.pb'),L.counter.play)}
       else if(t==='film'){const cl=L.clips||[];if(!cl.length){B.innerHTML=`<p class="one">No ${T[MY].name} goals like this yet.</p>`;return}
-        B.innerHTML=`<p class="one">The real goals, latest first.</p><div class="exb cls">${cl.map(([c,lb])=>`<button class="watchb">${lb}</button>`).join('')}</div><div class="lab"></div>`;
-        const lb=B.querySelector('.lab');const go=async i=>{B.querySelectorAll('.watchb').forEach((x,j)=>x.classList.toggle('on',j===i));lb.innerHTML='<div class="loading sm">Loading…</div>';const e=await clipOf(cl[i][0]).catch(()=>null);if(!e){lb.innerHTML='<div class="loading sm">No tracking for this one.</div>';return}lab([{q:e.q,gid:e.gid,ros:e.ros,label:'',sub:dstr(e)}],0,lb)};
-        B.querySelectorAll('.watchb').forEach((x,i)=>x.onclick=()=>go(i));go(0)}}};
+        B.innerHTML=`${pickSel('clsel','Goal',cl.map(([c,lb])=>lb))}<div class="lab"></div>`;
+        const lb=B.querySelector('.lab');const go=async i=>{lb.innerHTML='<div class="loading sm">Loading…</div>';const e=await clipOf(cl[i][0]).catch(()=>null);if(!e){lb.innerHTML='<div class="loading sm">No tracking for this one.</div>';return}lab([{q:e.q,gid:e.gid,ros:e.ros,label:'',sub:dstr(e),inMeet:1}],0,lb)};
+        {const se=B.querySelector('select');se.onchange=()=>go(+se.value)}go(0)}}};
+  // one Next button walks the whole meeting: beat → next play → next step
+  function flow(ti){const el=box.querySelector('.mt-look .flow');if(!el)return;const P=PH[pi],L=P.looks[lj],N=P.looks.length;
+    const tabsOf=beatsOf;
+    const T_=tabsOf(L);let nx=null,pv=null;
+    if(ti<T_.length-1)nx=[`Next: ${T_[ti+1][1]}`,()=>{tabGo(T_[ti+1][0])}];else if(lj<N-1)nx=[`Next play: ${P.looks[lj+1].name}`,()=>{show(lj+1);toLook()}];else if(pi<PH.length-1)nx=[`Next step: ${PH[pi+1].n}`,()=>{phase(pi+1);toTop()}];
+    if(ti>0)pv=[`${T_[ti-1][1]}`,()=>tabGo(T_[ti-1][0])];else if(lj>0)pv=[`${P.looks[lj-1].name}`,()=>{show(lj-1);toLook()}];else if(pi>0)pv=[`${PH[pi-1].n}`,()=>{phase(pi-1);toTop()}];
+    const prog=`<span class="fl-p">${P.n}${N>1?` · play ${lj+1} of ${N}`:''} · ${ti+1} of ${T_.length}</span>`;
+    el.innerHTML=`${pv?`<button class="pv">← ${pv[0]}</button>`:'<span></span>'}${prog}${nx?`<button class="nx">${nx[0]} →</button>`:'<span class="fl-end">End of the meeting</span>'}`;
+    const [bp,bn]=[el.querySelector('.pv'),el.querySelector('.nx')];if(bp)bp.onclick=pv[1];if(bn)bn.onclick=nx[1]}
+  const tabGo=t=>{const b=box.querySelector(`.mt-look .lk-tabs button[data-t="${t}"]`);if(b)b.click();toLook()};
+  const off=()=>{const tb=$('.tabs');return 0+10};
+  const toLook=()=>{const e=box.querySelector('.mt-look');if(!e)return;const r=e.getBoundingClientRect();if(r.top<off()||r.top>innerHeight*.6)try{scrollTo({top:r.top+scrollY-off(),behavior:'smooth'})}catch(x){}};
+  const toTop=()=>{try{scrollTo({top:root.getBoundingClientRect().top+scrollY-off(),behavior:'smooth'})}catch(x){}};
   BOOKS[id]=k=>{for(let i=0;i<PH.length;i++){const j=PH[i].looks.findIndex(l=>l.k===k);if(j>=0){phase(i);show(j);return}}};
   root.querySelector('.mt-steps').onclick=e=>{const b=e.target.closest('.mt-s');if(b)phase(+b.dataset.p)};
   // open where the link points, else where they left off
@@ -1977,18 +2035,18 @@ function offT(){
   const PH=OFF_PH();PH[3].extra=finishExtra();window._OPH=PH;
   return `<section class="sec"><article class="card rv in"><div class="kick">Offense · the game plan</div><h3>How ${TM()} score</h3>${gamePlan('','',offPillars())}</article></section>
   <section class="sec"><div class="sh"><h2>Team meeting</h2><span class="ln"></span><small>Breakout to finish</small></div><article class="card rv in mtc">${meeting('obook',PH)}</article></section>
-  ${TD.shots?`<section class="sec"><div class="sh"><h2>Shot map</h2><span class="ln"></span></div><article class="card rv"><h3>Who shoots from where</h3><p class="one">Red is where ${TM()} shoot more than the league, blue is less. Tap a player to see every 5-on-5 shot he's taken.</p>
-   <div class="zmap"><svg id="osmap" viewBox="1440 0 960 1020"></svg></div><div class="mpc">Shot data: MoneyPuck.com</div><div class="pchips" id="opc"><button class="pc on" data-p="-1">Team</button>${TD.shots.top.map((n,i)=>`<button class="pc" data-p="${i}">${n.split(' ').slice(-1)[0]}</button>`).join('')}</div><div class="pline" id="opl"></div></article></section>`:''}${styleMap()}`;
+  ${TD.shots?`<section class="sec"><div class="sh"><h2>Shot map</h2><span class="ln"></span></div><article class="card rv"><h3>Who shoots from where</h3><p class="one">Red is where ${TM()} shoot more than the league, blue is less. Pick a player to see every 5-on-5 shot he's taken.</p>
+   <label class="psel"><span>Show shots for</span><select id="opc"><option value="-1">The whole team</option>${TD.shots.top.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><div class="zmap"><svg id="osmap" viewBox="1440 0 960 1020"></svg></div><div class="mpc">Shot data: MoneyPuck.com</div><div class="pline" id="opl"></div></article></section>`:''}${styleMap()}`;
 }
 function initOff(){
   initMeeting('obook',window._OPH);try{initMap()}catch(e){}
   if(!TD.shots)return;
   let who=-1;const sv=$('#osmap'),S=TD.shots;
   const draw=()=>{let h=HALFRINK;if(who<0)h+=shotGrid(TD.grid);else S.pts.filter(p=>p[3]===who).sort((a,b)=>a[2]-b[2]).forEach(([x,y,e])=>{const cx=1200+x*12,cy=510-y*12;h+=e===2?`<circle cx="${cx}" cy="${cy}" r="17" fill="var(--tm)" stroke="#fff" stroke-width="4"/>`:e===1?`<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="var(--tm)" stroke-width="3.5" opacity=".55"/>`:`<circle cx="${cx}" cy="${cy}" r="6" fill="#9aa4b2" opacity=".5"/>`});
-    sv.innerHTML=h;$$('#opc .pc').forEach(b=>b.classList.toggle('on',+b.dataset.p===who));
+    sv.innerHTML=h;{const o=$('#opc');if(o)o.value=String(who)}
     if(who>=0){const n=S.top[who],s=TD.shooters[n],d_=s.g-s.xg;$('#opl').innerHTML=`<b>${n}</b><span>${s.att} shots · <em>${s.g} goals</em> · ${s.xg} expected</span><i class="${d_>=0?'up':'dn'}">${d_>=0?'+':''}${d_.toFixed(1)} vs expected</i>`}
     else $('#opl').innerHTML=`<span class="zt"><span><i style="background:#d6453d"></i>More than the NHL</span><span><i style="background:#2f6fd0"></i>Less</span></span>`};
-  $('#opc').onclick=e=>{const b=e.target.closest('.pc');if(b){who=+b.dataset.p;draw()}};draw();
+  $('#opc').onchange=e=>{who=+e.target.value;draw()};draw();
 }
 function defT(){
   const PH=DEF_PH();const t=T[MY];
@@ -2128,10 +2186,8 @@ function gkViewer(box,row){
     if(m==='eye')gkEye(B,E,row);else{B.innerHTML='<div class="lab"></div>';lab([{q:E.q,gid:E.gid,ros:E.ros,label:'',sub:dstr(E)}],0,B.querySelector('.lab'))}};
   box.querySelector('.gv-mode').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.m)};show('eye');
 }
-function gkList(rows,id){return `<div class="gkl" id="${id}">${rows.map((v,i)=>`<button class="gkr ${i?'':'on'}" data-i="${i}"><span><b>${v.label}${isNew(v.date)?'<i class="nw">New</i>':''}</b><small>${dshort(v.date)} · ${v.sit==='5-on-5'?'5v5':v.sit==='Power play'?'PP':v.sit} · ${v.dist} ft</small></span><span class="gkt">${gkTags(v).map(t=>`<i class="${t.split(' ')[0].toLowerCase()}">${t}</i>`).join('')}</span></button>`).join('')}</div>`}
-function wireList(root,rows,vbox){const L=root.querySelector('.gkl');if(!L||!rows.length)return;const go=(i,scroll)=>{L.querySelectorAll('.gkr').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gkViewer(vbox,rows[i]);
-  if(scroll){const tb=$('.tabs'),hd=$('header'),off=(tb?tb.getBoundingClientRect().bottom:0)+8,r=vbox.getBoundingClientRect();if(r.top<off||r.top>innerHeight*.55)try{scrollTo({top:r.top+scrollY-off,behavior:'smooth'})}catch(e){}}};
-  L.onclick=e=>{const b=e.target.closest('.gkr');if(b)go(+b.dataset.i,true)};go(0,false)}
+function gkList(rows,id){return pickSel(id,'Goal',rows.map(v=>`${v.label} · ${dshort(v.date)} · ${v.sit==='5-on-5'?'5v5':v.sit==='Power play'?'PP':v.sit} · ${v.dist} ft${gkTags(v).length?' · '+gkTags(v).join(', '):''}${isNew(v.date)?' · New':''}`))}
+function wireList(root,rows,vbox){const L=root.querySelector('select');if(!L||!rows.length)return;const go=i=>{L.value=String(i);gkViewer(vbox,rows[i])};L.onchange=()=>go(+L.value);go(0)}
 const svp=a=>a&&a[0]?1-a[1]/a[0]:null;
 function GK_PH(){const G_=TD.goalie,V=G_.view||[],gL=META.gkL||{},S=G_.svs||{},SL=META.svL||{},t=T[MY],ln=G_.name.split(' ').slice(-1)[0];
   const cnt=c=>V.filter(c[3]).length;
@@ -2147,7 +2203,7 @@ function GK_PH(){const G_=TD.goalie,V=G_.view||[],gL=META.gkL||{},S=G_.svs||{},S
   return [
   {k:'eyes',n:'His view',intro:`Every goal against ${ln} with tracking, drawn from where he stood, turning with the puck. Sorted by what he had to deal with. Flip to overhead for the full play.<span class="cav">Goals only: the NHL doesn't publish tracking for saves, so this shows what beat him, not how often he stops the same look. Save % covers every shot.</span>`,extra:`<div class="gkt6">${[['all','All goals',V.length]].concat(cats.map(x=>[x.c[0],x.c[1],x.n])).map(([k,l,n],i)=>`<button class="gkc ${i?'':'on'}" data-c="${k}">${l}<small>${n}</small></button>`).join('')}</div><div class="gkcd" id="gkcd"></div><div id="gklw"></div><div class="gvbox" id="gv1"></div>`,
    init:B=>{const pick=k=>{B.querySelectorAll('.gkc').forEach(b=>b.classList.toggle('on',b.dataset.c===k));const x=cats.find(y=>y.c[0]===k);
-     B.querySelector('#gkcd').innerHTML=x?`<p>${x.c[2]}</p><div class="gkcb"><span class="rd-b"><i style="width:${Math.round(x.s*100)}%"></i><em style="left:${Math.round(x.l*100)}%"></em></span><small><b>${P0(x.s)}</b> of his goals against · NHL ${P0(x.l)}</small></div>`:`<p>Latest first. Tap a goal to watch it from his side.</p>`;
+     B.querySelector('#gkcd').innerHTML=x?`<p>${x.c[2]}</p><div class="gkcb"><span class="rd-b"><i style="width:${Math.round(x.s*100)}%"></i><em style="left:${Math.round(x.l*100)}%"></em></span><small><b>${P0(x.s)}</b> of his goals against · NHL ${P0(x.l)}</small></div>`:`<p>Latest first. Pick a goal to watch it from his side.</p>`;
      const rows=x?V.filter(x.c[3]):V;B.querySelector('#gklw').innerHTML=rows.length?gkList(rows,'gkl1'):'<p class="one">None yet.</p>';if(rows.length)wireList(B.querySelector('#gklw'),rows,B.querySelector('#gv1'));else B.querySelector('#gv1').innerHTML=''};
      B.querySelector('.gkt6').onclick=e=>{const b=e.target.closest('.gkc');if(b)pick(b.dataset.c)};pick('all')},looks:[]},
   {k:'sv',n:'Save %',intro:`Every shot on goal ${ln} has faced this season, saves included, against every NHL goalie.`,extra:svBlock('By shot type',[['wrist','Wrist shots'],['snap','Snap shots'],['slap','Slap shots'],['back','Backhands'],['tip','Tips and deflections']])+svBlock('By distance',[['d1','Under 15 ft'],['d2','15–30 ft'],['d3','30–45 ft'],['d4','45 ft and out']])+svBlock('By situation',[['first','First shots'],['reb','Rebounds'],['ev','Even strength'],['pk','Penalty kill']]),looks:[]},
