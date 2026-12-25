@@ -1204,7 +1204,8 @@ const TRAITS=[
 function pickTraits(){
   const n=nT(), L=TRAITS.map(x=>{const r=R(x.k,false);return {...x,r,ext:Math.abs(r-(n+1)/2),isHi:r<=(n+1)/2}}).sort((a,b)=>b.ext-a.ext);
   const out=[];for(const x of L){if(out.length>=4)break;if(out.length===3&&!out.some(o=>o.side==='d')&&x.side!=='d')continue;if(out.length===3&&!out.some(o=>o.side==='o')&&x.side!=='o')continue;out.push(x)}
-  return out;
+  const ko=x=>{const k=(x.isHi?x.hi:x.lo).kick;return (x.side==='d'?10:0)+(/strength/i.test(k)?0:/style/i.test(k)?1:2)};
+  return out.sort((a,b)=>ko(a)-ko(b));
 }
 function report(){
   const t=T[MY];
@@ -1243,7 +1244,7 @@ const MATCH=[
 const TRK=[['rushF','Goals off the rush','rushF',false],['dumpF','Goals off a dump-in','dumpF',false],['foreF','Goals off winning it back','foreF',false],['netF','Goals from the net front','netF',false],['pointF','Goals from the point','pointF',false],['rushA','Rush goals allowed','rushA',true],['deepA','Goals allowed after their own offense','d_deep',true],['tipA','Tips and deflections allowed','tipA',true]];
 function trendsCard(){
   const TR=TD.trends||{}, n=nT();
-  const L=TRK.filter(([k])=>TR[k]&&TR[k].n).map(x=>({x,ext:Math.abs(R(x[2],false)-(n+1)/2)})).sort((a,b)=>b.ext-a.ext).slice(0,4).map(o=>o.x);
+  const L=TRK.filter(([k])=>TR[k]&&TR[k].n).map(x=>({x,ext:Math.abs(R(x[2],false)-(n+1)/2)})).sort((a,b)=>b.ext-a.ext).slice(0,4).map(o=>o.x).sort((a,b)=>(a[3]?1:0)-(b[3]?1:0));
   if(!L.length)return '';
   const row=([k,l,tk,bad])=>{const v=TR[k],d=v.l-v.s,small=v.l_n<12;const up=d>.07,dn=d<-.07;const good=bad?dn:up,worse=bad?up:dn;
     const verdict=small?'Small sample':up?'Up':dn?'Down':'Holding';
@@ -1398,7 +1399,7 @@ async function npanel(){
     if(NTAB==='gk'){const card=(G_,ab)=>{if(!G_)return `<div class="gkc"><p class="one">No goalie data.</p></div>`;const A_=G_.areas||{};const L=Object.entries(A_).filter(([nn,a])=>a&&a.p!=null&&a.sa>=15&&DANGER.includes(nn)).sort((a,b)=>a[1].p-b[1].p);
         return `<div class="gkc"><div class="gk-h"><div class="hs" style="width:58px;height:58px;border-color:${ab===MY?'var(--tm)':'#c0392b'}"><img src="https://assets.nhle.com/mugs/nhl/${META.season||'20262027'}/${G_.team}/${G_.pid}.png" alt="" onerror="this.remove()"></div><div><b>${G_.name}</b><small>${T[ab].name} · ${G_.gp} games</small></div></div>
          <div class="gstats sm">${G_.cards.slice(0,3).map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span><em>${c[2]}</em></div>`).join('')}</div>
-         ${L.length?`<div class="tks"><div><b>Weak spot</b><span>${L[0][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[0][1].sv||0).toFixed(3)}, better than ${Math.round(L[0][1].p*100)}% of goalies.</span></div><div><b>Strength</b><span>${L[L.length-1][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[L.length-1][1].sv||0).toFixed(3)}, better than ${Math.round(L[L.length-1][1].p*100)}%.</span></div></div>`:''}</div>`};
+         ${L.length?`<div class="tks"><div><b>Strength</b><span>${L[L.length-1][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[L.length-1][1].sv||0).toFixed(3)}, better than ${Math.round(L[L.length-1][1].p*100)}%.</span></div><div><b>Weak spot</b><span>${L[0][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[0][1].sv||0).toFixed(3)}, better than ${Math.round(L[0][1].p*100)}% of goalies.</span></div></div>`:''}</div>`};
       P.innerHTML=`<p class="one">Each team's season starter. Tonight's starter isn't confirmed here.</p><div class="gkg">${card(TD.goalie,MY)}${card(OD.goalie,op)}</div>`}
     else{const zones=[['Net front','ppn','net'],['Bumper','ppb','bump'],['Flank','ppw','wall'],['Up top','ppt','top']];
       const side=(A,AD,B,BD)=>{const ppn=zones.reduce((s_,z)=>s_+((AD.books||{})[z[1]]||{n:0}).n,0)||1,K=(BD.books||{}).pk||{n:0};
@@ -1953,38 +1954,47 @@ function gkEye(box,e,row){
   const at=(f,id)=>{const k=ids.indexOf(id);if(k<0)return null;const x=XY[f][2*k],y=XY[f][2*k+1];return x<0?null:[x*2,y*2]};
   const gkId=ids.find(p=>(ros[p]||{}).pos==='G'&&(ros[p]||{}).t!==q.team);
   const rel=q.rel!=null?q.rel:q.gf, f0=Math.max(0,rel-45), f1=Math.min(N-1,q.gf);
-  const CX=2252,CY=510,H=34,FOC=620,W=1000,HT=560,HOR=210;
-  const proj=(x,y,z=0)=>{const d=CX-x;if(d<18)return null;return [W/2-(y-CY)*FOC/d,HOR+(H-z)*FOC/d,d]};
+  const H=34,FOC=620,W=1000,HT=560,HOR=210;
+  const atF=(f,id)=>{const a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a,p=at(a,id),r=at(b,id);if(!p)return r;if(!r||t<=0)return p;return [p[0]+(r[0]-p[0])*t,p[1]+(r[1]-p[1])*t]};
+  // camera rides with the goalie and turns with the puck; smoothed both ways so it doesn't shake
+  const CAM=(()=>{const raw=[];let gp=[2252,510],pp=[1900,510];
+    for(let f=0;f<N;f++){const g=gkId!=null&&at(f,gkId);if(g)gp=[Math.min(2262,g[0]),Math.max(380,Math.min(640,g[1]))];const p=at(f,0);if(p)pp=p;
+      let a=Math.atan2(pp[1]-gp[1],pp[0]-gp[0]);let r=a-Math.PI;while(r<-Math.PI)r+=2*Math.PI;while(r>Math.PI)r-=2*Math.PI;r=Math.max(-1.1,Math.min(1.1,r));raw.push([gp[0],gp[1],Math.PI+r])}
+    const sm=(arr,k,al)=>{const o=arr.map(v=>v[k]);for(let f=1;f<o.length;f++)o[f]=o[f-1]+(o[f]-o[f-1])*al;for(let f=o.length-2;f>=0;f--)o[f]=o[f+1]+(o[f]-o[f+1])*al;return o};
+    const X=sm(raw,0,.3),Y=sm(raw,1,.3),A=sm(raw,2,.22);return X.map((x,f)=>[x,Y[f],A[f]])})();
+  let cx=2252,cy=510,th=Math.PI;
+  const setCam=f=>{const a=Math.floor(f),b=Math.min(N-1,a+1),t=f-a,P=CAM[a],Q=CAM[b];cx=P[0]+(Q[0]-P[0])*t;cy=P[1]+(Q[1]-P[1])*t;th=P[2]+(Q[2]-P[2])*t};
+  const proj=(x,y,z=0)=>{const dx=x-cx,dy=y-cy,c=Math.cos(th),sn=Math.sin(th),d=dx*c+dy*sn;if(d<18)return null;const l=-dx*sn+dy*c;return [W/2+l*FOC/d,HOR+(H-z)*FOC/d,d]};
   const seg=(x1,y1,x2,y2,cls)=>{const P=[];for(let i=0;i<=24;i++){const t=i/24;const p=proj(x1+(x2-x1)*t,y1+(y2-y1)*t);if(p)P.push(p)}return P.length>1?`<path class="${cls}" d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}"/>`:''};
   const circ=(cx,cy,r,cls)=>{const P=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const p=proj(cx+Math.cos(a)*r,cy+Math.sin(a)*r);if(p)P.push(p)}return P.length>1?`<path class="${cls}" d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}"/>`:''};
-  let rink=`<rect x="0" y="0" width="${W}" height="${HOR}" class="ge-sky"/><rect x="0" y="${HOR}" width="${W}" height="${HT-HOR}" class="ge-ice"/>`;
+  const rinkSVG=()=>{let rink=`<rect x="0" y="0" width="${W}" height="${HOR}" class="ge-sky"/><rect x="0" y="${HOR}" width="${W}" height="${HT-HOR}" class="ge-ice"/>`;
   rink+=seg(2240,0,0,0,'ge-bd')+seg(2240,1020,0,1020,'ge-bd')+seg(1500,0,1500,1020,'ge-bl')+seg(1200,0,1200,1020,'ge-rl')+seg(900,0,900,1020,'ge-bl');
   rink+=circ(2028,246,180,'ge-c')+circ(2028,774,180,'ge-c')+circ(1200,510,180,'ge-c');
-  [[2028,246],[2028,774],[1560,246],[1560,774]].forEach(([x,y])=>{const p=proj(x,y);if(p)rink+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${Math.max(2,12*FOC/p[2])}" ry="${Math.max(1,4*FOC/p[2])}" fill="#e7a3a3"/>`});
+  [[2028,246],[2028,774],[1560,246],[1560,774]].forEach(([x,y])=>{const p=proj(x,y);if(p)rink+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${Math.max(2,12*FOC/p[2])}" ry="${Math.max(1,4*FOC/p[2])}" fill="#e7a3a3"/>`});return rink};
   // posts of his own net, framing the view
   const frame=`<path d="M70 ${HT} V 120 Q 70 96 96 96 H ${W-96} Q ${W-70} 96 ${W-70} 120 V ${HT}" class="ge-net"/><path d="M0 ${HT-6} H ${W}" stroke="#b74a4a" stroke-width="8"/>`;
   const myTeam=q.team, defC='var(--gcol, #1d3557)';
-  box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g>${rink}</g><g class="ge-dyn"></g>${frame}<text x="${W/2}" y="130" text-anchor="middle" class="ge-lab">From his crease</text></svg>
+  box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g class="ge-rk"></g><g class="ge-dyn"></g>${frame}<text x="${W/2}" y="130" text-anchor="middle" class="ge-lab">From his crease</text></svg>
    <div class="ctrl"><button class="play" aria-label="Play"></button><div class="scrub"><div class="bar"></div><div class="fill"></div><div class="knob"></div></div><span class="tc"></span></div>
    <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
-  const dyn=box.querySelector('.ge-dyn'),fill=box.querySelector('.fill'),knob=box.querySelector('.knob'),tc=box.querySelector('.tc'),pb=box.querySelector('.play');
+  const rkG=box.querySelector('.ge-rk'),dyn=box.querySelector('.ge-dyn'),fill=box.querySelector('.fill'),knob=box.querySelector('.knob'),tc=box.querySelector('.tc'),pb=box.querySelector('.play');
   let fi=f0,playing=false,alive=true;
-  function draw(){const pk=at(fi,0),items=[];
-    for(const id of ids){if(id===0||id===gkId)continue;const p=at(fi,id);if(!p)continue;const pr=proj(p[0],p[1]);if(!pr)continue;items.push({id,p,pr})}
+  function draw(){setCam(fi);rkG.innerHTML=rinkSVG();const pk=atF(fi,0),items=[];
+    for(const id of ids){if(id===0||id===gkId)continue;const p=atF(fi,id);if(!p)continue;const pr=proj(p[0],p[1]);if(!pr)continue;items.push({id,p,pr})}
     // screens: anyone in the lane from the puck to the net
     const scr=new Set();if(pk){const vx=2268-pk[0],vy=510-pk[1],L2=vx*vx+vy*vy||1;items.forEach(o=>{if(o.id===q.scorer)return;const t=((o.p[0]-pk[0])*vx+(o.p[1]-pk[1])*vy)/L2;if(t<.15||t>.97)return;const dd=Math.abs((o.p[0]-pk[0])*vy-(o.p[1]-pk[1])*vx)/Math.sqrt(L2);if(dd<30)scr.add(o.id)})}
     items.sort((a,b)=>b.pr[2]-a.pr[2]);let h='';
     // puck trail
-    const tr=[];for(let k=Math.max(f0,fi-14);k<=fi;k++){const p=at(k,0);if(p){const r=proj(p[0],p[1]);if(r)tr.push(r)}}
+    const tr=[];for(let k=Math.max(f0,Math.ceil(fi)-14);k<=fi;k++){const p=at(k,0);if(p){const r=proj(p[0],p[1]);if(r)tr.push(r)}}
     if(tr.length>1)h+=`<path d="${tr.map((r,i)=>(i?'L':'M')+r[0].toFixed(1)+' '+r[1].toFixed(1)).join('')}" class="ge-tr"/>`;
     items.forEach(o=>{const [sx,sy,d]=o.pr,s=FOC/d,att=(ros[o.id]||{}).t===myTeam,w=Math.max(10,24*s),hh=Math.max(22,70*s),isS=o.id===q.scorer,isScr=scr.has(o.id);
       const col=att?'#c0392b':'var(--tm)';const num=(ros[o.id]||{}).n||'';
       h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/><rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#111" stroke-width="'+Math.max(2,3*s)+'" stroke-dasharray="6 4"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr&&w>12?`<text x="${sx}" y="${sy-hh-8}" text-anchor="middle" class="ge-sl">screen</text>`:''}${isS&&w>12?`<text x="${sx}" y="${sy-hh-8}" text-anchor="middle" class="ge-sh">${(ros[o.id]||{}).l||''}</text>`:''}</g>`});
     if(pk){const r=proj(pk[0],pk[1]);if(r)h+=`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${Math.max(3,9*FOC/r[2])}" ry="${Math.max(2,3.5*FOC/r[2])}" fill="#111"/>`}
-    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=rel?'Shot':`${((rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
-  let last=0;function tick(t){if(!alive||!playing)return;if(t-last>95){last=t;fi++;if(fi>f1){fi=f1;playing=false}draw()}requestAnimationFrame(tick)}
-  pb.onclick=()=>{if(fi>=f1)fi=f0;playing=!playing;draw();if(playing)requestAnimationFrame(tick)};
-  const sc=box.querySelector('.scrub');const seek=ev=>{const r=sc.getBoundingClientRect();fi=Math.round(f0+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*(f1-f0));draw()};
+    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=rel?'Shot':`${(Math.ceil(rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
+  let last=0;function tick(t){if(!alive||!playing)return;const dt=last?Math.min(100,t-last):16;last=t;fi+=dt/100;if(fi>=f1){fi=f1;playing=false}draw();if(playing)requestAnimationFrame(tick)}
+  pb.onclick=()=>{if(fi>=f1)fi=f0;playing=!playing;last=0;draw();if(playing)requestAnimationFrame(tick)};
+  const sc=box.querySelector('.scrub');const seek=ev=>{const r=sc.getBoundingClientRect();fi=f0+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*(f1-f0);draw()};
   sc.onpointerdown=ev=>{playing=false;sc.setPointerCapture(ev.pointerId);seek(ev);sc.onpointermove=seek};sc.onpointerup=()=>{sc.onpointermove=null};
   LAB={stop(){alive=false;playing=false}};
   fi=Math.max(f0,rel-25);draw();
