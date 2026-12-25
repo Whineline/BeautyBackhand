@@ -310,7 +310,7 @@ button{font:inherit;color:inherit}
 .pb-re{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;background:var(--tm);color:#fff;font:700 13px Archivo,sans-serif}
 .wnote{margin:12px 2px 0;font-weight:600;color:var(--ink2)}
 .watchb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;padding:11px 16px;border-radius:999px;border:2px solid var(--tm);color:var(--tm);font:400 18px/1 'MkNum','Permanent Marker',cursive}
-.watchb:before{content:"▶";font:12px Archivo,sans-serif}
+.watchb:before{content:"\25B6\FE0E";font:12px Archivo,sans-serif}
 .lesson .lab{margin-top:10px}
 
 .srink{background:var(--paper);border-radius:14px;padding:8px;margin-top:4px;cursor:pointer}.srink svg{display:block;width:100%;height:auto}
@@ -451,6 +451,144 @@ html,body{overflow-x:clip}
 .ngw li{padding:10px 12px;border-radius:12px;background:#fbf1f0;border-left:4px solid #c0392b}.ngw li.us{background:color-mix(in srgb,var(--tm) 8%,#fff);border-left-color:var(--tm)}
 .ngw li p{margin:0 0 6px;font:500 13.5px/1.45 Archivo,sans-serif;color:var(--ink)}.ngw li.them .fgo{background:#b3261e}
 @media(max-width:560px){.ngw{grid-template-columns:1fr}.gsb-t span{display:none}.gsb-t b{font-size:40px}.gxr{grid-template-columns:42px 22px 1fr auto;gap:8px;padding:8px 6px}.tp-l{font-size:12px}}
+
+/* sideways rows: fade + arrow on the side that has more */
+.hsw{position:relative;min-width:0}
+.hsw>*{transition:mask-position .2s}
+.hsw.cr>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.hsw.cl>:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.hsw.cl.cr>:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.hsb{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#fff;color:var(--tm);font:700 22px/1 Archivo,sans-serif;box-shadow:0 2px 8px rgba(23,32,44,.22);z-index:3}
+.hsb.l{left:-4px}.hsb.r{right:-4px}.hsw.cl>.hsb.l,.hsw.cr>.hsb.r{display:flex}
+.hsw.cr>.hsb.r{animation:hsn 1.6s ease-in-out 2}@keyframes hsn{0%,100%{transform:translateY(-50%)}50%{transform:translate(4px,-50%)}}
+.tabs.cr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 50px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 50px),transparent)}
+.tabs.cl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.tabs.cl.cr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 50px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 50px),transparent)}
+/* game center, structured */
+.gch{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px;font:700 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}.gch::after{content:'';flex:1;height:1px;background:var(--line);order:3}
+.gch small{order:2;font:500 12px Archivo,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.gc>div>.gch:first-child,#gc-last>.gch:first-child{margin-top:4px}
+.gcard{padding:0;overflow:hidden}
+.gsb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--tm) 7%,#fff),#fff);border-bottom:2px solid var(--line)}
+.gsb-t{display:flex;align-items:center;gap:10px;min-width:0}.gsb-t:last-child{flex-direction:row-reverse;text-align:right}
+.gsb-t img{width:44px;height:44px;object-fit:contain;flex:none}.gsb-t span{flex:1;min-width:0}.gsb-t span b{display:block;font:700 15px Archivo,sans-serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gsb-t span small{font:600 11px Archivo,sans-serif;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.gsb-t strong{font:400 48px/1 'Bebas Neue',sans-serif;color:var(--muted)}.gsb-t.me span b{color:var(--ink)}.gsb-t.me strong{color:var(--tm)}
+.gsb-m{text-align:center}.gsb-m em{display:block;font:400 22px 'Permanent Marker',cursive;color:var(--muted)}.gsb-m em.w{color:#1a7f4b}.gsb-m em.l{color:#b3261e}.gsb-m small{font:600 12px Archivo,sans-serif;color:var(--muted)}
+.gbody{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:0}
+.gcol{padding:4px 18px 18px;min-width:0}.gcol+.gcol{border-left:1px solid var(--line)}
+.gxl{display:grid;gap:2px}
+.gxp{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font:700 10.5px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gxe{font:500 13px Archivo,sans-serif;color:var(--muted);padding:2px 2px 6px}
+.gxr{all:unset;cursor:pointer;display:grid;grid-template-columns:44px 24px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid transparent;border-left:4px solid transparent}
+.gxr:hover{background:#f6f4ee}.gxr.on{background:color-mix(in srgb,var(--tm) 9%,#fff);border-color:color-mix(in srgb,var(--tm) 25%,#fff);border-left-color:var(--tm)}.gxr.them.on{background:#fbf1f0;border-color:#f0cfcb;border-left-color:#c0392b}
+.gxt{font:400 18px 'Bebas Neue',sans-serif;color:var(--muted);letter-spacing:.03em}.gxr img{width:22px;height:22px;object-fit:contain}
+.gxn{min-width:0}.gxn b{font:700 14.5px Archivo,sans-serif;color:var(--ink)}.gxn i{font:700 10px Archivo,sans-serif;font-style:normal;color:#fff;background:var(--ink2);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}.gxn small{display:block;font:500 12.5px Archivo,sans-serif;color:var(--muted);margin-top:1px}
+.gxr.us .gxn small{color:var(--tm)}.gxr.them .gxn small{color:#b3261e}
+.gxs{font:400 20px 'Bebas Neue',sans-serif;color:var(--ink2)}
+.gclab .lab{margin:0}.gclab>#lab>.lab-top,.gclab .lab-top{padding-top:4px}
+#lab.gcl{border:0}
+.ngh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-bottom:14px}
+.ngt{display:grid;justify-items:center;gap:2px;text-align:center}.ngt img{width:60px;height:60px;object-fit:contain}.ngt b{font:400 23px 'Bebas Neue',sans-serif;letter-spacing:.03em;color:var(--ink)}.ngt small{font:600 12px Archivo,sans-serif;color:var(--muted)}
+.ngm{text-align:center}.ngm span{display:block;font:400 28px 'Permanent Marker',cursive;color:var(--tm)}.ngm small{font:600 12.5px Archivo,sans-serif;color:var(--muted)}
+.tape{display:grid;margin:0 auto 6px;max-width:640px}
+.tp-r{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);text-align:center}.tp-r:last-child{border-bottom:0}
+.tp-hd{padding:0 0 4px;font:700 11px Archivo,sans-serif;letter-spacing:.13em;color:var(--muted)}
+.tp-l{font:600 13px Archivo,sans-serif;color:var(--ink2)}.tp-v b{font:400 22px 'Bebas Neue',sans-serif;color:var(--muted);letter-spacing:.02em}.tp-v small{display:block;font:500 11px Archivo,sans-serif;color:var(--muted)}.tp-v.b b{color:var(--tm)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.key{border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:4px solid #c0392b;background:#fff}.key.us{border-top-color:var(--tm)}
+.key-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.key-h b{font:400 20px 'Permanent Marker',cursive;color:#b3261e}.key.us .key-h b{color:var(--tm)}.key.them .fgo{background:#b3261e}
+.key-v{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.key-v>i{font:400 16px 'Permanent Marker',cursive;color:var(--muted);font-style:normal}
+.key-v>div{display:flex;gap:8px;align-items:flex-start;min-width:0}.key-v img{width:26px;height:26px;object-fit:contain;flex:none;margin-top:2px}
+.key-v span small{display:block;font:600 11.5px/1.3 Archivo,sans-serif;color:var(--muted)}.key-v span b{display:block;font:400 26px/1.05 'Bebas Neue',sans-serif;color:var(--ink);letter-spacing:.02em}.key-v span em{font:600 11.5px Archivo,sans-serif;font-style:normal;color:var(--ink2)}
+@media(max-width:900px){.gbody{grid-template-columns:1fr}.gcol+.gcol{border-left:0;border-top:1px solid var(--line)}.keys{grid-template-columns:1fr}}
+@media(max-width:560px){.gsb{padding:14px 12px}.gsb-t span b{font-size:13px}.gsb-t strong{font-size:42px}.gsb-t img{width:36px;height:36px}.gcol{padding:4px 12px 14px}.gxr{grid-template-columns:40px 22px 1fr auto;padding:8px 6px}.tp-l{font-size:12px}.hsb{width:26px;height:26px;font-size:19px}}
+
+.pb-intro{display:block;width:100%;font:500 13.5px/1.4 Archivo,sans-serif;color:var(--muted)}.pb-intro em{font-style:normal;font-weight:700;color:var(--tm)}
+.key .fgo{margin-top:12px}
+
+/* ---- team meeting ---- */
+.mt{margin-top:16px}
+.mt-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;counter-reset:s}
+.mt-s{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#f4f2ec;border:2px solid transparent;min-width:0}
+.mt-s i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:400 15px 'Bebas Neue',sans-serif;background:#fff;color:var(--muted)}
+.mt-s span{font:700 13px Archivo,sans-serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-s.on{background:#fff;border-color:var(--tm)}.mt-s.on i{background:var(--tm);color:#fff}.mt-s.on span{color:var(--ink)}
+.mt-ph{margin-top:12px}.mt-intro{margin:0 0 4px;font:500 15px/1.5 Archivo,sans-serif;color:var(--ink2)}
+.mt-lks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.mt-lk{all:unset;cursor:pointer;position:relative;overflow:hidden;padding:10px 12px 12px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.mt-lk b{display:block;font:700 14px Archivo,sans-serif;color:var(--ink)}.mt-lk small{font:500 12px Archivo,sans-serif;color:var(--muted)}
+.mt-lk i{position:absolute;left:0;bottom:0;height:4px;background:var(--tm);opacity:.35}.mt-lk.on{border-color:var(--tm)}.mt-lk.on i{opacity:1}
+.mt-look{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.lk-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lk-h h4{margin:0;font:400 24px 'Permanent Marker',cursive;color:var(--tm)}.lk-h em{font:400 15px 'Permanent Marker',cursive;color:var(--ink2);font-style:normal}
+.lk-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);margin:10px 0 12px}
+.lk-tabs button{all:unset;cursor:pointer;padding:9px 11px 8px;font:700 12.5px Archivo,sans-serif;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.lk-tabs button small{font-weight:600;color:var(--muted);opacity:.8}.lk-tabs button.on{color:var(--tm);border-color:var(--tm)}
+.why1{padding:12px 14px;border-radius:12px;background:#f7f5ef;margin-bottom:10px}.why1 p{margin:4px 0 0;font:500 15px/1.5 Archivo,sans-serif;color:var(--ink)}.why1.alt{background:#fbf1f0}.why1.alt .mk2{color:#b3261e}
+.rds{display:grid;gap:6px;margin:8px 0}
+.rd{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.rd.open{border-color:var(--tm)}
+.rd-h{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;grid-template-areas:'n v' 'b b';gap:6px 10px;padding:10px 12px;width:calc(100% - 24px)}
+div.rd-h{cursor:default}
+.rd-n{grid-area:n}.rd-n b{display:block;font:700 14px Archivo,sans-serif;color:var(--ink)}.rd-n small{font:500 12.5px/1.35 Archivo,sans-serif;color:var(--muted)}
+.rd-v{grid-area:v;text-align:right}.rd-v b{font:400 26px/1 'Bebas Neue',sans-serif;color:var(--tm)}.rd-v small{display:block;font:600 11px Archivo,sans-serif;color:var(--muted)}
+.rd-b{grid-area:b;position:relative;height:8px;border-radius:4px;background:#eceae4}.rd-b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--tm)}.rd-b em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#5b6675;border-radius:2px}
+.rd-d{padding:0 10px 10px}
+.rleg{display:flex;gap:14px;font:600 12px Archivo,sans-serif;color:var(--ink2)}.rleg i{display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--tm);margin-right:6px;vertical-align:2px}.rleg i.n{width:3px;height:12px;background:#5b6675;vertical-align:-2px}
+.gp-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.gp-p>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--tm) 7%,#fff);border:1px solid color-mix(in srgb,var(--tm) 18%,#fff)}
+.gp-p span{display:block;font:600 11.5px/1.3 Archivo,sans-serif;color:var(--ink2)}.gp-p b{display:block;font:400 28px/1.1 'Bebas Neue',sans-serif;color:var(--tm);letter-spacing:.02em}.gp-p em{font:400 14px 'Permanent Marker',cursive;color:var(--ink2);font-style:normal}
+.plan{display:grid;gap:8px;margin-top:8px}.plan>div{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:#f7f5ef}.plan i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tm);color:#fff;display:grid;place-items:center;font:400 17px 'Bebas Neue',sans-serif;font-style:normal}.plan b{display:block;font:700 14.5px Archivo,sans-serif;color:var(--ink)}.plan small{font:500 13px/1.4 Archivo,sans-serif;color:var(--ink2)}
+/* ---- game center tabs ---- */
+.gtabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);padding:0 12px;background:#fff}
+.gtabs button{all:unset;cursor:pointer;padding:11px 12px 9px;font:700 13px Archivo,sans-serif;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}.gtabs button.on{color:var(--tm);border-color:var(--tm)}
+.gpanel{padding:4px 18px 18px;min-height:220px}
+.gpanel .gbody{margin:0 -18px -18px}.gpanel .gcol{padding:4px 18px 18px}
+.tks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.tks>div{padding:10px 12px;border-radius:12px;background:#f7f5ef}.tks b{display:block;font:400 18px 'Permanent Marker',cursive;color:var(--tm)}.tks span{font:500 13.5px/1.4 Archivo,sans-serif;color:var(--ink)}
+.ptab{width:100%;border-collapse:collapse;font:600 13px Archivo,sans-serif}.ptab th{font:700 10.5px Archivo,sans-serif;letter-spacing:.1em;color:var(--muted);text-align:center;padding:4px}.ptab th:first-child,.ptab td:first-child{text-align:left}
+.ptab td{padding:7px 4px;text-align:center;border-top:1px dashed var(--line);color:var(--ink2)}.ptab td img{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:6px}.ptab td b{font:400 20px 'Bebas Neue',sans-serif;color:var(--ink)}.ptab td small{display:block;font-size:11px;color:var(--muted)}.ptab tr.me td b{color:var(--tm)}
+.tstat{display:grid;max-width:520px;margin:0 auto}
+.mapf{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.mapf .seg{margin:0}
+.flow{width:100%;height:auto;display:block}
+.idg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.idr{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;margin-bottom:6px;background:color-mix(in srgb,var(--tm) 7%,#fff);border-left:4px solid var(--tm)}.idr.them{background:#fbf1f0;border-left-color:#c0392b}
+.idr b{display:block;font:700 13.5px Archivo,sans-serif;color:var(--ink)}.idr small{font:500 12px Archivo,sans-serif;color:var(--muted)}.idr em{font:400 20px 'Bebas Neue',sans-serif;font-style:normal;color:var(--ink2);text-align:right;white-space:nowrap}.idr em small{display:block;font:500 11px Archivo,sans-serif}
+.pls{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ptab.pl td{font-size:12.5px}.ptab.pl td small{display:inline;margin-left:3px}.ptab.pl tr.more{display:none}.plall .ptab.pl tr.more{display:table-row}.plt .gch img{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:4px}
+.glr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 4px;border-top:1px dashed var(--line);font:500 12.5px Archivo,sans-serif;color:var(--ink2)}.glr b{color:var(--ink)}.glr em{font-style:normal;font-weight:700;color:var(--tm)}
+.plmore{margin-top:10px}
+.tl4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.tl4>div{padding:10px 12px;border-radius:12px;background:#fbf1f0}.tl4 b{display:block;font:700 13.5px Archivo,sans-serif;color:var(--ink)}.tl4 span{font:500 12.5px Archivo,sans-serif;color:var(--ink2)}.tl4 em{display:block;font:400 14px 'Permanent Marker',cursive;color:#b3261e;font-style:normal}
+a.fgo{display:inline-block;text-decoration:none}
+.gkg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gkc{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.gkc .gk-h b{display:block;font:700 15px Archivo,sans-serif}.gkc .gk-h small{font:500 12px Archivo,sans-serif;color:var(--muted)}.gstats.sm{margin:10px 0}.gstats.sm>div b{font-size:22px}
+.stm{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}.stm-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.stm-h img{width:24px;height:24px;object-fit:contain}.stm-h b{font:700 14px Archivo,sans-serif;flex:1}.stm-h em{font:400 18px 'Bebas Neue',sans-serif;font-style:normal;color:var(--ink2)}
+.stz{margin-top:8px}.stz-r{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font:600 13px Archivo,sans-serif;color:var(--ink2);text-align:center}.stz-r span:first-child{text-align:left}.stz-r b{font:400 19px 'Bebas Neue',sans-serif;color:var(--ink)}.stz-r small{color:var(--muted)}.stz-hd{border:0;font:700 10.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stm-f{margin:8px 0 0;font:500 13px Archivo,sans-serif;color:var(--ink2)}
+.lm{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:14px;background:#f7f5ef}.lm small{display:block;font:600 12px Archivo,sans-serif;color:var(--muted)}.lm b{font:400 34px 'Bebas Neue',sans-serif}.lm b.w{color:#1a7f4b}.lm b.l{color:#b3261e}
+@media(max-width:700px){.mt-steps{grid-template-columns:1fr 1fr}.gp-p{grid-template-columns:1fr}.gp-p>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gp-p span{flex:1 1 100%}.idg,.pls,.gkg{grid-template-columns:1fr}.gpanel{padding:4px 12px 14px}.gpanel .gbody{margin:0 -12px -14px}.mt-look{padding:12px}}
+
+/* ---- goalie: his view ---- */
+.gvg{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:14px;margin-top:6px}
+.gkl{display:grid;gap:4px;max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.gkr{all:unset;cursor:pointer;display:grid;gap:4px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--line);background:#fff}
+.gkr.on{border-color:color-mix(in srgb,var(--tm) 30%,#fff);border-left-color:var(--tm);background:color-mix(in srgb,var(--tm) 7%,#fff)}
+.gkr b{display:block;font:700 13.5px Archivo,sans-serif;color:var(--ink)}.gkr small{font:500 12px Archivo,sans-serif;color:var(--muted)}
+.gkt{display:flex;gap:4px;flex-wrap:wrap}.gkt i{font:700 10.5px Archivo,sans-serif;font-style:normal;padding:2px 6px;border-radius:5px;background:#eceae4;color:var(--ink2)}
+.gkt i.screened{background:#ece7ff;color:#5b3fd6}.gkt i.had{background:#fdf0d5;color:#9a6a00}.gkt i.rebound{background:#fbe3e0;color:#b3261e}.gkt i.clean{background:#e3edfb;color:#2558b0}
+.gv-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.gv-h .seg{margin:0}.gv-t{font:600 12.5px Archivo,sans-serif;color:var(--muted)}
+.ge{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.ge-svg{display:block;width:100%;height:auto}
+.ge-sky{fill:#e9edf2}.ge-ice{fill:#f7fafd}.ge-bd{stroke:#c3ccd8;stroke-width:4;fill:none}.ge-bl{stroke:#8fa9d6;stroke-width:5;fill:none}.ge-rl{stroke:#e0a0a0;stroke-width:5;fill:none}.ge-c{stroke:#d3dae4;stroke-width:2.5;fill:none}
+.ge-net{fill:none;stroke:#c0392b;stroke-width:14;stroke-linecap:round;opacity:.85}
+.ge-lab{font:400 18px 'Permanent Marker',cursive;fill:#9aa4b2}
+.ge-tr{fill:none;stroke:#111;stroke-width:2.5;stroke-dasharray:3 6;opacity:.55}
+.ge-n{font-family:'Bebas Neue',sans-serif;fill:#fff}.ge-sl{font:400 15px 'Permanent Marker',cursive;fill:#111}.ge-sh{font:400 15px 'Permanent Marker',cursive;fill:#c0392b}
+.ge .ctrl{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.ge-tags{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}.ge-tags span{font:700 11.5px Archivo,sans-serif;padding:3px 8px;border-radius:6px;background:var(--tm);color:#fff}.ge-tags em{font:500 12px Archivo,sans-serif;font-style:normal;color:var(--ink2);padding:3px 0}
+.gkc4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.gkc{all:unset;cursor:pointer;display:grid;gap:6px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff}.gkc.on{border-color:var(--tm)}
+.gkc b{font:400 17px 'Permanent Marker',cursive;color:var(--tm)}.gkcn{font:400 32px/1 'Bebas Neue',sans-serif;color:var(--ink)}.gkcn small{font:600 12px Archivo,sans-serif;color:var(--muted);margin-left:4px}.gkc>small{font:600 12px Archivo,sans-serif;color:var(--muted)}
+.gkcd{margin:4px 0 8px!important}
+.svs{display:grid;gap:4px;margin-bottom:8px}.svr{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f7f5ef}
+.svl{font:700 13.5px Archivo,sans-serif;color:var(--ink)}.svl small{display:block;font:500 11.5px Archivo,sans-serif;color:var(--muted)}
+.svb{text-align:right}.svb b{font:400 24px/1 'Bebas Neue',sans-serif;color:var(--ink)}.svb small{display:block;font:500 11px Archivo,sans-serif;color:var(--muted)}
+.svd{text-align:center;font:400 20px 'Bebas Neue',sans-serif;border-radius:8px;padding:2px 0}.svd.up{color:#1a7f4b;background:#e3f4ea}.svd.dn{color:#b3261e;background:#fbe3e0}
+.gwh{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.gws{display:grid;gap:8px}.gws>div{padding:12px;border-radius:12px;background:#f7f5ef}.gws b{display:block;font:400 30px/1 'Bebas Neue',sans-serif;color:var(--tm)}.gws span{display:block;font:600 13px Archivo,sans-serif;color:var(--ink)}.gws em{font:500 12px Archivo,sans-serif;font-style:normal;color:var(--muted)}
+@media(max-width:900px){.gvg{grid-template-columns:1fr}.gkl{max-height:260px}.gkc4{grid-template-columns:1fr 1fr}.gwh{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -786,7 +924,7 @@ function player(box,key){
     const pk=st.puck?st.p[st.puck]:(st.pp||st.p[P.puck]);h+=`<circle class="pkm" r="16" style="transform:translate(${pk[0]+(st.puck?34:0)}px,${pk[1]+(st.puck?26:0)}px)"/>`;
     const [vx,,vw]=P.vb;h+=`<g class="dlab"><text x="${vx+vw/2}" y="62" text-anchor="middle">attacking →</text></g>`;
     svg.setAttribute('viewBox',P.vb.join(' '));svg.innerHTML=h;svg.querySelectorAll('.mk.new').forEach(p=>drawIn(p,650));
-    const say=si<0?`<b>${P.title}</b><span>Press play, or step through it.</span>`:(P.steps[si].say?`<b>${si+1}.</b><span>${P.steps[si].say}</span>`:`<b>${si+1}.</b><span>Shot.</span>`);
+    const say=si<0?`<span class="pb-intro">Tap <em>Play it</em> to run the play, or › to go one step at a time.</span>`:(P.steps[si].say?`<b>${si+1}.</b><span>${P.steps[si].say}</span>`:`<b>${si+1}.</b><span>Shot.</span>`);
     box.querySelector('.pb-say').innerHTML=say;box.querySelector('.pb-dots').innerHTML=P.steps.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('');
   }
   const go=d=>{si=Math.max(-1,Math.min(P.steps.length-1,si+d));draw()};
@@ -994,7 +1132,7 @@ async function render(){
   const t=T[MY];
   let h=hero(t,TAB)+tabbar();
   const V={offense:[offT,initOff],defense:[defT,initDef],special:[stT,initST],goalie:[gT,initG],learn:[learnT,initLearn]}[TAB];
-  if(V) h+=V[0](); else h+=gameCenter()+snapshot()+trendsCard()+report()+styleMap();
+  if(V) h+=V[0](); else h+=snapshot()+report()+trendsCard()+gameCenter()+styleMap();
   $('#view').innerHTML=h;
   drawIn($('#hring'),900,150);
   $$('.wb-play .dr').forEach((p,i)=>drawIn(p,900,300+i*180));
@@ -1015,7 +1153,8 @@ const DEFM=[
  {k:'tipA',good:'They own the net front',bad:'Beaten at the net front',gl:()=>`Only ${P0(T[MY].tipA)} of goals against are tips or deflections, ${rp('tipA',true)}.`,bl:()=>`${P0(T[MY].tipA)} of goals against are tips or deflections, ${rp('tipA',false)}.`,v:()=>P0(T[MY].tipA),vl:'of goals against are tips or deflections'},
  {k:'sapg',good:'Nothing gets through',bad:'Too many shots against',gl:()=>`${T[MY].sapg.toFixed(1)} shots against a game, ${rp('sapg',true)}.`,bl:()=>`${T[MY].sapg.toFixed(1)} shots against a game, ${rp('sapg',false)}.`,v:()=>T[MY].sapg.toFixed(1),vl:'shots against per game'}];
 function defSplit(){const L=DEFM.map(m=>({...m,r:R(m.k,true)})).sort((a,b)=>a.r-b.r);return [L[0],L[L.length-1]]}
-function weakArea(){const A_=(TD.goalie||{}).areas||{};const L=Object.entries(A_).filter(([n,a])=>a&&a.p!=null&&a.sa>=15&&GAREAS.some(g=>g[0]===n));L.sort((a,b)=>a[1].p-b[1].p);return L.length?L[0][0]:null}
+const DANGER=['Crease','Low Slot','High Slot','L Circle','R Circle','L Net Side','R Net Side'];
+function weakArea(){const A_=(TD.goalie||{}).areas||{};const L=Object.entries(A_).filter(([n,a])=>a&&a.p!=null&&a.sa>=15&&DANGER.includes(n));L.sort((a,b)=>a[1].p-b[1].p);return L.length?L[0][0]:null}
 const areaName=n=>n?n.replace('L ','left ').replace('R ','right ').toLowerCase():'';
 function heroText(t,tab){
   const sm=`<small>${t.place} ${t.name}</small>`;
@@ -1063,7 +1202,7 @@ function report(){
       return `<div class="vis"><div class="vl"><span>How their goals start</span></div><div class="bnote">Dump-ins: ${ord(R('dumpF'))} most in NHL</div><div class="stk"><b class="me">${MY}</b><div class="bar3">${us.map((v,i)=>seg(C[i],v)).join('')}</div><b>NHL</b><div class="bar3">${lg.map((v,i)=>seg(C[i],v)).join('')}</div></div><div class="leg">${['Carried in','Already set up','Dumped in'].map((l,i)=>`<span><i style="background:${C[i]}"></i>${l}</span>`).join('')}</div></div>`}
     return `<div class="vis"><div class="vl"><span>${x.lab||'Every team'}</span><span>all ${nT()} teams</span></div>${strip(x.k,'',x.fmt||(v=>pct(v)),!x.isHi,true,x.isHi?'most':'fewest')}</div>`};
   const L=pickTraits();
-  return `<section class="sec"><div class="sh"><h2>Scouting report</h2><span class="ln"></span><small>How ${TM()} actually play</small></div><div class="rep">
+  return `<section class="sec"><div class="sh"><h2>Team identity</h2><span class="ln"></span><small>What makes ${TM()} who they are</small></div><div class="rep">
   ${L.map((x,i)=>{const c=x.isHi?x.hi:x.lo;return card('0'+(i+1),c.kick,c.head,c.one(t),visOf(x))}).join('')}
   </div><div class="rdots">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>`;
 }
@@ -1092,64 +1231,183 @@ function trendsCard(){
   return `<section class="sec"><article class="card rv"><div class="kick">Identity check</div><h3>Is it holding?</h3><p class="one">The looks that define ${TM()}, last 10 games against the whole season.</p><div class="trs">${L.map(row).join('')}</div><div class="pleg2"><span><i class="n"></i>Season</span><span><i class="n2"></i>Last 10 games</span></div></article></section>`;
 }
 
-/* ================= game center: last games (scoreboard + goal timeline + replay) and next game ================= */
-let GCV=null;
+/* ================= game center: past games and next game, each in tabs ================= */
+let GCV=null, GTAB='recap', NTAB='match';
+const MLAB={rushF:['Off the rush','Goals off the rush','Rush goals allowed',v=>pct(v)],dumpF:['Dump-ins','Goals off a dump-in','Dump-in goals allowed',v=>pct(v)],netF:['The net front','Goals from the net front','Tips and deflections allowed',v=>pct(v)],foreF:['The forecheck','Goals off winning it back','Goals off own-end turnovers',v=>pct(v)],pp:['Special teams','Power play','Penalty kill',v=>(v*100).toFixed(1)+'%']};
+const gch=(t,x)=>`<div class="gch"><span>${t}</span>${x||''}</div>`;
+const oppTD=a=>TDC[a]?Promise.resolve(TDC[a]):fj(`t/${a}.json`).then(d=>(TDC[a]=d));
+const sitShort=s=>({'Power play':'PP','Shorthanded':'SH','Empty net':'EN'})[s]||(s&&s!=='5-on-5'?s:'');
 function gameCenter(){
   const G=TD.games||[], N=TD.next;if(!G.length&&!N)return '';
   if(!GCV){const h=N&&N.start?(new Date(N.start)-Date.now())/36e5:99;GCV=(h>-3&&h<20)||!G.length?'next':'last'}
   if(!N)GCV='last';
-  return `<section class="sec gc"><div class="sh"><h2>Game center</h2><span class="ln"></span></div>
-  ${N&&G.length?`<div class="seg gcseg"><button data-v="last" class="${GCV==='last'?'on':''}">Last games</button><button data-v="next" class="${GCV==='next'?'on':''}">Next game</button></div>`:''}
+  return `<section class="sec gc" id="gcenter"><div class="sh"><h2>Game center</h2><span class="ln"></span></div>
+  ${N&&G.length?`<div class="seg gcseg"><button data-v="last" class="${GCV==='last'?'on':''}">Past games</button><button data-v="next" class="${GCV==='next'?'on':''}">Next game</button></div>`:''}
   <div id="gc-last" ${GCV==='last'?'':'hidden'}>${G.length?`<div class="fgames">${G.map((g,i)=>{const home=g.home===MY,op=home?g.away:g.home;return `<button class="fg ${i?'':'on'}" data-g="${i}"><small>${dshort(g.date)}</small><span><img src="${T[op]?T[op].logo:''}" alt="">${home?'vs':'at'} ${op}</span><b class="${(g.res||'')[0]==='W'?'w':(g.res||'')[0]==='L'?'l':''}">${g.res||'Final'}</b></button>`}).join('')}</div>
-   <article class="card gcard"><div class="gsb" id="gsb"></div><div class="gxl" id="gxl"><div class="loading sm">Loading…</div></div></article>
-   <div class="lab rv in gclab"><div id="lab"></div></div>`:''}</div>
-  <div id="gc-next" ${GCV==='next'?'':'hidden'}>${N?nextGame():''}</div></section>`;
+   <article class="card gcard"><div class="gsb" id="gsb"></div><div class="gtabs" id="gtabs">${[['recap','Recap'],['goals','Goals'],['map','Shot map'],['flow','Flow'],['ident','Identity'],['players','Players']].map(([k,n])=>`<button data-t="${k}" class="${k===GTAB?'on':''}">${n}</button>`).join('')}</div><div class="gpanel" id="gpanel"><div class="loading sm">Loading…</div></div></article>`:''}</div>
+  <div id="gc-next" ${GCV==='next'?'':'hidden'}>${N?nextShell():''}</div></section>`;
 }
+let GG=null, GGM=null;
 function initGC(){
-  const sg=$('.gcseg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;GCV=b.dataset.v;$$('.gcseg button').forEach(x=>x.classList.toggle('on',x===b));$('#gc-last').hidden=GCV!=='last';$('#gc-next').hidden=GCV!=='next';if(GCV!=='last'){try{LAB.stop()}catch(e){}}};
-  if((TD.games||[]).length)labGame(TD._open||0);
+  const sg=$('.gcseg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;GCV=b.dataset.v;$$('.gcseg button').forEach(x=>x.classList.toggle('on',x===b));$('#gc-last').hidden=GCV!=='last';$('#gc-next').hidden=GCV!=='next';try{LAB.stop()}catch(e){};hsUpdate();if(GCV==='last'&&!GG&&(TD.games||[]).length)labGame(TD._open||0)};
+  const gt=$('#gtabs');if(gt)gt.onclick=e=>{const b=e.target.closest('button');if(!b)return;GTAB=b.dataset.t;gt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));gpanel()};
+  const fgs=$('.fgames');if(fgs)fgs.onclick=e=>{const b=e.target.closest('.fg');if(b)labGame(+b.dataset.g)};
+  GG=null;if((TD.games||[]).length)labGame(TD._open||0);
+  if(TD.next)initNext();
 }
-const sitShort=s=>({'Power play':'PP','Shorthanded':'SH','Empty net':'EN'})[s]||(s&&s!=='5-on-5'?s:'');
 async function labGame(i=0){
   const G=TD.games||[];if(!G.length)return;
   $$('.fg').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));
-  const fgs=$('.fgames');if(fgs)fgs.onclick=e=>{const b=e.target.closest('.fg');if(b)labGame(+b.dataset.g)};
-  const gm=G[i];let g;try{g=await gameF(gm.gid)}catch(e){$('#gxl').innerHTML='<div class="loading sm">This game didn\'t load.</div>';$('#gsb').innerHTML='';$('#lab').innerHTML='';return}
-  if(!$('#gxl'))return;
-  // scoreboard
+  GGM=G[i];let g;try{g=await gameF(GGM.gid)}catch(e){$('#gpanel').innerHTML='<div class="loading sm">This game didn\'t load.</div>';return}
+  GG=g;if(!$('#gsb'))return;
   const sc={};sc[g.home]=0;sc[g.away]=0;g.goals.forEach(q=>sc[q.team]=(sc[q.team]||0)+1);
-  const res=gm.res||'', so=/SO/.test(res), ot=/OT/.test(res);
+  const res=GGM.res||'', so=/SO/.test(res), ot=/OT/.test(res);
   if(res){const m=/(\d+)-(\d+)/.exec(res);if(m){const op=g.home===MY?g.away:g.home;sc[MY]=+m[1];sc[op]=+m[2]}}
-  const side=(ab)=>`<div class="gsb-t ${ab===MY?'me':''}"><img src="${T[ab]?T[ab].logo:''}" alt=""><span>${T[ab]?T[ab].name:ab}</span><b>${sc[ab]}</b></div>`;
-  $('#gsb').innerHTML=`${side(g.away)}<div class="gsb-m"><em class="${res[0]==='W'?'w':res[0]==='L'?'l':''}">${res?(res[0]==='W'?'Win':'Loss'):'Final'}${so?' · SO':ot?' · OT':''}</em><small>${dshort(g.date)}</small></div>${side(g.home)}`;
-  // timeline by period
-  const items=g.goals.map(q=>({q,ros:g.ros,label:`${nm(g,q.scorer)} · P${q.per} ${q.t}`,tag:q.tag}));
-  const per={};g.goals.forEach((q,k)=>{(per[q.per]=per[q.per]||[]).push(k)});
-  const pname=p=>p<=3?['1st period','2nd period','3rd period'][p-1]:'Overtime';
-  const row=k=>{const q=g.goals[k],us=q.team===MY,tg=q.tag||{},t_=q.none?'No tracking':us?tg.t:(tg.td||tg.t),[a,h]=(q.score||'').split('-');
-    return `<button class="gxr ${us?'us':'them'}" data-q="${k}"><span class="gxt">${q.t}</span><img src="${T[q.team]?T[q.team].logo:''}" alt=""><span class="gxn"><b>${nm(g,q.scorer)}</b>${sitShort(q.sit)?`<i>${sitShort(q.sit)}</i>`:''}<small>${t_||''}</small></span><span class="gxs">${a!=null?`${a}–${h}`:''}</span></button>`};
-  let h='';[1,2,3,4,5].forEach(p=>{if(p<=3||per[p])h+=`<div class="gxp"><span>${pname(p)}</span></div>${(per[p]||[]).map(row).join('')||'<div class="gxe">No goals</div>'}`});
-  if(so)h+=`<div class="gxp"><span>Shootout</span></div><div class="gxe">${res[0]==='W'?'Won':'Lost'} in the shootout</div>`;
-  $('#gxl').innerHTML=h||'<div class="gxe">No goals</div>';
-  const pick=k=>{$$('#gxl .gxr').forEach(b=>b.classList.toggle('on',+b.dataset.q===k));if(items[k])lab(items,k)};
-  $('#gxl').onclick=e=>{const b=e.target.closest('.gxr');if(b)pick(+b.dataset.q)};
-  if(items.length)pick(0);else $('#lab').innerHTML='';
+  const side=ab=>`<div class="gsb-t ${ab===MY?'me':''}"><img src="${T[ab]?T[ab].logo:''}" alt=""><span><b>${T[ab]?T[ab].name:ab}</b><small>${ab===g.home?'Home':'Away'}</small></span><strong>${sc[ab]}</strong></div>`;
+  $('#gsb').innerHTML=`${side(g.away)}<div class="gsb-m"><em class="${res[0]==='W'?'w':res[0]==='L'?'l':''}">${res?(res[0]==='W'?'Win':'Loss'):'Final'}</em><small>${so?'Shootout':ot?'Overtime':'Final'} · ${dshort(g.date)}</small></div>${side(g.home)}`;
+  gpanel();
 }
-function nextGame(){
-  const N=TD.next, op=N.home===MY?N.away:N.home, O=T[op], M=T[MY];if(!O)return '';
+function gtag(q){const us=q.team===MY,tg=q.tag||{};return q.none?'No tracking':us?tg.t:(tg.td||tg.t)}
+function gpanel(){
+  const g=GG,P=$('#gpanel');if(!g||!P)return;try{LAB.stop()}catch(e){}
+  const op=g.home===MY?g.away:g.home, M=T[MY], O=T[op]||{name:op}, B=g.box||{}, bm=B[MY]||{}, bo=B[op]||{};
+  if(GTAB==='recap'){
+    const tk=[];
+    if(bm.sog!=null)tk.push([bm.sog>bo.sog?`Out-shot the ${O.name}`:bm.sog<bo.sog?`Out-shot by the ${O.name}`:'Even on shots',`Shots on goal: ${M.name} ${bm.sog||0}, ${O.name} ${bo.sog||0}.`]);
+    if(bm.slot!=null)tk.push([(bm.slot||0)>(bo.slot||0)?'Won the slot':(bm.slot||0)<(bo.slot||0)?'Lost the slot':'Even in the slot',`Shots from the slot: ${M.name} ${bm.slot||0}, ${O.name} ${bo.slot||0}.`]);
+    const story=(team,label)=>{const L=g.goals.filter(q=>q.team===team&&!q.none).map(gtag);if(!L.length)return null;const c={};L.forEach(x=>c[x]=(c[x]||0)+1);const [t,n]=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return [label,`${n} of ${g.goals.filter(q=>q.team===team).length} ${T[team]?T[team].name:team} goals: ${t.toLowerCase()}.`]};
+    const s1=story(MY,'How they scored'),s2=story(op,'How they were scored on');if(s1)tk.push(s1);if(s2)tk.push(s2);
+    const pp=g.goals.filter(q=>q.team===MY&&q.sit==='Power play').length,ppa=g.goals.filter(q=>q.team===op&&q.sit==='Power play').length;
+    tk.push(['Special teams',`Power-play goals: ${M.name} ${pp}, ${O.name} ${ppa}. Penalties: ${M.name} ${bm.pen||0}, ${O.name} ${bo.pen||0}.`]);
+    const pers=[1,2,3].concat((g.shots||[]).some(s=>s[0]>3)||g.goals.some(q=>q.per>3)?[4]:[]);
+    const sog=(ab,p)=>(g.shots||[]).filter(s=>(s[2]===1)===(ab===g.home)&&s[0]===p&&(s[5]===1||s[5]===2)).length;
+    const gl=(ab,p)=>g.goals.filter(q=>q.team===ab&&q.per===p).length;
+    const prow=ab=>`<tr class="${ab===MY?'me':''}"><td><img src="${T[ab]?T[ab].logo:''}" alt="">${ab}</td>${pers.map(p=>`<td><b>${gl(ab,p)}</b><small>${sog(ab,p)}</small></td>`).join('')}<td><b>${g.goals.filter(q=>q.team===ab).length}</b><small>${(B[ab]||{}).sog||0}</small></td></tr>`;
+    const st=[['Shots on goal','sog'],['Shot attempts','att'],['Slot shots','slot'],['Faceoffs won','fo'],['Hits','hit'],['Blocked shots','blk'],['Giveaways','gv'],['Takeaways','tk'],['Penalties','pen']];
+    P.innerHTML=`${gch('Takeaways')}<div class="tks">${tk.map(([h,p])=>`<div><b>${h}</b><span>${p}</span></div>`).join('')}</div>
+     ${gch('By period','<small>goals · shots</small>')}<table class="ptab"><tr><th></th>${pers.map(p=>`<th>${p>3?'OT':p}</th>`).join('')}<th>T</th></tr>${prow(g.away)}${prow(g.home)}</table>
+     ${gch('Team stats')}<div class="tstat"><div class="tp-r tp-hd"><span>${MY}</span><span class="tp-l"></span><span>${op}</span></div>${st.map(([l,k])=>{const a=bm[k]||0,b=bo[k]||0,lowGood=k==='gv'||k==='pen';const ab=lowGood?a<b:a>b,bb=lowGood?b<a:b>a;return `<div class="tp-r"><span class="tp-v ${ab?'b':''}"><b>${a}</b></span><span class="tp-l">${l}</span><span class="tp-v ${bb?'b':''}"><b>${b}</b></span></div>`}).join('')}</div>`;
+  }
+  else if(GTAB==='goals'){
+    const items=g.goals.map(q=>({q,ros:g.ros,label:`${nm(g,q.scorer)} · P${q.per} ${q.t}`,tag:q.tag}));
+    const per={};g.goals.forEach((q,k)=>{(per[q.per]=per[q.per]||[]).push(k)});
+    const pname=p=>p<=3?['1st period','2nd period','3rd period'][p-1]:'Overtime';const res=GGM.res||'',so=/SO/.test(res);
+    const row=k=>{const q=g.goals[k],us=q.team===MY,[a,h]=(q.score||'').split('-');return `<button class="gxr ${us?'us':'them'}" data-q="${k}"><span class="gxt">${q.t}</span><img src="${T[q.team]?T[q.team].logo:''}" alt=""><span class="gxn"><b>${nm(g,q.scorer)}</b>${sitShort(q.sit)?`<i>${sitShort(q.sit)}</i>`:''}<small>${gtag(q)||''}</small></span><span class="gxs">${a!=null?`${a}–${h}`:''}</span></button>`};
+    let h='';[1,2,3,4,5].forEach(p=>{if(p<=3||per[p])h+=`<div class="gxp"><span>${pname(p)}</span></div>${(per[p]||[]).map(row).join('')||'<div class="gxe">No goals</div>'}`});
+    if(so)h+=`<div class="gxp"><span>Shootout</span></div><div class="gxe">${res[0]==='W'?'Won':'Lost'} in the shootout</div>`;
+    P.innerHTML=`<div class="gbody"><div class="gcol">${gch('The goals','<small>Tap one to watch it</small>')}<div class="gxl" id="gxl">${h}</div></div><div class="gcol gplay">${gch('The replay')}<div class="gclab"><div id="lab"></div></div></div></div>`;
+    const pick=k=>{$$('#gxl .gxr').forEach(b=>b.classList.toggle('on',+b.dataset.q===k));if(items[k])lab(items,k)};
+    $('#gxl').onclick=e=>{const b=e.target.closest('.gxr');if(b){pick(+b.dataset.q);if(innerWidth<900)$('.gplay').scrollIntoView({behavior:'smooth',block:'start'})}};
+    if(items.length)pick(0);else $('#lab').innerHTML='<div class="gxe">No goals in this game.</div>';
+  }
+  else if(GTAB==='map'){
+    let who=MY,pf=0;const draw=()=>{const S=(g.shots||[]).filter(s=>(s[2]===1)===(who===g.home)&&(!pf||s[0]===pf)&&s[3]>=25);
+      let h=HALFRINK;S.slice().sort((a,b)=>a[5]===2?1:b[5]===2?-1:0).forEach(s=>{const cx=1200+s[3]*12,cy=510-s[4]*12,c=who===MY?'var(--tm)':'#c0392b';
+        h+=s[5]===2?`<circle cx="${cx}" cy="${cy}" r="20" fill="${c}" stroke="#fff" stroke-width="5"/>`:s[5]===1?`<circle cx="${cx}" cy="${cy}" r="12" fill="none" stroke="${c}" stroke-width="5" opacity=".7"/>`:s[5]===3?`<path d="M${cx-9} ${cy-9}L${cx+9} ${cy+9}M${cx+9} ${cy-9}L${cx-9} ${cy+9}" stroke="#8a96a8" stroke-width="5" opacity=".7"/>`:`<circle cx="${cx}" cy="${cy}" r="7" fill="#9aa4b2" opacity=".6"/>`});
+      $('#gmapv').innerHTML=h;const on=S.filter(s=>s[5]===1||s[5]===2).length,sl=S.filter(s=>s[3]>=69&&Math.abs(s[4])<=22&&s[5]!==3).length;
+      $('#gmapn').innerHTML=`<b>${on}</b> on goal · <b>${S.length}</b> attempts · <b>${sl}</b> from the slot`};
+    P.innerHTML=`<div class="mapf"><div class="seg" id="gmt"><button data-a="${MY}" class="on">${M.name}</button><button data-a="${op}">${O.name}</button></div><div class="seg" id="gmp"><button data-p="0" class="on">All</button>${[1,2,3].map(p=>`<button data-p="${p}">P${p}</button>`).join('')}${(g.shots||[]).some(s=>s[0]>3)?'<button data-p="4">OT</button>':''}</div></div>
+     <div class="zmap"><svg viewBox="1440 0 960 1020" id="gmapv"></svg></div><div class="zt" id="gmapn"></div><div class="zt"><span><i style="background:var(--tm)"></i>Goal</span><span><i style="border:2px solid var(--tm);background:none"></i>On goal</span><span><i style="background:#9aa4b2"></i>Missed</span><span>× Blocked</span></div>`;
+    $('#gmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.a;$$('#gmt button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+    $('#gmp').onclick=e=>{const b=e.target.closest('button');if(!b)return;pf=+b.dataset.p;$$('#gmp button').forEach(x=>x.classList.toggle('on',x===b));draw()};draw();
+  }
+  else if(GTAB==='flow'){
+    const S=g.shots||[],end=Math.max(3600,...S.map(s=>(s[0]-1)*1200+s[1]));const W=600,H=230,X=t=>40+t/end*(W-60),
+      ser=home=>{let c=0;const pts=[[0,0]];S.filter(s=>(s[2]===1)===home).map(s=>(s[0]-1)*1200+s[1]).sort((a,b)=>a-b).forEach(t=>{pts.push([t,c]);c++;pts.push([t,c])});pts.push([end,c]);return pts};
+    const A=ser(g.home===MY),Bo=ser(g.home!==MY),mx=Math.max(A[A.length-1][1],Bo[Bo.length-1][1],10),Y=v=>H-24-v/mx*(H-44);
+    const path=p=>p.map(([t,v],i)=>`${i?'L':'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+    const at=(p,t)=>{let v=0;for(const [tt,vv] of p){if(tt<=t)v=vv;else break}return v};
+    const gm=g.goals.map(q=>{const t=(q.per-1)*1200+secs_(q.t);const us=q.team===MY;return `<circle cx="${X(t)}" cy="${Y(at(us?A:Bo,t))}" r="7" fill="${us?'var(--tm)':'#c0392b'}" stroke="#fff" stroke-width="2.5"><title>${nm(g,q.scorer)} ${q.t}</title></circle>`}).join('');
+    let h=[1200,2400,3600].filter(t=>t<end).map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${H-24}" stroke="#e4e1d8" stroke-dasharray="3 5"/>`).join('')+[0,1,2].map(i=>`<text x="${X(i*1200+600)}" y="${H-6}" text-anchor="middle" class="ctk">P${i+1}</text>`).join('')+(end>3600?`<text x="${X(3600+(end-3600)/2)}" y="${H-6}" text-anchor="middle" class="ctk">OT</text>`:'');
+    h+=`<path d="${path(Bo)}" fill="none" stroke="#c0392b" stroke-width="3" opacity=".7"/><path d="${path(A)}" fill="none" stroke="var(--tm)" stroke-width="3.5"/>${gm}`;
+    h+=`<text x="${W-16}" y="${Y(A[A.length-1][1])-6}" text-anchor="end" class="cn2" fill="var(--tm)">${MY} ${A[A.length-1][1]}</text><text x="${W-16}" y="${Y(Bo[Bo.length-1][1])+16}" text-anchor="end" class="cn2" fill="#c0392b">${op} ${Bo[Bo.length-1][1]}</text>`;
+    // who pushed: biggest 10-minute attempt gap
+    let best=null;for(let t=600;t<=end;t+=60){const d=(at(A,t)-at(A,t-600))-(at(Bo,t)-at(Bo,t-600));if(!best||Math.abs(d)>Math.abs(best.d))best={t,d}}
+    const ptxt=best&&Math.abs(best.d)>=5?`Biggest push: ${best.d>0?M.name:O.name} out-attempted them by ${Math.abs(best.d)} over 10 minutes, ending ${fmtT(best.t)}.`:'Nobody took over for long.';
+    P.innerHTML=`${gch('Shot attempts, all game','<small>dots are goals</small>')}<svg class="flow" viewBox="0 0 ${W} ${H}">${h}</svg><div class="tks"><div><b>Momentum</b><span>${ptxt}</span></div></div>`;
+  }
+  else if(GTAB==='ident'){
+    const rows=g.goals.filter(q=>!q.none&&q.tag).map(q=>{const us=q.team===MY,tg=q.tag,k=us?tg.k:tg.kd,key=k?(us?'k_':'d_')+k:null;return {q,us,t:gtag(q),s:key&&M[key]!=null?M[key]:null}});
+    const col=(us,lab)=>{const L=rows.filter(r=>r.us===us);return `<div>${gch(lab)}${L.length?L.map(r=>`<div class="idr ${us?'us':'them'}"><span><b>${r.t}</b><small>${nm(g,r.q.scorer)} · P${r.q.per} ${r.q.t}</small></span><em>${r.s!=null?`${P0(r.s)} <small>of season ${us?'goals':'goals against'}</small>`:''}</em></div>`).join(''):'<div class="gxe">None with tracking</div>'}</div>`};
+    P.innerHTML=`<p class="one">Every goal in this game, tagged with its look, next to how often that look happens over the whole season.</p><div class="idg">${col(true,`${M.name} goals`)}${col(false,'Goals against')}</div>`;
+  }
+  else if(GTAB==='players'){
+    const pl=g.players||{};const tbl=ab=>{const p=pl[ab];if(!p)return '';const sk=p.sk.slice().sort((a,b)=>(b[3]+b[4])-(a[3]+a[4])||b[5]-a[5]);
+      return `<div class="plt">${gch(`<img src="${T[ab]?T[ab].logo:''}" alt="">${T[ab]?T[ab].name:ab}`)}<table class="ptab pl"><tr><th>Player</th><th>G</th><th>A</th><th>SOG</th><th>Hits</th><th>TOI</th></tr>${sk.map((r,i)=>`<tr class="${i>=8?'more':''}"><td>${r[1]} <small>${r[2]}</small></td><td>${r[3]||''}</td><td>${r[4]||''}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td></tr>`).join('')}</table>
+       ${p.gk.map(q=>`<div class="glr"><b>${q[1]}</b><span>${q[3]} saves on ${q[2]} shots · ${q[2]?(q[3]/q[2]).toFixed(3).replace(/^0/,''):'—'}</span><em>${q[5]||''}</em></div>`).join('')}</div>`};
+    P.innerHTML=`<div class="pls">${tbl(MY)}${tbl(op)}</div><button class="tog plmore">Show every skater</button>`;
+    P.querySelector('.plmore').onclick=e=>{P.classList.toggle('plall');e.target.textContent=P.classList.contains('plall')?'Show the top 8':'Show every skater'};
+  }
+}
+const secs_=t=>{const [m,s]=(t||'0:0').split(':');return +m*60+ +s};
+const fmtT=t=>{const p=Math.min(4,Math.floor((t-1)/1200)+1),r=t-(p-1)*1200;return `${p>3?'OT':'P'+p} ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`};
+
+/* ---------- next game ---------- */
+function nextShell(){const N=TD.next, op=N.home===MY?N.away:N.home, O=T[op], M=T[MY];if(!O)return '';
+  const when=N.start?new Date(N.start).toLocaleString('en-US',{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):dshort(N.date);
+  return `<article class="card gcard"><div class="ngh"><div class="ngt"><img src="${M.logo}" alt=""><b>${M.name}</b><small>${M.rec}</small></div><div class="ngm"><span>${N.home===MY?'vs':'at'}</span><small>${when}</small></div><div class="ngt"><img src="${O.logo}" alt=""><b>${O.name}</b><small>${O.rec}</small></div></div>
+   <div class="gtabs" id="ntabs">${[['match','Matchup'],['their','Their identity'],['keys','Keys'],['gk','Goalies'],['st','Special teams'],['last','Last meeting']].map(([k,n])=>`<button data-t="${k}" class="${k===NTAB?'on':''}">${n}</button>`).join('')}</div><div class="gpanel" id="npanel"></div></article>`}
+function initNext(){const nt=$('#ntabs');if(!nt)return;nt.onclick=e=>{const b=e.target.closest('button');if(!b)return;NTAB=b.dataset.t;nt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));npanel()};npanel()}
+function pillarsFor(a,side){const L=side==='o'?[['dumpF','Goals off a dump-in'],['foreF','Goals off winning it back'],['rushF','Goals off the rush'],['netF','Released at the net front'],['pointF','Released from the point'],['crossF','Off a cross-slot pass']]:[['slotA','Shots against from the slot'],['rushA','Goals against off the rush'],['d_deep','Against after their own offense'],['d_turn','Against off own-end turnovers'],['tipA','Tips and deflections against']];
+  return L.map(([k,l])=>({k,l,r:R(k,false,a)})).sort((x,y)=>Math.abs(y.r-16.5)-Math.abs(x.r-16.5)).slice(0,3).map(x=>[x.l,P0(T[a][x.k]),x.r<=16?`${ord(x.r)} most`:`${ord(nT()+1-x.r)} fewest`])}
+async function npanel(){
+  const P=$('#npanel');if(!P)return;const N=TD.next, op=N.home===MY?N.away:N.home, O=T[op], M=T[MY];
   const n=nT(), s=(k,a,low)=>(n+1-R(k,low,a))/n;
-  const pickM=(L,a)=>{const S=L.sort((x,y)=>y.sc-x.sc),top=S.filter(x=>R(x.m.a,false,a)<=Math.ceil(n/2));return (top.length>=2?top:S).slice(0,2)};
-  const theirs=pickM(MATCH.map(m=>({m,sc:s(m.a,op,false)+(m.dlow?s(m.d,MY,true):s(m.d,MY,false)),A:O,B:M,dk:m.look[0]})),op);
-  const ours=pickM(MATCH.map(m=>({m,sc:s(m.a,MY,false)+(m.dlow?s(m.d,op,true):s(m.d,op,false)),A:M,B:O,dk:m.look[1]})),MY);
-  const when=N.start?new Date(N.start).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):dshort(N.date);
-  const TAPE=[['Goals for / game','gfpg',false,v=>v.toFixed(2)],['Goals against / game','gapg',true,v=>v.toFixed(2)],['Power play','pp',false,v=>(v*100).toFixed(1)+'%'],['Penalty kill','pk',false,v=>(v*100).toFixed(1)+'%'],['Shot attempts +/-','sad',false,v=>(v>0?'+':'')+v.toFixed(1)],['Goals off the rush','rushF',false,pct],['Rush goals allowed','rushA',true,pct]];
-  const cell=(ab,k,low,f,better)=>`<span class="tp-v ${better?'b':''}"><b>${f(T[ab][k])}</b><small>${ord(R(k,low,ab))}</small></span>`;
-  const tape=TAPE.map(([l,k,low,f])=>{const a=T[MY][k],b=O[k],mb=low?a<b:a>b,ob=low?b<a:b>a;return `<div class="tp-r">${cell(MY,k,low,f,mb)}<span class="tp-l">${l}</span>${cell(op,k,low,f,ob)}</div>`}).join('');
-  const note=(x,us)=>`<li class="${us?'us':'them'}"><p>${x.m.line(x.A,x.B)}</p>${lookTab(x.dk)?`<button class="fgo sm" data-k="${x.dk}">${us?'See the look':'How the '+M.name+' defend it'} →</button>`:''}</li>`;
-  return `<article class="card scout"><div class="ngh"><div class="ngt"><img src="${M.logo}" alt=""><b>${M.name}</b><small>${M.rec}</small></div><div class="ngm"><span>${N.home===MY?'vs':'at'}</span><small>${when}</small></div><div class="ngt"><img src="${O.logo}" alt=""><b>${O.name}</b><small>${O.rec}</small></div></div>
-   <div class="tape"><div class="tp-r tp-hd"><span>${MY}</span><span class="tp-l">Tale of the tape</span><span>${op}</span></div>${tape}</div>
-   <div class="ngw"><div><span class="mk2">Where the ${O.name} can hurt them</span><ul>${theirs.map(x=>note(x,false)).join('')}</ul></div><div><span class="mk2">Where the ${M.name} can hurt them</span><ul>${ours.map(x=>note(x,true)).join('')}</ul></div></div></article>`;
+  if(NTAB==='match'){
+    const TAPE=[['Goals for / game','gfpg',false,v=>v.toFixed(2)],['Goals against / game','gapg',true,v=>v.toFixed(2)],['Power play','pp',false,v=>(v*100).toFixed(1)+'%'],['Penalty kill','pk',false,v=>(v*100).toFixed(1)+'%'],['Shot attempts +/-','sad',false,v=>(v>0?'+':'')+v.toFixed(1)],['Shots against / game','sapg',true,v=>v.toFixed(1)],['Goals off the rush','rushF',false,pct],['Rush goals allowed','rushA',true,pct],['Slot shots allowed','slotA',true,pct]];
+    const cell=(ab,k,low,f,better)=>`<span class="tp-v ${better?'b':''}"><b>${f(T[ab][k])}</b><small>${ord(R(k,low,ab))}</small></span>`;
+    P.innerHTML=`${gch('Tale of the tape','<small>Team color = the better number</small>')}<div class="tape"><div class="tp-r tp-hd"><span>${MY}</span><span class="tp-l"></span><span>${op}</span></div>${TAPE.map(([l,k,low,f])=>{const a=M[k],b=O[k],mb=low?a<b:a>b,ob=low?b<a:b>a;return `<div class="tp-r">${cell(MY,k,low,f,mb)}<span class="tp-l">${l}</span>${cell(op,k,low,f,ob)}</div>`}).join('')}</div>`;
+  }
+  else if(NTAB==='their'){
+    const offL=['chip','rim','carry','fore','point','bgl','cycle','net','brk','str'].map(k=>({k,v:O['k_'+k]||0,r:R('k_'+k,false,op)})).sort((a,b)=>b.v-a.v).slice(0,4);
+    const NAMES={chip:'Strong-side chip',rim:'Rim to the weak side',carry:'Carry-in',fore:'Win it back in the zone',point:'Low to high, point shot',bgl:'Below the goal line',cycle:'Wall cycle',net:'Net-front finishes',brk:'Breakout into a rush',str:'Stretch pass'};
+    P.innerHTML=`<p class="one">How the ${O.name} play, from their own film room.</p>${gch('Offense')}${gamePlan('','',pillarsFor(op,'o'))}${gch('Defense')}${gamePlan('','',pillarsFor(op,'d'))}
+     ${gch('Their most common goals')}<div class="tl4">${offL.map(x=>`<div><b>${NAMES[x.k]}</b><span>${P0(x.v)} of their goals</span><em>${x.r<=16?`${ord(x.r)} most`:`${ord(nT()+1-x.r)} fewest`}</em></div>`).join('')}</div><a class="fgo" href="?team=${op}#offense">Open the ${O.name} film room →</a>`;
+  }
+  else if(NTAB==='keys'){
+    const pickM=(L,a)=>{const S=L.sort((x,y)=>y.sc-x.sc),top=S.filter(x=>R(x.m.a,false,a)<=Math.ceil(n/2));return (top.length>=2?top:S).slice(0,2)};
+    const theirs=pickM(MATCH.map(m=>({m,sc:s(m.a,op,false)+(m.dlow?s(m.d,MY,true):s(m.d,MY,false)),A:O,B:M,dk:m.look[0]})),op);
+    const ours=pickM(MATCH.map(m=>({m,sc:s(m.a,MY,false)+(m.dlow?s(m.d,op,true):s(m.d,op,false)),A:M,B:O,dk:m.look[1]})),MY);
+    const key=(x,us)=>{const [w,al,dl,f]=MLAB[x.m.a],A=x.A,B=x.B,ra=R(x.m.a,false,A.ab),rd=x.m.dlow?R(x.m.d,true,B.ab):R(x.m.d,false,B.ab);
+      return `<div class="key ${us?'us':'them'}"><div class="key-h"><b>${w}</b></div><div class="key-v"><div><img src="${A.logo}" alt=""><span><small>${A.name} · ${al}</small><b>${f(A[x.m.a])}</b><em>${ord(ra)} ${x.m.dlow?'in NHL':'most'}</em></span></div><i>vs</i><div><img src="${B.logo}" alt=""><span><small>${B.name} · ${dl}</small><b>${f(B[x.m.d])}</b><em>${x.m.dlow?`${ord(rd)} worst`:`${ord(rd)} most`}</em></span></div></div>${lookTab(x.dk)?`<button class="fgo sm" data-k="${x.dk}">${us?'See the look':'How they defend it'} →</button>`:''}</div>`};
+    P.innerHTML=`${gch(`Where the ${O.name} can hurt them`)}<div class="keys">${theirs.map(x=>key(x,false)).join('')}</div>${gch(`Where the ${M.name} can hurt them`)}<div class="keys">${ours.map(x=>key(x,true)).join('')}</div>`;
+  }
+  else if(NTAB==='gk'||NTAB==='st'){
+    P.innerHTML='<div class="loading sm">Loading…</div>';let OD;try{OD=await oppTD(op)}catch(e){P.innerHTML='<div class="loading sm">Didn\'t load.</div>';return}
+    if(NTAB!==($('#ntabs .on')||{}).dataset?.t)return;
+    if(NTAB==='gk'){const card=(G_,ab)=>{if(!G_)return `<div class="gkc"><p class="one">No goalie data.</p></div>`;const A_=G_.areas||{};const L=Object.entries(A_).filter(([nn,a])=>a&&a.p!=null&&a.sa>=15&&DANGER.includes(nn)).sort((a,b)=>a[1].p-b[1].p);
+        return `<div class="gkc"><div class="gk-h"><div class="hs" style="width:58px;height:58px;border-color:${ab===MY?'var(--tm)':'#c0392b'}"><img src="https://assets.nhle.com/mugs/nhl/${META.season||'20262027'}/${G_.team}/${G_.pid}.png" alt="" onerror="this.remove()"></div><div><b>${G_.name}</b><small>${T[ab].name} · ${G_.gp} games</small></div></div>
+         <div class="gstats sm">${G_.cards.slice(0,3).map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span><em>${c[2]}</em></div>`).join('')}</div>
+         ${L.length?`<div class="tks"><div><b>Weak spot</b><span>${L[0][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[0][1].sv||0).toFixed(3)}, better than ${Math.round(L[0][1].p*100)}% of goalies.</span></div><div><b>Strength</b><span>${L[L.length-1][0].replace('L ','Left ').replace('R ','Right ')}: ${(L[L.length-1][1].sv||0).toFixed(3)}, better than ${Math.round(L[L.length-1][1].p*100)}%.</span></div></div>`:''}</div>`};
+      P.innerHTML=`<p class="one">Each team's season starter. Tonight's starter isn't confirmed here.</p><div class="gkg">${card(TD.goalie,MY)}${card(OD.goalie,op)}</div>`}
+    else{const zones=[['Net front','ppn','net'],['Bumper','ppb','bump'],['Flank','ppw','wall'],['Up top','ppt','top']];
+      const side=(A,AD,B,BD)=>{const ppn=zones.reduce((s_,z)=>s_+((AD.books||{})[z[1]]||{n:0}).n,0)||1,K=(BD.books||{}).pk||{n:0};
+        return `<div class="stm"><div class="stm-h"><img src="${A.logo}" alt=""><b>${A.name} power play</b><em>${(A.pp*100).toFixed(1)}% · ${ord(R('pp',false,A.ab))}</em></div><div class="stm-h"><img src="${B.logo}" alt=""><b>${B.name} penalty kill</b><em>${(B.pk*100).toFixed(1)}% · ${ord(R('pk',false,B.ab))}</em></div>
+         <div class="stz"><div class="stz-r stz-hd"><span>Where the goals come from</span><span>${A.ab} PP goals</span><span>${B.ab} PK allows</span></div>${zones.map(([l,k,c])=>{const a=((AD.books||{})[k]||{n:0}).n,b=K[c]||0;return `<div class="stz-r"><span>${l}</span><span><b>${P0(a/ppn)}</b> <small>${a}</small></span><span><b>${K.n?P0(b/K.n):'–'}</b> <small>${b}</small></span></div>`}).join('')}</div>
+         ${AD.form?`<p class="stm-f">${A.name} run a ${AD.form.shape}. ${(()=>{const h=AD.form.players.slice().sort((a,b)=>b.share-a.share)[0];return `The puck runs through ${h.l} (${P0(h.share)}).`})()}</p>`:''}</div>`};
+      P.innerHTML=`${side(M,TD,O,OD)}${side(O,OD,M,TD)}`}
+  }
+  else if(NTAB==='last'){
+    const L=N.last;if(!L){P.innerHTML=`<p class="one">They haven't played each other yet this season.</p>`;return}
+    const home=L.home===MY;P.innerHTML=`<div class="lm"><div><small>${dshort(L.date)} · ${home?'vs':'at'} ${op}</small><b class="${(L.res||'')[0]==='W'?'w':'l'}">${L.res||'Final'}</b></div><button class="fgo" id="lmgo">Watch it in Past games →</button></div>`;
+    $('#lmgo').onclick=()=>{const G=TD.games||[];let i=G.findIndex(x=>x.gid===L.gid);if(i<0){TD.games=[{gid:L.gid,date:L.date,home:L.home,away:L.away,res:L.res},...G];i=0}TD._open=i;GCV='last';GTAB='goals';render();setTimeout(()=>{const e=$('#gcenter');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-110)},300)};
+  }
 }
+
+
+/* ================= sideways rows: fade + arrows wherever a row can scroll ================= */
+const HS_SEL='.fgames,.lks,.cls,.reel,.rep,.pgt,.pchips,.psub,.gls,.gtabs,.lk-tabs';
+function hsWire(root){
+  root.querySelectorAll(HS_SEL).forEach(el=>{if(el._hs)return;el._hs=1;
+    const w=document.createElement('div');w.className='hsw';el.parentNode.insertBefore(w,el);w.appendChild(el);
+    const mk=(c,t,d)=>{const b=document.createElement('button');b.className='hsb '+c;b.type='button';b.setAttribute('aria-label',d>0?'Scroll right':'Scroll left');b.innerHTML=t;b.onclick=()=>el.scrollBy({left:d*Math.max(160,el.clientWidth*.7),behavior:'smooth'});w.appendChild(b)};
+    mk('l','‹',-1);mk('r','›',1);
+    const up=()=>{const m=el.scrollWidth-el.clientWidth;w.classList.toggle('cl',m>4&&el.scrollLeft>4);w.classList.toggle('cr',m>4&&el.scrollLeft<m-4)};
+    el._hsu=up;el.addEventListener('scroll',up,{passive:true});try{new ResizeObserver(up).observe(el)}catch(e){}up()});
+  const tb=$('.tabs');if(tb&&!tb._hs){tb._hs=1;const up=()=>{const m=tb.scrollWidth-tb.clientWidth;tb.classList.toggle('cl',m>4&&tb.scrollLeft>4);tb.classList.toggle('cr',m>4&&tb.scrollLeft<m-4)};tb._hsu=up;tb.addEventListener('scroll',up,{passive:true});try{new ResizeObserver(up).observe(tb)}catch(e){}up()}
+}
+function hsUpdate(){$$(HS_SEL+',.tabs').forEach(el=>el._hsu&&el._hsu())}
+{let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{hsWire(document);hsUpdate()},60)}).observe(document.getElementById('view'),{childList:true,subtree:true})}
 
 /* ================= reels and clips (load the game file on demand) ================= */
 function reel(id,clips){return `<div class="reel" id="${id}">${clips.map((c,i)=>`<button class="clip ${i===0?'on':''}" data-i="${i}"><b>${c[1]}</b><small>${c[2]||''}</small></button>`).join('')}</div><div class="lab" id="${id}-lab"></div>`}
@@ -1415,7 +1673,7 @@ function initLearn(){
 // ---------- film session ----------
 const BOOKS={};
 const LOOKS={offense:['chip','rim','carry','fore','point','bgl','cycle','net','brk','str'],defense:['house','line','shots','deep','nzt','turn','tip'],special:['ppn','ppb','ppw','ppt']};
-function lookTab(k){if(k==='pk')return ['special','pkseg'];for(const [tab,ks] of Object.entries(LOOKS))if(ks.includes(k))return [tab,{offense:'obook',defense:'dbook',special:'ppbook'}[tab]];return null}
+function lookTab(k){if(k==='pk')return ['special','pkbook'];for(const [tab,ks] of Object.entries(LOOKS))if(ks.includes(k))return [tab,{offense:'obook',defense:'dbook',special:'ppbook'}[tab]];return null}
 function goLook(k){const L=lookTab(k);if(!L)return;TAB=L[0];try{history.replaceState(null,'','#'+TAB)}catch(e){}render();
   if(BOOKS[L[1]])BOOKS[L[1]](k);if(k==='pk'){const b=$('#pkseg button[data-v="play"]');b&&b.click()}
   const el=$('#'+L[1]);if(el){const tb=$('.tabs');const off=(tb?tb.getBoundingClientRect().height:0)+90;try{scrollTo(0,el.getBoundingClientRect().top+scrollY-off)}catch(e){}}}
@@ -1451,6 +1709,270 @@ function initMap(){
 
 /* ---------- next tabs ---------- */
 function reveal(){const io=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el))}
+/* ================= team meeting: phase → look → (the play · why · reads · if it's taken away · film) ================= */
+PLAYS.pp_drop={title:'Drop-pass entry',vb:[500,0,1900,1020],actors:{d1:[620,520,'D'],f1:[1000,380,'F'],f2:[1150,800,'F'],f3:[1200,250,'F'],d2:[800,760,'D'],o1:[1640,420,'O'],o2:[1640,640,'O'],o3:[1900,520,'O'],g:[2235,510,'G']},puck:'d1',steps:[
+ {say:'The defenseman carries it up. The forwards swing back toward him to build speed.',mv:{d1:[980,540],f1:[860,420],f2:[1180,860],f3:[1300,200]}},
+ {say:'Drop pass to the forward curling back. He takes it at full speed.',pass:['d1','f1'],mv:{f1:[1080,470]}},
+ {say:'He carries it over the line with support on both sides. The killers have to back up.',mv:{f1:[1600,500],f2:[1560,820],f3:[1600,230],o1:[1780,420],o2:[1800,650]}},
+ {say:'Into the zone with control. Now the unit can set up instead of chasing a dump-in.',mv:{f1:[1900,780],f2:[2120,640],f3:[1960,250],d1:[1620,520]}}]};
+const RL_O={net:['Finish at the net','netfront','Get to the top of the crease for the tip, rebound or tap-in.'],slot:['Shoot from the slot','rush','The open man in the middle shoots before the coverage closes.'],flank:['Shoot from the circle','carry','A quick release from the faceoff dots.'],point:['Up top for a point shot','point','Low to high, then a shot through traffic.'],cross:['Cross-slot pass','rush','Make the goalie move side to side.'],p2:['Keep moving it','cycle','Two or more passes before the shot, until the defense breaks.'],quick:['Shoot right away','forecheck','A goal within 3 seconds of getting the puck.'],tip:['Tip it in front','point','Redirect a shot from up top.'],below:['Jam it from below the line','bgl','Stuff it from behind or beside the net.']};
+const RL_D={net:['Beaten at the net front','netfront','Tips, rebounds and tap-ins from the top of the crease.'],slot:['Shots from the slot','rush','Someone got loose in the middle.'],flank:['Shots from the circles','carry','A shooter walked into the dots with time.'],point:['Point shots through traffic','point','A shot from distance with bodies in front.'],cross:['Cross-slot passes','rush','The goalie had to move side to side.'],p2:['Picked apart','cycle','Two or more passes before the shot.'],quick:['Scored right away','forecheck','A goal within 3 seconds of the puck changing hands.'],tip:['Tips and deflections','point','A redirect in front.'],below:['From below the goal line','bgl','Jammed in from behind or beside the net.']};
+const RUSHR=['net','slot','flank','p2'], ZONER=['net','slot','point','cross','quick'];
+function nxLine(nx,def){if(!nx||!nx.n)return '';const z=[['net front',nx.net],['slot',nx.slot],['circles',nx.flank],['point',nx.point],['below the line',nx.below]].filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  return `${def?'Of the':'Of their'} ${nx.n} goal${nx.n===1?'':'s'}${def?' against':''}: ${z.map(([l,v])=>`${v} from the ${l}`).join(', ')}. ${nx.quick} came within 3 seconds.`}
+function readsOf(k,cats,def,lkey){const B=bk(k),nx=B.nx,L=(META.nxL||{})[lkey||k]||{};const RL=def?RL_D:RL_O;
+  return cats.map(c=>{const [n,pl,t]=RL[c];const v=nx?nx[c]||0:0,N=nx?nx.n:0;return {c,name:n,play:pl,text:t,v,N,lg:L[c]}}).filter(r=>r.N).sort((a,b)=>b.v-a.v)}
+function lookStat(k,def){const t=T[MY],key=(def?'d_':'k_')+k,b=bk(k),L=lead(k);
+  return `<b>${P0(t[key]||0)}</b> of their 5-on-5 goals${def?' against':''} (${b.n}), ${rp(key)}. NHL average ${P0(avgOf(key))}.${!def&&L?` ${L} has the most.`:''}`}
+function look(k,o){const def=!!o.def;return Object.assign({k,clips:clipsOf(k),stat:lookStat(k,def),reads:readsOf(k,o.cats||ZONER,def,def?'d_'+k:k),nxl:nxLine(bk(k).nx,def),tag:rkTag((def?'d_':'k_')+k,false)},o)}
+
+function OFF_PH(){return [
+ {k:'brk',n:'Breakout',intro:'Everything starts with getting out clean. Win it in your own end and the next ten seconds decide whether it\'s a rush or a dump-in.',looks:[
+  look('brk',{name:'Breakout into a rush',play:'d2d',cats:RUSHR,what:'The defenseman retrieves, moves it up the wall or D-to-D, the center swings low for the pass, and all five leave the zone together.',why:'Leaving with speed puts the other defense on its heels before it can set up. A clean breakout turns defense into a scoring chance in under ten seconds.',counter:{text:'The forecheck takes away the wall: reverse it behind the net, or go D-to-D and come up the other side.',play:'d2d'}}),
+  look('str',{name:'Stretch pass',play:'stretch',cats:RUSHR,what:'A long pass that skips the neutral zone, usually to a forward leaving early while the other team is caught pinching.',why:'One pass beats three defenders. It punishes a team that sends its D deep.',counter:{text:'The other team sits back: regroup and attack with speed instead.',play:'regroup'}})]},
+ {k:'entry',n:'Entry',intro:'Three ways across the blue line: carry it, chip it, or rim it. The defenseman\'s gap decides which one is right.',looks:[
+  look('carry',{name:'Carry when the gap is soft',play:'carry',cats:RUSHR,what:'When the defenseman backs off, keep the puck and walk in with support on both sides.',why:'A carry keeps possession, so the play starts the second you cross the line. No race to win first.',counter:{text:'The defenseman stands up at the line: chip it past him and win the race to the corner.',play:'chip_strong'}}),
+  look('chip',{name:'Strong-side chip',play:'chip_strong',what:'Chip it past the defenseman on his own side, then the first forward wins the race to the corner.',why:'The safest entry there is. You give the puck up for a second to get it back below the goal line, with the defense facing its own net.',counter:{text:'The defense wins the race: the second forward takes the wall and the third stays high, so the breakout pass dies.',play:'forecheck'}}),
+  look('rim',{name:'Rim to the weak side',play:'rim_weak',what:'Fire it hard around the boards behind the net so it comes out on the far side, where a winger is waiting.',why:'The puck moves faster than anyone can skate. It catches the defense turning the wrong way.',counter:{text:'The weak-side defenseman pinches down on the rim: chip it strong side instead.',play:'chip_strong'}})]},
+ {k:'zone',n:'In the zone',intro:'Once the defense is set there\'s no clean lane. You make one: win pucks, move it low to high, and get bodies to the net.',looks:[
+  look('fore',{name:'Win it back in the zone',play:'forecheck',what:'Pressure the puck carrier deep, take away his easy pass, and shoot before the defense can reset.',why:'A defense that just lost the puck is out of position. The best chance of a shift comes right after a turnover in their end.',counter:{text:'They get it out anyway: the third forward stays above the puck, so it\'s a regroup and not a rush against.',play:'tbl_leak'}}),
+  look('cycle',{name:'Wall cycle',play:'cycle',what:'Protect it along the boards and keep moving it back down low until someone on defense breaks.',why:'Defenders tire chasing the puck in a circle. Every lap pulls someone out of the slot.',counter:{text:'The defense collapses low: move it up to the point for a shot through traffic.',play:'point'}}),
+  look('bgl',{name:'Below the goal line',play:'bgl',what:'Take it behind the net and wait for the defenders to turn their heads, then hit the man sliding into the slot.',why:'The goalie has to look behind him, and the defenders can\'t watch the puck and the slot at the same time.',counter:{text:'A defenseman sits on the man behind the net: carry it out the other side and use the cycle.',play:'cycle'}}),
+  look('point',{name:'Low to high, shot from the point',play:'point',cats:['tip','net','slot','cross','quick'],what:'Move it up the wall to the defenseman at the blue line and shoot through a screen.',why:'The point shot rarely beats a goalie by itself. It\'s the setup: tips, screens and rebounds do the scoring.',counter:{text:'The shooting lane is blocked: walk the line to the middle, or move it D-to-D for a new lane.',play:'point'}})]},
+ {k:'finish',n:'Finishing',intro:'Everything before this is about one thing: a shot from a spot where shots go in.',finish:true,looks:[
+  look('net',{name:'Net-front finishes',play:'netfront',cats:['tip','net','below','quick'],what:'Get a body to the top of the crease: stick on the ice, in the goalie\'s eyes, first to every rebound.',why:'The closer the shot, the less time the goalie has. Most goals in the NHL are scored from inside 20 feet.',counter:{text:'The defenseman boxes him out: move to the far post for the back-door pass.',play:'rush'}})]}]}
+function DEF_PH(){return [
+ {k:'house',n:'In their end',intro:'The structure in their own zone: what they protect, and what they\'re willing to give up.',looks:[
+  look('house',{def:1,name:'Protect the house',play:'box',what:'Collapse to the middle: two defensemen and the center in a triangle in front of the net, wingers up high on the points.',why:'Most goals come from the slot. Give up the outside and you give up the shots that rarely go in.',counter:{text:'The puck goes low: one defenseman takes the man, the center protects the slot, and the weak-side winger drops in.',play:'box'}}),
+  look('shots',{def:1,name:'Make you shoot from outside',play:'outside',what:'Keep the puck on the wall and the shooters outside the dots. Live with the shot from 40 feet through bodies.',why:'A shot from distance through traffic is the lowest-percentage shot in hockey.',counter:{text:'The shooter walks into the middle: the winger shuts the lane and the defenseman collapses to the post.',play:'outside'}}),
+  look('tip',{def:1,name:'Losing the net-front battle',play:'point',what:'The goals that get through a set defense are tips and rebounds: the one spot in the house that can\'t always be won.',why:'Even a perfect structure gives up point shots. The battle in front decides whether those shots become goals.',counter:{text:'Box out: get inside position, take the stick, and let the goalie see the shot.',play:'netfront'}})]},
+ {k:'ret',n:'Retrievals',intro:'Pucks come into their end all game. Who gets there first decides the next 20 seconds.',looks:[
+  look('line',{def:1,name:'Win the dump-ins',play:'dump_win',what:'Get back first, protect the puck from the forechecker, and move it before the second man arrives.',why:'Every dump-in won is a breakout. Every one lost is a shift spent in their own end.',counter:{text:'The forechecker gets there first: the partner supports behind the net for a quick reverse.',play:'dump_win'}}),
+  look('turn',{def:1,name:'Turnovers in their own end',play:'forecheck',what:'A bad clear or a lost battle on the wall, and the other team shoots before anyone is set.',why:'A turnover in your own end is the most dangerous kind: nobody is in position and the shot comes from close.',counter:{text:'Off the glass and out beats a forced pass up the middle.',play:'d2d'}})]},
+ {k:'trans',n:'Transition',intro:'What happens when the puck flips the other way, before the defense can get set.',looks:[
+  look('deep',{def:1,cats:RUSHR,name:'Caught after their own offense',play:'tbl_leak',what:'The price of attacking. With the forwards deep and a defenseman pinching, one lost puck and the other team breaks out with numbers.',why:'Aggressive offense and rushes against come together. The question is how often the gamble pays.',counter:{text:'The third forward stays high. If a defenseman pinches, a forward covers the point.',play:'tbl_leak'}}),
+  look('nzt',{def:1,cats:RUSHR,name:'Neutral-zone turnovers',play:'rush',what:'A turnover in the middle of the ice, and the defense is backing up before it can close the gap.',why:'A rush against off a turnover catches two defensemen against three attackers with speed.',counter:{text:'Gap up at the blue line and force the dump-in instead of backing in.',play:'c_tight'}})]}]}
+
+function meeting(id,PH,head){
+  return `${head||''}<div class="mt" id="${id}"><div class="mt-steps">${PH.map((p,i)=>`<button class="mt-s ${i?'':'on'}" data-p="${i}"><i>${i+1}</i><span>${p.n}</span></button>`).join('')}</div><div class="mt-ph"></div></div>`;
+}
+function initMeeting(id,PH){
+  const root=$('#'+id);if(!root)return;const box=root.querySelector('.mt-ph');let pi=0;
+  const phase=i=>{pi=i;root.querySelectorAll('.mt-s').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));const P=PH[i];
+    if(!P.looks.length){box.innerHTML=`<p class="mt-intro">${P.intro}</p>${P.extra||''}`;if(P.init)P.init(box);box.dispatchEvent(new Event('click',{bubbles:true}));return}
+    const tot=P.looks.reduce((s,l)=>s+(l.count!=null?l.count:bk(l.k).n),0);
+    box.innerHTML=`<p class="mt-intro">${P.intro}</p>${P.extra||''}${P.looks.length>1?`${gch('The looks',`<small>${tot} goal${tot===1?'':'s'} in this phase</small>`)}<div class="mt-lks">${P.looks.map((l,j)=>{const n=l.count!=null?l.count:bk(l.k).n;return `<button class="mt-lk ${j?'':'on'}" data-l="${j}"><b>${l.name}</b><small>${n} goal${n===1?'':'s'}${l.tag?` · ${l.tag}`:''}</small><i style="width:${tot?Math.round(n/tot*100):0}%"></i></button>`}).join('')}</div>`:''}<div class="mt-look"></div>`;
+    box.querySelectorAll('.mt-lk').forEach(b=>b.onclick=()=>show(+b.dataset.l));show(0)};
+  const show=j=>{box.querySelectorAll('.mt-lk').forEach(b=>b.classList.toggle('on',+b.dataset.l===j));const L=PH[pi].looks[j],el=box.querySelector('.mt-look');
+    const tabs=[['play','The play'],['why','Why it works'],['reads','Reads & options'],['counter','If it\'s taken away'],['film','Film']].filter(([k])=>k!=='reads'||L.reads&&L.reads.length||L.readsHTML).filter(([k])=>k!=='counter'||L.counter).filter(([k])=>k!=='why'||L.why);
+    el.innerHTML=`<div class="lk-h"><h4>${L.name}</h4>${L.tag?`<em>${L.tag}</em>`:''}</div><div class="lk-tabs">${tabs.map(([k,n],i)=>`<button data-t="${k}" class="${i?'':'on'}">${n}${k==='film'&&L.clips?` <small>${L.clips.length}</small>`:''}</button>`).join('')}</div><div class="lk-body"></div>`;
+    el.querySelectorAll('.lk-tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab(tabs[0][0]);
+    function tab(t){try{LAB.stop()}catch(e){}el.querySelectorAll('.lk-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const B=el.querySelector('.lk-body');
+      if(t==='play'){B.innerHTML=`<p class="one">${L.what}</p>${L.playHTML||''}${L.play?playBox(L.plays||[L.play]):''}${L.stat?`<div class="lstat">${L.stat}</div>`:''}`;if(L.play)player(B.querySelector('.pb'),(L.plays||[L.play])[0]);if(L.after)L.after(B)}
+      else if(t==='why'){B.innerHTML=`<div class="why1"><span class="mk2">Why it works</span><p>${L.why}</p></div>${L.nxl?`<div class="why1"><span class="mk2">What it leads to</span><p>${L.nxl}</p></div>`:''}${L.whyHTML||''}`}
+      else if(t==='reads'){if(L.readsHTML){B.innerHTML=L.readsHTML;if(L.readsInit)L.readsInit(B);return}
+        const mx=Math.max(...L.reads.map(r=>r.v/r.N),.01);
+        B.innerHTML=`<p class="one">${L.readsIntro||'From this look, here\'s where the goals actually came from. Tap one to see it drawn up.'}</p><div class="rds">${L.reads.map((r,i)=>`<div class="rd" data-i="${i}"><button class="rd-h"><span class="rd-n"><b>${r.name}</b><small>${r.text}</small></span><span class="rd-v"><b>${r.v}</b><small>of ${r.N}</small></span><span class="rd-b"><i style="width:${Math.round(r.v/r.N/mx*100)}%"></i>${r.lg!=null?`<em style="left:${Math.min(100,Math.round(r.lg/mx*100))}%" title="NHL"></em>`:''}</span></button><div class="rd-d" hidden></div></div>`).join('')}</div><div class="rleg"><span><i></i>${T[MY].name}</span>${L.reads.some(r=>r.lg!=null)?`<span><i class="n"></i>NHL, same look</span>`:''}</div>`;
+        B.querySelectorAll('.rd').forEach(d=>d.querySelector('.rd-h').onclick=()=>{const o=d.classList.toggle('open');B.querySelectorAll('.rd').forEach(x=>{if(x!==d){x.classList.remove('open');x.querySelector('.rd-d').hidden=true;x.querySelector('.rd-d').innerHTML=''}});const D_=d.querySelector('.rd-d');D_.hidden=!o;
+          if(o){const r=L.reads[+d.dataset.i];D_.innerHTML=playBox([r.play]);player(D_.querySelector('.pb'),r.play)}else D_.innerHTML=''})}
+      else if(t==='counter'){B.innerHTML=`<div class="why1 alt"><span class="mk2">When it's taken away</span><p>${L.counter.text}</p></div>${L.counter.play?playBox([L.counter.play]):''}`;if(L.counter.play)player(B.querySelector('.pb'),L.counter.play)}
+      else if(t==='film'){const cl=L.clips||[];if(!cl.length){B.innerHTML=`<p class="one">No ${T[MY].name} goals like this yet.</p>`;return}
+        B.innerHTML=`<p class="one">The real goals, latest first.</p><div class="exb cls">${cl.map(([c,lb])=>`<button class="watchb">${lb}</button>`).join('')}</div><div class="lab"></div>`;
+        const lb=B.querySelector('.lab');const go=async i=>{B.querySelectorAll('.watchb').forEach((x,j)=>x.classList.toggle('on',j===i));lb.innerHTML='<div class="loading sm">Loading…</div>';const e=await clipOf(cl[i][0]).catch(()=>null);if(!e){lb.innerHTML='<div class="loading sm">No tracking for this one.</div>';return}lab([{q:e.q,ros:e.ros,label:'',sub:dstr(e)}],0,lb)};
+        B.querySelectorAll('.watchb').forEach((x,i)=>x.onclick=()=>go(i));go(0)}}};
+  BOOKS[id]=k=>{for(let i=0;i<PH.length;i++){const j=PH[i].looks.findIndex(l=>l.k===k);if(j>=0){phase(i);show(j);return}}};
+  root.querySelector('.mt-steps').onclick=e=>{const b=e.target.closest('.mt-s');if(b)phase(+b.dataset.p)};
+  phase(0);
+}
+/* game plan header: the pillars of this side of their game */
+function gamePlan(title,sub,pillars){return `<div class="gp"><div class="gp-p">${pillars.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b><em>${p[2]}</em></div>`).join('')}</div></div>`}
+function offPillars(){const L=[['dumpF','Goals off a dump-in'],['foreF','Goals off winning it back'],['rushF','Goals off the rush'],['netF','Released at the net front'],['pointF','Released from the point'],['crossF','Off a cross-slot pass'],['p2F','2+ passes before the shot'],['k_brk','Rushes from their own end']];
+  return L.map(([k,l])=>({k,l,r:R(k,false)})).sort((a,b)=>Math.abs(b.r-16.5)-Math.abs(a.r-16.5)).slice(0,3).map(x=>[x.l,P0(T[MY][x.k]),x.r<=16?`${ord(x.r)} most`:`${ord(nT()+1-x.r)} fewest`])}
+function defPillars(){const L=[['slotA','Shots against from the slot'],['rushA','Goals against off the rush'],['d_deep','Against after their own offense'],['d_turn','Against off own-end turnovers'],['tipA','Tips and deflections against'],['d_line','Against off a dump-in']];
+  return L.map(([k,l])=>({k,l,r:R(k,false)})).sort((a,b)=>Math.abs(b.r-16.5)-Math.abs(a.r-16.5)).slice(0,3).map(x=>[x.l,P0(T[MY][x.k]),x.r<=16?`${ord(x.r)} most`:`${ord(nT()+1-x.r)} fewest`])}
+function finishExtra(){const A=(bk('all').nx)||{},L=(META.nxL||{}).all||{};if(!A.n)return '';
+  const rows=[['Net front','net'],['Slot','slot'],['Circles','flank'],['Point','point']];
+  return `${gch('Where their goals are released','<small>5-on-5, against the NHL</small>')}${pairBars(rows.map(([l,c])=>[l,(A[c]||0)/A.n,L[c]||0,P0,'']))}`}
+function offT(){
+  const PH=OFF_PH();PH[3].extra=finishExtra();window._OPH=PH;
+  return `<section class="sec"><article class="card rv in"><div class="kick">Offense · team meeting</div><h3>How ${TM()} score</h3><p class="one">Four phases, from the breakout to the finish. Each look shows the play, why it works, what they go to from it, and the real goals.</p>${gamePlan('','',offPillars())}${meeting('obook',PH)}</article></section>
+  ${TD.shots?`<section class="sec"><article class="card rv"><div class="kick">Shot map</div><h3>Who shoots from where</h3><p class="one">Red is where ${TM()} shoot more than the league, blue is less. Tap a player to see every 5-on-5 shot he's taken.</p>
+   <div class="zmap"><svg id="osmap" viewBox="1440 0 960 1020"></svg></div><div class="pchips" id="opc"><button class="pc on" data-p="-1">Team</button>${TD.shots.top.map((n,i)=>`<button class="pc" data-p="${i}">${n.split(' ').slice(-1)[0]}</button>`).join('')}</div><div class="pline" id="opl"></div></article></section>`:''}`;
+}
+function initOff(){
+  initMeeting('obook',window._OPH);
+  if(!TD.shots)return;
+  let who=-1;const sv=$('#osmap'),S=TD.shots;
+  const draw=()=>{let h=HALFRINK;if(who<0)h+=shotGrid(TD.grid);else S.pts.filter(p=>p[3]===who).sort((a,b)=>a[2]-b[2]).forEach(([x,y,e])=>{const cx=1200+x*12,cy=510-y*12;h+=e===2?`<circle cx="${cx}" cy="${cy}" r="17" fill="var(--tm)" stroke="#fff" stroke-width="4"/>`:e===1?`<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="var(--tm)" stroke-width="3.5" opacity=".55"/>`:`<circle cx="${cx}" cy="${cy}" r="6" fill="#9aa4b2" opacity=".5"/>`});
+    sv.innerHTML=h;$$('#opc .pc').forEach(b=>b.classList.toggle('on',+b.dataset.p===who));
+    if(who>=0){const n=S.top[who],s=TD.shooters[n],d_=s.g-s.xg;$('#opl').innerHTML=`<b>${n}</b><span>${s.att} shots · <em>${s.g} goals</em> · ${s.xg} expected</span><i class="${d_>=0?'up':'dn'}">${d_>=0?'+':''}${d_.toFixed(1)} vs expected</i>`}
+    else $('#opl').innerHTML=`<span class="zt"><span><i style="background:#d6453d"></i>More than the NHL</span><span><i style="background:#2f6fd0"></i>Less</span></span>`};
+  $('#opc').onclick=e=>{const b=e.target.closest('.pc');if(b){who=+b.dataset.p;draw()}};draw();
+}
+function defT(){
+  const PH=DEF_PH();const t=T[MY];
+  PH[0].looks[0].stat=`<b>${P0(t.slotA)}</b> of 5-on-5 shots against come from the slot, ${rp('slotA',true)} (NHL ${P0(META.slotL||avgOf('slotA'))}). Goals against from the slot: ${bk('house').n}.`;
+  PH[0].looks[1].stat=`<b>${t.sapg.toFixed(1)}</b> shots against per game, ${rp('sapg',true)}. Goals against from beyond 35 feet: ${bk('shots').n}.`;
+  PH[0].looks[2].stat=`<b>${P0(t.tipA)}</b> of goals against are tips or deflections, ${rp('tipA')}.`;
+  PH[0].extra=TD.dgrid?`<div class="zmap"><svg viewBox="1440 0 960 1020" id="dsmap"></svg></div><div class="zt"><span><i style="background:#d6453d"></i>Opponents shoot here more than vs. the average team</span><span><i style="background:#2f6fd0"></i>Less</span></div>`:'';
+  PH.forEach(P=>P.looks.forEach(l=>{l.readsIntro='How the goals against actually got in from this look. Tap one to see it drawn up.'}));
+  window._DPH=PH;const [b,w]=defSplit();
+  return `<section class="sec"><article class="card rv in"><div class="kick">Defense · team meeting</div><h3>${b.good}. ${w.bad}.</h3><p class="one">${b.gl()} ${w.bl()}</p>${gamePlan('','',defPillars())}${meeting('dbook',PH)}</article></section>
+  ${(TD.ga||[]).length?`<section class="sec"><div class="sh"><h2>Latest goals against</h2><span class="ln"></span></div><article class="card rv">${reel('dreel',TD.ga.map(x=>[x.c,x.t||'Goal',x.c[2]||'']))}</article></section>`:''}`;
+}
+function initDef(){initMeeting('dbook',window._DPH);const dm=()=>{const s=$('#dsmap');if(s&&TD.dgrid)s.innerHTML=HALFRINK+shotGrid(TD.dgrid)};dm();$('#dbook').addEventListener('click',()=>setTimeout(dm,0));initReel('dreel',(TD.ga||[]).map(x=>[x.c,'','']))}
+
+/* ================= special teams meeting ================= */
+function ST_PH(){const E=bk('ppE'),EL=META.ppEL||{},F=TD.form,t=T[MY];
+  const entryReads=E&&E.n?`<p class="one">How the unit had the puck when its power-play goals started.</p><div class="rds">${[['Carried in','carry','The unit gained the line with control, usually off a drop pass.'],['Regained in the zone','regain','Lost it, won it back on a retrieval, and scored before the kill could clear.'],['Already set up','set','The goal came from an established possession.'],['Dumped in','dump','Chipped in and won back.']].map(([n,c,tx])=>{const v=E[c]||0;return `<div class="rd"><div class="rd-h"><span class="rd-n"><b>${n}</b><small>${tx}</small></span><span class="rd-v"><b>${v}</b><small>of ${E.n}</small></span><span class="rd-b"><i style="width:${Math.round(v/E.n*100)}%"></i>${EL[c]!=null?`<em style="left:${Math.round(EL[c]*100)}%"></em>`:''}</span></div></div>`}).join('')}</div><div class="rleg"><span><i></i>${t.name}</span><span><i class="n"></i>NHL power plays</span></div>`:'';
+  const ppLook=(k,z,n,pl,what,why,cnt)=>Object.assign(look(k,{name:n,play:pl,cats:['tip','net','cross','p2','quick'],what,why,counter:cnt}),{tag:`${bk(k).n} goal${bk(k).n===1?'':'s'}`,stat:`<b>${bk(k).n}</b> of their ${t.ppG} power-play goals came from ${z}. NHL: ${P0((EL)[{ppn:'net',ppb:'bump',ppw:'wall',ppt:'top'}[k]]||0)} of power-play goals.${lead(k)?` ${lead(k)} has the most.`:''}`});
+  return [
+  {k:'entry',n:'Entry',intro:'A power play that can\'t get set up doesn\'t score. The first job is gaining the line with the puck.',looks:[{k:'ppE',name:'Gaining the zone',count:E?E.n:0,play:'pp_drop',what:'The defenseman carries it up, drops it to a forward curling back at full speed, and the unit crosses the line together with control.',why:'A controlled entry means the unit sets up right away. A dump-in on the power play is a 50-50 puck the kill can clear.',readsHTML:entryReads,counter:{text:'The kill stacks the blue line: chip it to the corner and send two to retrieve, then reset up top.',play:'chip_strong'},clips:[]}]},
+  {k:'setup',n:'Setup',intro:'Once in, the unit sets its formation. Who stands where decides which options exist.',extra:F?`${gch(`Their ${F.shape}`,'<small>From where the top unit stands on its goals · % = time with the puck</small>')}<div class="zmap"><svg viewBox="1440 0 960 1020" id="ppmap"></svg></div>`:'',looks:[{k:'form',name:F?`The ${F.shape}`:'The formation',count:t.ppG,play:F&&F.shape==='1-3-1'?'tbl_pp':'c_umb',plays:F&&F.shape==='1-3-1'?['tbl_pp','c_umb']:['c_umb','c_131'],what:F?`${F.players.map(p=>`${p.l} ${p.role?p.role.toLowerCase():''}`).join(', ')}. ${(()=>{const h=F.players.slice().sort((a,b)=>b.share-a.share)[0];return `The puck runs through ${h.l}: ${P0(h.share)} of the time.`})()}`:'Not enough power-play goals with tracking to draw the unit.',why:'Every man has two passing options. The killers can\'t cover all of them, so the puck moves until someone is open.',stat:Q_PP(),counter:{text:'The kill takes away the flank: rotate. The flank drops low, the net-front man pops out to the half-wall, and the shape stays.',play:'c_131'},clips:[],after:B=>{}}]},
+  {k:'score',n:'Scoring options',intro:'From the setup, four places the goals come from. Each one opens when the kill takes away another.',looks:[
+   ppLook('ppn','the net front','Net front','pp_net','Move it low and get a stick on it at the post, or a shot-pass for the net-front man to redirect.','The goalie is screened and the kill can\'t box out without taking a penalty.',{text:'The kill fronts the net-front man: go up top for a point shot through the screen he\'s now setting.',play:'pp_top'}),
+   ppLook('ppb','the bumper or high slot','Bumper and high slot','pp_bump','When a killer jumps the flank, the bumper catches it in the middle of the box and shoots.','The bumper stands in the one spot none of the four killers own.',{text:'A killer sits on the bumper: the flank shoots, or goes low to the net front.',play:'pp_wall'}),
+   ppLook('ppw','the flank','Off the half-wall','pp_wall','Work it to the other side first, let the box slide, then get it back on the flank with room to walk into the circle.','A one-timer from the circle is the hardest power-play shot to stop.',{text:'The kill overplays the flank: hit the bumper or go low.',play:'pp_bump'}),
+   ppLook('ppt','up top','From the top','pp_top','A shot from the point or the top of the umbrella through a screen.','The kill gives this shot up on purpose. It only works with bodies in front.',{text:'The shot\'s blocked: move it to the flank for the one-timer.',play:'pp_wall'})]}]}
+function Q_PP(){const Q=TD.ppq||{};return Q.xg?`Shot quality: <b>${Q.xg.toFixed(3)}</b> expected goals per shot (NHL ${(META.ppxgL||0).toFixed(3)}). Shooting: ${pct(Q.sh)} (NHL ${pct(META.ppshL||0)}).`:''}
+function PK_PH(){const K=bk('pk'),t=T[MY],EL=META.ppEL||{};
+  const zones=[['Net front','net'],['Bumper and slot','bump'],['Flank','wall'],['Up top','top']];
+  const where=K.n?`<p class="one">Where the power-play goals against were scored from.</p><div class="rds">${zones.map(([n,c])=>{const v=K[c]||0;return `<div class="rd"><div class="rd-h"><span class="rd-n"><b>${n}</b></span><span class="rd-v"><b>${v}</b><small>of ${K.n}</small></span><span class="rd-b"><i style="width:${Math.round(v/K.n*100)}%"></i>${EL[c]!=null?`<em style="left:${Math.round(EL[c]*100)}%"></em>`:''}</span></div></div>`}).join('')}</div><div class="rleg"><span><i></i>Against ${t.name}</span><span><i class="n"></i>NHL</span></div>`:'';
+  return [
+  {k:'shape',n:'Shape',intro:'Four killers can\'t cover five. The shape decides what they take away and what they give up.',looks:[{k:'pkshape',name:'The box',count:K.n,play:'c_box',plays:['c_box','c_diam','pk_box'],what:'Two up, two down. The box protects the middle and the front of the net, and slides as a unit toward the puck.',why:'The dangerous chances on a power play are in the middle. The box gives up the point shot to protect them.',stat:`Penalty kill: <b>${(t.pk*100).toFixed(1)}%</b>, ${ord(R('pk'))} in the NHL. ${K.n} power-play goals against.`,counter:{text:'The power play runs everything from up top: switch to a diamond and pressure the point.',play:'c_diam'},clips:[]}]},
+  {k:'break',n:'Where it breaks',intro:'Every kill leaks somewhere. Here\'s where the goals against come from, and the plays behind them.',looks:[{k:'pk',name:'Goals against',count:K.n,play:'pk_box',what:'The box tilts toward the flank and someone in front is left alone.',why:`${K.p2||0} of the ${K.n} goals against came after 2+ passes, ${K.cross||0} off a cross-slot pass, and ${K.tip||0} were tips.`,readsHTML:where,counter:{text:'Tie up the net-front man\'s stick before the shot comes, and keep the weak-side killer inside the dots.',play:'pk_box'},clips:clipsOf('pk')}]}]}
+function stT(){
+  const t=T[MY],ppr=R('pp'),pkr=R('pk'),Q=TD.ppq||{};const xgL=META.ppxgL||0,shL=META.ppshL||0;
+  const head=ppr<=8?'It works':Q.xg<xgL*.95?'Not enough good looks':(ppr>16&&Q.sh<shL*.9?'The looks are there. The finish isn\'t.':'Middle of the pack');
+  window._SPH=ST_PH();window._KPH=PK_PH();
+  return `<section class="sec"><article class="card rv in"><div class="kick">Power play · ${(t.pp*100).toFixed(1)}% · ${ord(ppr)} in NHL</div><h3>${head}</h3><p class="one">From the entry to the setup to the shot. What the unit wants to do, how it does it, and where it goes when the kill takes something away.</p>${gamePlan('','',[['Power play',(t.pp*100).toFixed(1)+'%',`${ord(ppr)} in NHL`],['Power-play goals',String(t.ppG),'with tracking'],['Shot quality',Q.xg?Q.xg.toFixed(3):'–',Q.xg?(Q.xg>=xgL?'above NHL':'below NHL'):'']])}${meeting('ppbook',window._SPH)}</article></section>
+  <section class="sec"><article class="card rv in"><div class="kick">Penalty kill · ${(t.pk*100).toFixed(1)}% · ${ord(pkr)} in NHL</div><h3>${bk('pk').n&&bk('pk').net/bk('pk').n>=.5?'The net front is the problem':'What the kill gives up'}</h3>${meeting('pkbook',window._KPH)}</article></section>`;
+}
+function initST(){initMeeting('ppbook',window._SPH);initMeeting('pkbook',window._KPH);
+  const pm=()=>{const s=$('#ppmap');if(s&&!s.innerHTML&&TD.form)s.innerHTML=ppForm()};pm();$('#ppbook').addEventListener('click',()=>setTimeout(pm,0))}
+
+/* ================= goalie meeting ================= */
+function GK_PH(){const G_=TD.goalie,A_=G_.areas||{},t=T[MY];
+  const good=Object.entries(A_).filter(([n,a])=>a&&a.p!=null&&a.sa>=15&&DANGER.includes(n)).sort((a,b)=>b[1].p-a[1].p);
+  const best=good[0],worst=good[good.length-1];
+  const ga=TD.books||{},allA=(bk('allA').nx)||{};
+  const kinds=[['tip','Tips and deflections',allA.tip,'A redirect in front changes the angle after he\'s set.','point'],['rush','Off the rush',allA.rush,'He has to read the play while it\'s moving side to side.','rush'],['cross','Cross-slot passes',allA.cross,'He has to push post to post before the shot.','rush'],['quick','Within 3 seconds of a turnover',allA.quick,'No time to find the puck.','forecheck']];
+  const cl=G_.clips||{};
+  const plan=[];
+  if(worst)plan.push(['Shoot from the '+areaName(worst[0]),`${(worst[1].sv||0).toFixed(3)} save % there, better than only ${Math.round(worst[1].p*100)}% of NHL goalies.`]);
+  if(allA.n){const tp=allA.tip/allA.n;plan.push(['Get traffic in front',`${allA.tip} of ${allA.n} 5-on-5 goals against the ${t.name} were tips or deflections (${P0(tp)}).`])}
+  if(allA.n)plan.push(['Make him move',`${allA.cross} cross-slot goals and ${allA.rush} off the rush against the ${t.name} at 5-on-5.`]);
+  if(best)plan.push(['Stay away from the '+areaName(best[0]),`${(best[1].sv||0).toFixed(3)} there, better than ${Math.round(best[1].p*100)}% of NHL goalies.`]);
+  return [
+  {k:'prof',n:'Profile',intro:`${G_.name}: ${G_.gp} games as the ${t.name} starter.`,extra:`<div class="gstats">${G_.cards.map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span><em>${c[2]}</em></div>`).join('')}</div>`,looks:[]},
+  {k:'map',n:'Where he\'s beatable',intro:'Save % by where the shot came from, against every NHL goalie. Tap an area. Left and right are from the shooter\'s view.',extra:`<div class="zmap"><svg viewBox="1440 0 960 1020" id="gmap"></svg></div><div class="zinfo" id="ginfo"></div><div class="gleg"><small>weak spot</small><span style="background:#c63d34"></span><span style="background:#e9a19b"></span><span style="background:#e7e9ee"></span><span style="background:#9fbbe8"></span><span style="background:#2f62b8"></span><small>elite</small></div>`,looks:[]},
+  {k:'how',n:'How goals beat him',intro:`The kinds of 5-on-5 goals the ${t.name} give up, with the latest ones on film. Team numbers, so they include games he didn't start.`,looks:kinds.filter(k=>k[2]!=null).map(([k,n,v,why,pl])=>({k:'g_'+k,name:n,count:v||0,play:pl,what:`${v||0} of ${allA.n} 5-on-5 goals against.`,why,clips:cl[k==='tip'?'tip':k==='rush'?'rush':'set']?[[cl[k==='tip'?'tip':k==='rush'?'rush':'set'],cl[k==='tip'?'tip':k==='rush'?'rush':'set'][2]]]:[]}))},
+  {k:'plan',n:'Game plan',intro:'If you were scouting him for tonight.',extra:`<div class="plan">${plan.map(([h,p],i)=>`<div><i>${i+1}</i><span><b>${h}</b><small>${p}</small></span></div>`).join('')}</div>`,looks:[]}]}
+function gT(){
+  const G_=TD.goalie;if(!G_)return `<section class="sec"><article class="card"><p class="one">No goalie data yet.</p></article></section>`;
+  window._GPH=GK_PH();const wa=weakArea();
+  return `<section class="sec"><article class="card rv in"><div class="kick">Goalie · team meeting</div><div class="gk-h"><div class="hs" style="width:74px;height:74px;border-color:var(--tm)"><img src="https://assets.nhle.com/mugs/nhl/${META.season||'20262027'}/${G_.team}/${G_.pid}.png" alt="" onerror="this.remove()"></div><div><h3 style="margin:0">${G_.name}</h3><span class="ast">${wa?`Beatable from the ${areaName(wa)}`:'Starter'}</span></div></div>${meeting('gbook',window._GPH)}</article></section>`;
+}
+function initG(){
+  const G_=TD.goalie;if(!G_)return;
+  const PH=window._GPH;initMeeting('gbook',PH);
+  const A_=G_.areas;let sel=weakArea()||'Low Slot';const col=p=>p==null?'#eef0f3':p<.2?'#c63d34':p<.4?'#e9a19b':p<.6?'#e7e9ee':p<.8?'#9fbbe8':'#2f62b8';
+  const draw=()=>{const m=$('#gmap');if(!m||m._d)return;m._d=1;const rd=()=>{let h=HALFRINK.replace('#f8fafc','#fbfcfd');GAREAS.forEach(([n,d])=>{const a=A_[n];h+=`<path class="ga ${n===sel?'on':''}" data-a="${n}" d="${d}" fill="${col(a&&a.p)}"/>`});m.innerHTML=h;
+    const a=A_[sel];$('#ginfo').innerHTML=`<b>${sel.replace('L ','Left ').replace('R ','Right ')}</b><span class="zp"><em>${a&&a.sv!=null?a.sv.toFixed(3):'—'}</em> save % · ${a?a.sa:0} shots · ${a?a.ga:0} goals</span><p>${a&&a.p!=null&&a.sa>=10?`Better than ${Math.round(a.p*100)}% of NHL goalies from here.`:'Not enough shots yet.'}</p>`};
+    m.onclick=e=>{const p=e.target.closest('.ga');if(p){sel=p.dataset.a;rd()}};rd()};
+  $('#gbook').addEventListener('click',()=>setTimeout(draw,0));
+}
+
+/* ================= goalie: from his side of the puck ================= */
+const GKCAT=[['screen','Screened','A body was in the shooting lane when the puck came off the stick.',v=>v.screen>0],['lateral','Had to move','A pass right before the shot changed the angle by 30° or more. He had to push across.',v=>v.lateral>=30],['rebound','Rebound','A second shot within 3 seconds of the first.',v=>v.rebound],['clean','Clean look','No screen, no lateral pass, no rebound. He saw it the whole way.',v=>!v.screen&&v.lateral<30&&!v.rebound]];
+const gkTags=v=>GKCAT.filter(c=>c[3](v)).map(c=>c[1]);
+/* the goalie's-eye view: a perspective drawing from his crease, looking up the ice */
+function gkEye(box,e,row){
+  const q=e.q,ids=q.ids,XY=q.xy,N=XY.length,ros=e.ros;
+  const at=(f,id)=>{const k=ids.indexOf(id);if(k<0)return null;const x=XY[f][2*k],y=XY[f][2*k+1];return x<0?null:[x*2,y*2]};
+  const gkId=ids.find(p=>(ros[p]||{}).pos==='G'&&(ros[p]||{}).t!==q.team);
+  const rel=q.rel!=null?q.rel:q.gf, f0=Math.max(0,rel-45), f1=Math.min(N-1,q.gf);
+  const CX=2252,CY=510,H=34,FOC=620,W=1000,HT=560,HOR=210;
+  const proj=(x,y,z=0)=>{const d=CX-x;if(d<18)return null;return [W/2-(y-CY)*FOC/d,HOR+(H-z)*FOC/d,d]};
+  const seg=(x1,y1,x2,y2,cls)=>{const P=[];for(let i=0;i<=24;i++){const t=i/24;const p=proj(x1+(x2-x1)*t,y1+(y2-y1)*t);if(p)P.push(p)}return P.length>1?`<path class="${cls}" d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}"/>`:''};
+  const circ=(cx,cy,r,cls)=>{const P=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const p=proj(cx+Math.cos(a)*r,cy+Math.sin(a)*r);if(p)P.push(p)}return P.length>1?`<path class="${cls}" d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}"/>`:''};
+  let rink=`<rect x="0" y="0" width="${W}" height="${HOR}" class="ge-sky"/><rect x="0" y="${HOR}" width="${W}" height="${HT-HOR}" class="ge-ice"/>`;
+  rink+=seg(2240,0,0,0,'ge-bd')+seg(2240,1020,0,1020,'ge-bd')+seg(1500,0,1500,1020,'ge-bl')+seg(1200,0,1200,1020,'ge-rl')+seg(900,0,900,1020,'ge-bl');
+  rink+=circ(2028,246,180,'ge-c')+circ(2028,774,180,'ge-c')+circ(1200,510,180,'ge-c');
+  [[2028,246],[2028,774],[1560,246],[1560,774]].forEach(([x,y])=>{const p=proj(x,y);if(p)rink+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${Math.max(2,12*FOC/p[2])}" ry="${Math.max(1,4*FOC/p[2])}" fill="#e7a3a3"/>`});
+  // posts of his own net, framing the view
+  const frame=`<path d="M70 ${HT} V 120 Q 70 96 96 96 H ${W-96} Q ${W-70} 96 ${W-70} 120 V ${HT}" class="ge-net"/><path d="M0 ${HT-6} H ${W}" stroke="#b74a4a" stroke-width="8"/>`;
+  const myTeam=q.team, defC='var(--gcol, #1d3557)';
+  box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g>${rink}</g><g class="ge-dyn"></g>${frame}<text x="${W/2}" y="130" text-anchor="middle" class="ge-lab">From his crease</text></svg>
+   <div class="ctrl"><button class="play" aria-label="Play"></button><div class="scrub"><div class="bar"></div><div class="fill"></div><div class="knob"></div></div><span class="tc"></span></div>
+   <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
+  const dyn=box.querySelector('.ge-dyn'),fill=box.querySelector('.fill'),knob=box.querySelector('.knob'),tc=box.querySelector('.tc'),pb=box.querySelector('.play');
+  let fi=f0,playing=false,alive=true;
+  function draw(){const pk=at(fi,0),items=[];
+    for(const id of ids){if(id===0||id===gkId)continue;const p=at(fi,id);if(!p)continue;const pr=proj(p[0],p[1]);if(!pr)continue;items.push({id,p,pr})}
+    // screens: anyone in the lane from the puck to the net
+    const scr=new Set();if(pk){const vx=2268-pk[0],vy=510-pk[1],L2=vx*vx+vy*vy||1;items.forEach(o=>{if(o.id===q.scorer)return;const t=((o.p[0]-pk[0])*vx+(o.p[1]-pk[1])*vy)/L2;if(t<.15||t>.97)return;const dd=Math.abs((o.p[0]-pk[0])*vy-(o.p[1]-pk[1])*vx)/Math.sqrt(L2);if(dd<30)scr.add(o.id)})}
+    items.sort((a,b)=>b.pr[2]-a.pr[2]);let h='';
+    // puck trail
+    const tr=[];for(let k=Math.max(f0,fi-14);k<=fi;k++){const p=at(k,0);if(p){const r=proj(p[0],p[1]);if(r)tr.push(r)}}
+    if(tr.length>1)h+=`<path d="${tr.map((r,i)=>(i?'L':'M')+r[0].toFixed(1)+' '+r[1].toFixed(1)).join('')}" class="ge-tr"/>`;
+    items.forEach(o=>{const [sx,sy,d]=o.pr,s=FOC/d,att=(ros[o.id]||{}).t===myTeam,w=Math.max(10,24*s),hh=Math.max(22,70*s),isS=o.id===q.scorer,isScr=scr.has(o.id);
+      const col=att?'#c0392b':'var(--tm)';const num=(ros[o.id]||{}).n||'';
+      h+=`<g class="ge-p ${isScr?'scr':''}"><ellipse cx="${sx}" cy="${sy}" rx="${w*.9}" ry="${w*.25}" fill="rgba(0,0,0,.12)"/><rect x="${sx-w/2}" y="${sy-hh}" width="${w}" height="${hh}" rx="${w/2.2}" fill="${col}" ${isS?'stroke="#ffd166" stroke-width="'+Math.max(3,5*s)+'"':''} ${isScr?'stroke="#111" stroke-width="'+Math.max(2,3*s)+'" stroke-dasharray="6 4"':''}/>${w>16?`<text x="${sx}" y="${sy-hh*.55}" text-anchor="middle" class="ge-n" style="font-size:${Math.min(30,Math.max(11,w*.62))}px">${num}</text>`:''}${isScr&&w>12?`<text x="${sx}" y="${sy-hh-8}" text-anchor="middle" class="ge-sl">screen</text>`:''}${isS&&w>12?`<text x="${sx}" y="${sy-hh-8}" text-anchor="middle" class="ge-sh">${(ros[o.id]||{}).l||''}</text>`:''}</g>`});
+    if(pk){const r=proj(pk[0],pk[1]);if(r)h+=`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${Math.max(3,9*FOC/r[2])}" ry="${Math.max(2,3.5*FOC/r[2])}" fill="#111"/>`}
+    dyn.innerHTML=h;const p=(fi-f0)/Math.max(1,f1-f0);fill.style.width=p*100+'%';knob.style.left=p*100+'%';tc.textContent=fi>=rel?'Shot':`${((rel-fi)/10).toFixed(1)}s to the shot`;pb.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}
+  let last=0;function tick(t){if(!alive||!playing)return;if(t-last>95){last=t;fi++;if(fi>f1){fi=f1;playing=false}draw()}requestAnimationFrame(tick)}
+  pb.onclick=()=>{if(fi>=f1)fi=f0;playing=!playing;draw();if(playing)requestAnimationFrame(tick)};
+  const sc=box.querySelector('.scrub');const seek=ev=>{const r=sc.getBoundingClientRect();fi=Math.round(f0+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*(f1-f0));draw()};
+  sc.onpointerdown=ev=>{playing=false;sc.setPointerCapture(ev.pointerId);seek(ev);sc.onpointermove=seek};sc.onpointerup=()=>{sc.onpointermove=null};
+  LAB={stop(){alive=false;playing=false}};
+  fi=Math.max(f0,rel-25);draw();
+}
+function gkViewer(box,row){
+  box.innerHTML=`<div class="gv-h"><div class="seg gv-mode"><button data-m="eye" class="on">His view</button><button data-m="top">Overhead</button></div><span class="gv-t">${row.label} · ${dshort(row.date)} · P${row.per} ${row.t}</span></div><div class="gv-b"><div class="loading sm">Loading…</div></div>`;
+  const B=box.querySelector('.gv-b');let E=null;
+  const show=async m=>{try{LAB.stop()}catch(e){}box.querySelectorAll('.gv-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+    if(!E)E=await clipOf([row.gid,row.ev]).catch(()=>null);if(!E){B.innerHTML='<div class="loading sm">No tracking for this one.</div>';return}
+    if(m==='eye')gkEye(B,E,row);else{B.innerHTML='<div class="lab"></div>';lab([{q:E.q,ros:E.ros,label:'',sub:dstr(E)}],0,B.querySelector('.lab'))}};
+  box.querySelector('.gv-mode').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.m)};show('eye');
+}
+function gkList(rows,id){return `<div class="gkl" id="${id}">${rows.map((v,i)=>`<button class="gkr ${i?'':'on'}" data-i="${i}"><span><b>${v.label}</b><small>${dshort(v.date)} · ${v.sit==='5-on-5'?'5-on-5':v.sit} · ${v.dist} ft</small></span><span class="gkt">${gkTags(v).map(t=>`<i class="${t.split(' ')[0].toLowerCase()}">${t}</i>`).join('')}</span></button>`).join('')}</div>`}
+function wireList(root,rows,vbox){const L=root.querySelector('.gkl');if(!L||!rows.length)return;const go=i=>{L.querySelectorAll('.gkr').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gkViewer(vbox,rows[i])};L.onclick=e=>{const b=e.target.closest('.gkr');if(b){go(+b.dataset.i);if(innerWidth<900)vbox.scrollIntoView({behavior:'smooth',block:'start'})}};go(0)}
+const svp=a=>a&&a[0]?1-a[1]/a[0]:null;
+function GK_PH(){const G_=TD.goalie,V=G_.view||[],gL=META.gkL||{},S=G_.svs||{},SL=META.svL||{},t=T[MY],ln=G_.name.split(' ').slice(-1)[0];
+  const cnt=c=>V.filter(c[3]).length;
+  const svRow=(k,l)=>{const a=svp(S[k]),b=svp(SL[k]);if(a==null)return '';const d=a-b;return `<div class="svr"><span class="svl">${l}<small>${S[k][0]} shots · ${S[k][1]} goals</small></span><span class="svb"><b>${a.toFixed(3).replace(/^0/,'')}</b><small>NHL ${b.toFixed(3).replace(/^0/,'')}</small></span><span class="svd ${d>=0?'up':'dn'}">${d>=0?'+':''}${(d*1000).toFixed(0)}</span></div>`};
+  const svBlock=(title,rows)=>`${gch(title,'<small>save % · difference from NHL in points</small>')}<div class="svs">${rows.map(([k,l])=>svRow(k,l)).join('')}</div>`;
+  // the plan: biggest weaknesses first
+  const cands=[['d1','in tight (under 15 ft)'],['d2','from the slot (15–30 ft)'],['d3','from 30–45 ft'],['wrist','on wrist shots'],['snap','on snap shots'],['slap','on slap shots'],['back','on backhands'],['tip','on tips and deflections'],['reb','on rebounds'],['pk','on the penalty kill']].map(([k,l])=>({k,l,a:svp(S[k]),b:svp(SL[k]),n:(S[k]||[0])[0]})).filter(x=>x.a!=null&&x.n>=25).map(x=>({...x,d:x.a-x.b})).sort((a,b)=>a.d-b.d);
+  const cats=GKCAT.map(c=>({c,n:cnt(c),s:V.length?cnt(c)/V.length:0,l:gL[c[0]]||0})).map(x=>({...x,d:x.s-x.l}));
+  const plan=[];const w=cands.filter(x=>x.d<0).slice(0,2);w.forEach(x=>plan.push([`Beat him ${x.l}`,`${x.a.toFixed(3).replace(/^0/,'')} save % ${x.l}, ${Math.abs(x.d*1000).toFixed(0)} points below the NHL.`]));
+  const cw=cats.filter(x=>x.c[0]!=='clean').sort((a,b)=>b.d-a.d)[0];if(cw&&cw.d>0)plan.push([{screen:'Get bodies in front',lateral:'Make him move',rebound:'Crash the net for rebounds'}[cw.c[0]],`${P0(cw.s)} of the goals against him are ${cw.c[1].toLowerCase()} goals, NHL ${P0(cw.l)}.`]);
+  const s_=cands.filter(x=>x.d>0).slice(-1)[0];if(s_)plan.push([`Don't bother ${s_.l.replace('on ','with ')}`,`${s_.a.toFixed(3).replace(/^0/,'')} save % ${s_.l}, ${Math.round(s_.d*1000)} points better than the NHL.`]);
+  const dep=V.filter(v=>v.depth!=null).map(v=>v.depth).sort((a,b)=>a-b),md=dep.length?dep[Math.floor(dep.length/2)]:null,mov=V.length?V.filter(v=>(v.speed||0)>=4).length/V.length:0;
+  return [
+  {k:'eyes',n:'His view',intro:`Every goal against ${ln} with tracking, drawn from his crease looking up the ice. Bodies in the shooting lane are marked as screens. Flip to overhead for the full play.`,extra:`<div class="gvg"><div>${gch('Goals against','<small>latest first</small>')}${gkList(V,'gkl1')}</div><div class="gvbox" id="gv1"></div></div>`,init:B=>wireList(B,V,B.querySelector('#gv1')),looks:[]},
+  {k:'beat',n:'What beat him',intro:`Every goal sorted by what ${ln} had to deal with. NHL marks show the league share of goals for each.`,extra:`<div class="gkc4">${cats.map((x,i)=>`<button class="gkc ${i?'':'on'}" data-c="${x.c[0]}"><b>${x.c[1]}</b><span class="gkcn">${x.n}<small>of ${V.length}</small></span><span class="rd-b"><i style="width:${Math.round(x.s*100)}%"></i><em style="left:${Math.round(x.l*100)}%"></em></span><small>${P0(x.s)} · NHL ${P0(x.l)}</small></button>`).join('')}</div><p class="one gkcd" id="gkcd"></p><div class="gvg"><div id="gkl2w"></div><div class="gvbox" id="gv2"></div></div>`,
+   init:B=>{const pick=k=>{const c=GKCAT.find(x=>x[0]===k);B.querySelectorAll('.gkc').forEach(b=>b.classList.toggle('on',b.dataset.c===k));B.querySelector('#gkcd').textContent=c[2];const rows=V.filter(c[3]);B.querySelector('#gkl2w').innerHTML=rows.length?gkList(rows,'gkl2'):'<p class="one">None yet.</p>';if(rows.length)wireList(B.querySelector('#gkl2w'),rows,B.querySelector('#gv2'));else B.querySelector('#gv2').innerHTML=''};B.querySelector('.gkc4').onclick=e=>{const b=e.target.closest('.gkc');if(b)pick(b.dataset.c)};pick('screen')},looks:[]},
+  {k:'sv',n:'Save %',intro:`Every shot on goal ${ln} has faced this season, saves included, against every NHL goalie.`,extra:svBlock('By shot type',[['wrist','Wrist shots'],['snap','Snap shots'],['slap','Slap shots'],['back','Backhands'],['tip','Tips and deflections']])+svBlock('By distance',[['d1','Under 15 ft'],['d2','15–30 ft'],['d3','30–45 ft'],['d4','45 ft and out']])+svBlock('By situation',[['first','First shots'],['reb','Rebounds'],['ev','Even strength'],['pk','Penalty kill']]),looks:[]},
+  {k:'where',n:'Position',intro:`Where ${ln} stood when each goal was shot. The line runs to the puck.`,extra:`<div class="gwh"><div class="zmap"><svg viewBox="1880 230 540 560" id="gkpos"></svg></div><div class="gws"><div><b>${md!=null?md+' ft':'–'}</b><span>Typical depth off the goal line</span><em>NHL ${gL.depth!=null?gL.depth+' ft':'–'}</em></div><div><b>${P0(mov)}</b><span>Still moving at the shot</span><em>NHL ${P0(gL.moving||0)}</em></div><div><b>${V.filter(v=>v.off!=null&&v.off<=10).length} of ${V.filter(v=>v.off!=null).length}</b><span>Square to the puck (within 10°)</span><em>When he could be</em></div></div></div>`,init:B=>{const s=B.querySelector('#gkpos');let h=`<rect x="1880" y="230" width="540" height="560" fill="#f8fafc"/><line x1="2268" y1="230" x2="2268" y2="790" class="rk-g"/><path class="rk-cr" d="M2268 438 A72 72 0 0 0 2268 582 Z"/><rect x="2268" y="474" width="40" height="72" fill="none" stroke="#b74a4a" stroke-width="5" rx="6"/><circle cx="2028" cy="246" r="180" class="rk-l"/><circle cx="2028" cy="774" r="180" class="rk-l"/>`;
+     V.forEach(v=>{if(v.gx==null)return;const c=v.screen?'#7a5cfa':v.lateral>=30?'#e0a526':v.rebound?'#c0392b':'#2f6fd0';h+=`<line x1="${v.gx}" y1="${v.gy}" x2="${v.px}" y2="${v.py}" stroke="${c}" stroke-width="2.5" opacity=".35"/><circle cx="${v.gx}" cy="${v.gy}" r="9" fill="${c}" stroke="#fff" stroke-width="2.5"/>`});s.innerHTML=h},looks:[]},
+  {k:'plan',n:'Game plan',intro:'If you were scouting him for tonight.',extra:`<div class="plan">${plan.map(([h,p],i)=>`<div><i>${i+1}</i><span><b>${h}</b><small>${p}</small></span></div>`).join('')}</div>`,looks:[]}].map(P=>(P.k==='where'&&(P.extra+=`<div class="zt"><span><i style="background:#7a5cfa"></i>Screened</span><span><i style="background:#e0a526"></i>Had to move</span><span><i style="background:#c0392b"></i>Rebound</span><span><i style="background:#2f6fd0"></i>Clean look</span></div>`),P))}
+function gT(){
+  const G_=TD.goalie;if(!G_)return `<section class="sec"><article class="card"><p class="one">No goalie data yet.</p></article></section>`;
+  window._GPH=GK_PH();
+  return `<section class="sec"><article class="card rv in"><div class="kick">Goalie · from his side</div><div class="gk-h"><div class="hs" style="width:74px;height:74px;border-color:var(--tm)"><img src="https://assets.nhle.com/mugs/nhl/${META.season||'20262027'}/${G_.team}/${G_.pid}.png" alt="" onerror="this.remove()"></div><div><h3 style="margin:0">${G_.name}</h3><span class="ast">${G_.gp} games · ${(G_.view||[]).length} goals against with tracking</span></div></div>
+   <div class="gstats">${G_.cards.map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span><em>${c[2]}</em></div>`).join('')}</div>${meeting('gbook',window._GPH)}</article></section>
+  <section class="sec"><article class="card rv"><div class="kick">Shooter's chart</div><h3>${weakArea()?`Beatable from the ${areaName(weakArea())}`:'Save % by area'}</h3><p class="one">Save % by where the shot came from, against every NHL goalie. Tap an area. Left and right are from the shooter's view.</p><div class="zmap"><svg viewBox="1440 0 960 1020" id="gmap"></svg></div><div class="zinfo" id="ginfo"></div><div class="gleg"><small>weak spot</small><span style="background:#c63d34"></span><span style="background:#e9a19b"></span><span style="background:#e7e9ee"></span><span style="background:#9fbbe8"></span><span style="background:#2f62b8"></span><small>elite</small></div></article></section>`;
+}
+function initG(){
+  const G_=TD.goalie;if(!G_)return;initMeeting('gbook',window._GPH);
+  const A_=G_.areas;let sel=weakArea()||'Low Slot';const col=p=>p==null?'#eef0f3':p<.2?'#c63d34':p<.4?'#e9a19b':p<.6?'#e7e9ee':p<.8?'#9fbbe8':'#2f62b8';
+  const rd=()=>{let h=HALFRINK.replace('#f8fafc','#fbfcfd');GAREAS.forEach(([n,d])=>{const a=A_[n];h+=`<path class="ga ${n===sel?'on':''}" data-a="${n}" d="${d}" fill="${col(a&&a.p)}"/>`});$('#gmap').innerHTML=h;
+    const a=A_[sel];$('#ginfo').innerHTML=`<b>${sel.replace('L ','Left ').replace('R ','Right ')}</b><span class="zp"><em>${a&&a.sv!=null?a.sv.toFixed(3):'—'}</em> save % · ${a?a.sa:0} shots · ${a?a.ga:0} goals</span><p>${a&&a.p!=null&&a.sa>=10?`Better than ${Math.round(a.p*100)}% of NHL goalies from here.`:'Not enough shots yet.'}</p>`};
+  $('#gmap').onclick=e=>{const p=e.target.closest('.ga');if(p){sel=p.dataset.a;rd()}};rd();
+}
+
 render();
 </script>
 </body>
