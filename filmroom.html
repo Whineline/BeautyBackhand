@@ -1249,7 +1249,7 @@ const BASE=(document.querySelector('meta[name="film-base"]')||{}).content||'film
 let T={}, META={}, TD=null; const TDC={}, GC={};
 const fj=u=>fetch(BASE+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 const gameF=gid=>GC[gid]||(GC[gid]=fj(`g/${gid}.json`).catch(e=>{delete GC[gid];throw e}));
-async function clipOf(c){if(!c)return null;const [gid,ev]=c;const g=await gameF(gid);const q=g.goals.find(x=>x.ev===ev);if(!q||q.none)return null;const home=q.team===g.home;return {q,gid,ros:g.ros,date:g.date,opp:home?g.away:g.home,home}}
+async function clipOf(c){if(!c)return null;const [gid,ev]=c;const g=await gameF(gid);const q=g.goals.find(x=>x.ev===ev);if(!q||q.none)return null;const home=q.team===g.home;return {q,gid,ros:g.ros,date:g.date,opp:home?g.away:g.home,home,shots:g.shots||[]}}
 const TM=()=>`the ${T[MY].name}`, TMc=()=>`The ${T[MY].name}`;
 const nT=()=>Object.keys(T).length;
 const R=(k,low,a=MY)=>rankOf(k,a,low);
@@ -2189,16 +2189,24 @@ function gkEye(box,e,row){
   const NX=2268,NY=510,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),nm=id=>{const r=ros[id]||{};return `#${r.n||''} ${r.l||''}`.trim()};
   const lane=f=>{const P=at(f,0);if(!P)return [];const G_=(gkId!=null&&at(f,gkId))||[NX,NY];let shooter=null,bd=1e9;for(const id of ids){if(id===0||id===gkId)continue;const p=at(f,id);if(p&&dist(p,P)<bd){bd=dist(p,P);shooter=id}}
     const vx=G_[0]-P[0],vy=G_[1]-P[1],L2=vx*vx+vy*vy||1,L=Math.sqrt(L2),out=[];for(const id of ids){if(id===0||id===gkId||id===shooter)continue;const p=at(f,id);if(!p)continue;const t=((p[0]-P[0])*vx+(p[1]-P[1])*vy)/L2;if(t<=.1||t>=1.05)continue;const dd=Math.abs((p[0]-P[0])*vy-(p[1]-P[1])*vx)/L;if(dd<36&&(1-t)*L<=180)out.push(id)}return out};
-  // a rebound goal: find the first shot (puck comes in hard, stops at the goalie) and where it was released
+  // a rebound goal: the first shot comes from the play-by-play (same team, within 3 s of the goal); tracking pins the frame:
+  // the moment that shooter has the puck and it starts toward the net. No matching shot, no first-shot callout.
   let fs=null,fsr=null,scrA=[];
-  if(row&&row.rebound){let best=1e9;for(let f=f0;f<rel-3;f++){const p=at(f,0);if(!p)continue;const d=dist(p,[NX,NY]);if(d<best){best=d;fs=f}}
-    if(fs!=null&&best<200){fsr=fs;while(fsr>f0+1){const a=at(fsr-1,0),b=at(fsr,0);if(!a||!b||dist(a,b)<22)break;fsr--}fsr=Math.max(f0,fsr-1);scrA=lane(fsr)}else fs=null}
+  if(row&&row.rebound&&e.shots){const gs=secs_(q.t),side=e.home?1:0;const S=e.shots.filter(x=>x[0]===q.per&&x[2]===side&&x[1]<gs&&x[1]>=gs-3&&(x[5]===0||x[5]===1)).sort((a,b)=>b[1]-a[1])[0];
+    if(S){const sid=S[6],fe=Math.round(gf-(gs-S[1])*10);let best=-1e9;
+      for(let f=Math.max(f0,fe-8);f<=Math.min(rel-4,fe+6);f++){const P=at(f,0),P2=at(Math.min(N-1,f+3),0);if(!P||!P2)continue;const sp=at(f,sid);if(sp&&dist(sp,P)>72)continue;
+        const v=dist(P,[NX,NY])-dist(P2,[NX,NY]);if(v<40)continue;let arr=null,md=1e9;for(let k=f+1;k<=Math.min(rel-1,f+15);k++){const p=at(k,0);if(!p)continue;const d=dist(p,[NX,NY]);if(d<md){md=d;arr=k}}
+        if(md>120)continue;if(v>best){best=v;fsr=f;fs=arr}}
+      if(fsr==null){fsr=Math.max(f0,Math.min(rel-8,fe));let md=1e9;for(let f=fsr+1;f<rel-1;f++){const p=at(f,0);if(!p)continue;const d=dist(p,[NX,NY]);if(d<md){md=d;fs=f}}if(fs==null)fs=Math.round((fsr+rel)/2)}
+      scrA=lane(fsr)}
+    else{fsr=Math.max(f0,rel-15);fs=Math.max(fsr+2,rel-6)}}
+  const fsS=(()=>{if(fsr==null)return null;const gs=secs_(q.t),side=e.home?1:0;const S=(e.shots||[]).filter(x=>x[0]===q.per&&x[2]===side&&x[1]<gs&&x[1]>=gs-3).sort((a,b)=>b[1]-a[1])[0];return S&&S[6]&&ros[S[6]]?S[6]:null})();
   const scrR=(row&&row.scr)||[],tip=/tip|deflect|bat/.test((row&&row.shot)||q.shot||'');
-  const EV=[];(q.passes||[]).forEach(p=>{if(p.tf>=f0&&p.tf<rel-2)EV.push({f:p.tf,u:p.tf+10,t:`Pass to ${nm(p.tp)}`})});
+  const EV=[];(q.passes||[]).forEach(p=>{if(p.tf>=f0&&p.tf<rel-2&&!(fsr!=null&&p.tf>=fsr))EV.push({f:p.tf,u:p.tf+10,t:`Pass to ${nm(p.tp)}`})});
   if(q.ent!=null&&q.ent>=f0&&q.ent<rel-2)EV.push({f:q.ent,u:q.ent+10,t:'Zone entry'});
-  if(fs!=null){EV.push({f:fsr,u:fs,t:`First shot${scrA.length?` · screened by ${scrA.map(nm).join(', ')}`:''}`,k:'sh'});EV.push({f:fs,u:fs+12,t:'Save · the rebound comes out',k:'sv'})}
-  EV.push({f:rel,u:gf,t:`${tip?'Tip':'Shot'} · ${nm(q.scorer)}${scrR.length?` · screened by ${scrR.map(nm).join(', ')}`:''}`,k:'sh'});
-  EV.push({f:gf,u:1e9,t:'GOAL',k:'gl'});EV.sort((a,b)=>a.f-b.f);
+  if(fs!=null){EV.push({f:fsr,u:fs,t:`Shot${fsS?` · ${nm(fsS)}`:''}${scrA.length?` · screened by ${scrA.map(nm).join(', ')}`:''}`,k:'sh'});EV.push({f:fs,u:fs+12,t:'Save · rebound',k:'sv'})}
+  EV.push({f:rel,u:1e9,t:`${tip?'Tip':'Shot'} · ${nm(q.scorer)}${scrR.length?` · screened by ${scrR.map(nm).join(', ')}`:''}`,k:'sh'});
+  EV.push({f:Math.max(gf,rel+8),u:1e9,t:'GOAL',k:'gl'});EV.sort((a,b)=>a.f-b.f);EV.forEach((x,k)=>{if(EV[k+1]&&x.u>EV[k+1].f)x.u=EV[k+1].f});
   box.innerHTML=`<div class="ge"><svg viewBox="0 0 ${W} ${HT}" class="ge-svg"><g class="ge-rk"></g><g class="ge-dyn"></g>${frame}</svg>
    <div class="ctrl"><button class="play" aria-label="Play"></button><div class="scrub"><div class="bar"></div><div class="fill"></div><div class="knob"></div></div><span class="tc"></span></div>
    <div class="ge-tags">${(row?gkTags(row):[]).map(t=>`<span>${t}</span>`).join('')}${row&&/tip|deflect|bat/.test(row.shot||'')?`<em class="scrn">Tipped in front by #${(e.ros[q.scorer]||{}).n||''} ${(e.ros[q.scorer]||{}).l||''}</em>`:''}${row&&row.scr&&row.scr.length?`<em class="scrn">Screened by ${row.scr.map(id=>{const r=(e.ros||{})[id]||{};return `#${r.n||''} ${r.l||''}${(row.own||[]).includes(id)?' (his own player)':''}`}).join(', ')}</em>`:''}${row&&row.lateral>=30?`<em>Pass swung the angle ${row.lateral}°</em>`:''}${row&&row.depth!=null?`<em>He was ${row.depth} ft off the goal line</em>`:''}</div></div>`;
